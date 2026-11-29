@@ -21,8 +21,8 @@ ExecutableBlocks is a Minecraft server plugin for Spigot, Paper and Folia that l
 
 ## Free version
 
+* Download on [SPlugins (official website)](https://splugins.net/plugins/executableblocks/free)
 * Download on [Spigot](https://www.spigotmc.org/resources/custom-blocks-plugin-executable-blocks.93406/)
-* Download on [Polymart](https://polymart.org/resource/custom-blocks-executableblocks.3195)
 * Download on [Discord](https://discord.com/channels/701066025516531753/1344653496900780054)
 
 ## Premium version 
@@ -38,7 +38,6 @@ Premium ExecutableBlocks:
 :::
 
 * Purchase on [Spigot](https://www.spigotmc.org/resources/%E2%AD%90-executable-blocks-%E2%AD%90-add-activators-on-your-blocks.94696/)
-* Purchase on [Polymart](https://polymart.org/resource/executableblocks.3196)
 * Purchase on [BuiltByBit](https://builtbybit.com/resources/executable-blocks.30656/)
 * Purchase on [SPlugins (official website)](https://splugins.net/resources/905-executableblocks)
 
@@ -50,7 +49,7 @@ Premium ExecutableBlocks:
 
 <summary>**Examples**</summary>
 
-Executable Items Premium:
+ExecutableBlocks Premium:
 
 * Custom Build blocks
 * Custom Traps

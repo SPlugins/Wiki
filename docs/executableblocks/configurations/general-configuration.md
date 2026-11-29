@@ -4,7 +4,7 @@
 checkVersionMsg: true
 whitelistedWorlds: []
 giveLimit: 100
-silentGive: true
+silentGive: false
 premiumEnableCooldownForOp: true
 
 displayDefaultScale: 1.0

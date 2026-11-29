@@ -27,28 +27,46 @@ To give the permissions of all commands, I advice you to download a permission p
 
 #### Delete a ExecutableCrafting recipe
 
-* Command: **/ec delete \<id>**
+* Command: **/ec delete \<id> confirm**
+* Without `confirm` the command only asks you to confirm.
 * Permission: `ec.cmd.delete`
 
 #### Open the GUI Editor to create new ExecutableCraftings
 
 * Command: **/ec show or /ec editor**
-* Permission: `ec.cmd.show`
+* Permission: `ec.cmd.show` or `ec.cmd.editor` (the permission of the sub-command you type)
 
 #### Create a new ExecutableCrafting recipe group
 
 * Command: **/ec groups-create \<id>**
 * Permission: `ec.cmd.groups-create`
 
-#### Create a ExecutableCrafting recipe group
+#### Delete a ExecutableCrafting recipe group
 
-* Command: **/ec groups-delete \<id>**
+* Command: **/ec groups-delete \<id> confirm**
+* Without `confirm` the command only asks you to confirm.
 * Permission: `ec.cmd.groups-delete`
+
+#### Open the list of the recipe groups
+
+* Command: **/ec groups**
+* Permission: `ec.cmd.groups`
 
 #### Open a recipe book
 
 * Command: **/ec book \<player> \<book>**
 * Permission: `ec.cmd.book`
+
+#### Open the list of the recipe books
+
+* Command: **/ec books**
+* Permission: `ec.cmd.books`
+
+#### Show one recipe to a player
+
+* Command: **/ec recipe \<player> \<recipe\_id>**
+* It opens the view of this recipe, as in a recipe book. Crafting and furnace recipes only.
+* Permission: `ec.cmd.recipe`
 
 #### Activate the debug mode for yourself
 
@@ -59,3 +77,10 @@ To give the permissions of all commands, I advice you to download a permission p
   * `plugins after EC`: the plugins that act on the craft after ExecutableCrafting. If an EC recipe matched but the result is empty, its conditions failed or one of these plugins emptied the result.
   * `recipe book`: the state sent to the vanilla recipe book, see [accurateRecipeBook](/executablecrafting/configurations/general-configuration#accurate-vanilla-recipe-book)
 * Permission: `ec.cmd.debug`
+
+## Permissions
+
+* `ec.*`: every permission of ExecutableCrafting
+* `ec.cmds`: every command
+* `ec.cmd.{command}`: one command, with the sub-command as it is typed
+* `ec.recipebook.craftinside`: in the view of a recipe of a recipe book, lets the player craft the recipe from the book with the items of their inventory (operators have it)

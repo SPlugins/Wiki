@@ -15,13 +15,13 @@
 # DISCORD HERE : https://discord.com/invite/TRmSwJaYNv
 # -
 
-#Configuration related to recipe
-recipeConfig:
-  global:
-    exactItemAmount: false #If you want the result only to be shown if the items match the same amount
-    eventsPriority: NORMAL #In case some plugin is causing problems you can set this to NORMAL, HIGH or HIGHEST
-  craftingTable:
-    castResultAsMaxAmount: false #If you want the result to stack on the result slot of the crafting inventory
+locale: EN_US
+#If you want the result only to be shown if the items match the same amount
+exactItemAmount: false
+#In case some plugin is causing problems you can set this to NORMAL, HIGH or HIGHEST
+eventsPriority: NORMAL
+#If you want the result to stack on the result slot of the crafting inventory
+castResultAsMaxAmount: false
 #If false, the CRAFTER block crafts the EC recipes like vanilla: it ignores their amounts and conditions
 enableCrafterBlockSupport: true
 #If true, the CRAFTER block refuses the recipes that have player conditions (a Crafter has no player, so they can't be checked)
@@ -30,15 +30,25 @@ crafterRefusesPlayerConditionRecipes: false
 accurateRecipeBook: false
 
 #Configuration related to recipe books
-locale: EN_US
-recipeBook:
-  recipeBookNameOfID: true #If you want inside the recipe book the name of the items to be the ID, otherwise it will be the result name
-  recipesInternal: true #If you want to be able to check the recipes inside recipes.
-  recipesInternal_ShiftClickToRecipesInternal: true #If you want to only click the items inside of recipes to get the recipe then disable this.
-  recipesInternal_checkRecipesFromInventory: false #If you want to also be able to check the recipes of the items in your inventory then enable this
-  plchdShowAll: true #If you want the items to show all not meeting conditions in the recipe book
-  playerCanOpenNotMeetingCondition: false #If you want the players to be able to open recipes in the recipe book even if they don't meet the conditions
+#If you want inside the recipe book the name of the items to be the ID, otherwise it will be the result name
+recipeBookNameOfID: true
+#If you want to be able to check the recipes inside recipes.
+recipesInternal: true
+#If you want to only click the items inside of recipes to get the recipe then disable this.
+recipesInternal_ShiftClickToRecipesInternal: true
+#If you want to also be able to check the recipes of the items in your inventory then enable this
+recipesInternal_checkRecipesFromInventory: false
+#If you want the items to show all not meeting conditions in the recipe book
+plchdShowAll: true
+#If you want the players to be able to open recipes in the recipe book even if they don't meet the conditions
+playerCanOpenNotMeetingCondition: false
 ```
+
+:::warning
+Every setting is read **at the top level** of `config.yml`. The `config.yml` written by older versions shows some of
+them under `recipeConfig:` and `recipeBook:`: those nested lines are not read. The plugin adds each missing setting at the end of the
+file, with its default value: change these top-level lines.
+:::
 
 ## Crafter block and player conditions
 

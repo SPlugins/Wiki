@@ -10,9 +10,12 @@ You can use your ExecutableItems for the item needed of the trade.
 
 ### ItemsAdder
 
-You can use your ItemAdder items for the item needed of the trade. 
+You can use your ItemsAdder items for the item needed of the trade. 
 
 ### Oraxen
 
 You can use your Oraxen items for the item needed of the trade. 
 
+### Nexo
+
+You can use your Nexo items for the item needed of the trade. 

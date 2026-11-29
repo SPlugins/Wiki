@@ -15,9 +15,10 @@ description: >-
 1. **Run `/ec reload`** after saving any recipe file. Changes are not picked up automatically.
 2. **Check the recipe type.** A `CRAFTING` recipe only works in the crafting table (or
    2×2 inventory grid). A `FURNACE` recipe only works in a furnace, etc.
-3. **Check the shape.** If `typeOfCraftingTableRecipe: MATCH_SHAPE`, the slots must
-   match *exactly* as you defined them. A diamond in slot 1 (top-left) is not the same
-   as a diamond in slot 5 (center).
+3. **Check the shape.** If `typeOfCraftingTableRecipe: MATCH_SHAPE`, the items must keep
+   the pattern you defined. The pattern is accepted anywhere in the grid and mirrored left
+   to right, like a vanilla shaped recipe, but the items must stay in the same places
+   relative to each other.
 4. **Enable debug mode** to see what the plugin checks for you:
    ```
    /ec debug
@@ -98,10 +99,11 @@ have 4 diamonds in the grid and the recipe requires 2, the result is multiplied 
 and set:
 
 ```yaml
-recipeConfig:
-  craftingTable:
-    castResultAsMaxAmount: false
+castResultAsMaxAmount: false
 ```
+
+The plugin reads this key at the top level of the file. The line under `recipeConfig:` of an older
+`config.yml` is not read: change the top-level line (the plugin adds it at the end of the file).
 
 Then `/ec reload`.
 
@@ -118,10 +120,10 @@ in `config.yml`. The default is `NORMAL`.
 conflict with yours, raise ExecutableCrafting's priority:
 
 ```yaml
-recipeConfig:
-  global:
-    eventsPriority: HIGH
+eventsPriority: HIGH
 ```
+
+The key is read at the top level of `config.yml`, not under `recipeConfig:`.
 
 Options: `NORMAL`, `HIGH`, `HIGHEST`. Reload after changing.
 
@@ -165,11 +167,11 @@ instead of `SHAPELESS`) so it doesn't overlap the other.
 
 ## Recipe group conditions are not applied
 
-**Symptom:** A recipe group in `recipeGroups.yml` doesn't seem to apply its conditions.
+**Symptom:** A recipe group doesn't seem to apply its conditions.
 
 **Checklist:**
 
-1. Run `/ec reload` after editing `recipeGroups.yml`.
+1. Groups are one file each in `plugins/ExecutableCrafting/groups/` (the `recipeGroups.yml` file is not read). Run `/ec reload` after editing a group.
 2. Check the `recipesList` pattern. The glob `bloody_*` matches IDs that start with
    `bloody_`. Make sure your recipe IDs match the pattern exactly (case-sensitive).
 3. Verify the file is valid YAML (no tab characters — use spaces only).

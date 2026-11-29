@@ -26,7 +26,9 @@ There are Hostings that allows you to install quickly some plugins that are down
 
 ### Versions of Minecraft
 
-* These are the versions supported by ExecutableEvents : 
+* These are the versions supported by ExecutableEvents :
+  * Premium version: from 1.8 to 26.3
+  * Free version: from 1.12 to 26.3
 
 ### Correct way of installing
 

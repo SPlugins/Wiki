@@ -27,7 +27,7 @@ There are Hostings that allows you to install quickly some plugins that are down
 ### Versions of Minecraft
 
 * These are the versions supported by ExecutableCrafting.
-  * Free version from 1.16 to 1.21.5+
+  * Free and premium versions: from 1.19 to 26.3
 
 ### Correct way of installing
 
