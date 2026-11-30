@@ -10,7 +10,7 @@ description: >-
 
 Before you begin, make sure your server meets these requirements:
 
-* A **Spigot-based server** (Paper, Purpur, or any fork) running Minecraft **1.16+**
+* A **Spigot-based server** (Paper, Purpur, or any fork) running Minecraft **1.19 to 26.3**
 * [**SCore**](https://modrinth.com/plugin/score) installed — required by all Ssomar plugins
 * ExecutableCrafting (free or premium) placed in your `plugins/` folder
 
@@ -100,7 +100,7 @@ Click the **Result** button and set the output item. Example: a **Diamond Sword*
 
 Click **typeOfCraftingTableRecipe** to toggle between:
 
-* `MATCH_SHAPE` — ingredients must be placed in the exact positions you defined.
+* `MATCH_SHAPE` — ingredients must keep the pattern you defined. Like a vanilla shaped recipe, the pattern is accepted anywhere in the grid, and mirrored left to right.
 * `SHAPELESS` — ingredients can be placed anywhere in the grid.
 
 Leave it as `MATCH_SHAPE` for now.

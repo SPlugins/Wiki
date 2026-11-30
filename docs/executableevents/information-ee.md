@@ -13,7 +13,7 @@ ExecutableEvents is a Minecraft server plugin for Spigot, Paper and Folia that l
 
 It contains a lot of pre-made custom conditions and custom commands which will make your life easier to customize your server!
 
-Let's take a look at the events that you can customize here: 
+The events that you can customize are in the [list of the activators](/executableevents/configurations/activator-configuration/list-of-the-activators.md). The limits of the free version are on the [Free vs Premium](/executableevents/question-or-guides/frequently-asked-questions/free-vs-premium.md) page.
 
 ## Support
 

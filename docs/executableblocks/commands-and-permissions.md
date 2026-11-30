@@ -22,6 +22,7 @@ To give the permissions of all items, I advice you to download a permission plug
 #### Give all commands permissions of EB
 
 * Permission: `eb.cmds`
+* One command: `eb.cmd.{command}`, with the sub-command as it is typed (for example `eb.cmd.show-placed` or `eb.cmd.delete`).
 
 #### Bypass cooldown permission
 
@@ -50,9 +51,13 @@ To give the permissions of all items, I advice you to download a permission plug
 
 ####
 
-#### Open the a gui with the EB(s) placed
+#### Open the GUI of the placed EB(s)
 
-* command: /eb show-placed filter/sort:
+* Command: **/eb show-placed** \[sort:\{sort\}] \[filter:\{filter\}:\{value\}]
+* Sorts: `EB_ID`, `LOCATION`, `OWNER_NAME`
+* Filters: `EB_ID`, `WORLD`, `OWNER_NAME`, `FOLDER`
+* Example: `/eb show-placed sort:OWNER_NAME filter:WORLD:world`
+* Permission: `eb.cmd.show-placed`
 
 #### Open the editor / menu
 
@@ -81,8 +86,26 @@ To give the permissions of all items, I advice you to download a permission plug
 
 #### Delete an ExecutableBlock
 
-* Command: **/eb delete \{id\}**
-* Permission: `eb.cmd.create`
+* Command: **/eb delete \{id\} confirm**
+* The placed blocks of this EB are removed too. Without `confirm` the command only asks you to confirm.
+* Permission: `eb.cmd.delete`
+
+#### Show the file of an ExecutableBlock
+
+* Command: **/eb path \{id\}**
+* Permission: `eb.cmd.path`
+
+#### Show the information of the EB you hold
+
+* Command: **/eb inspect**
+* It shows the id, the usage, the owner and the variables of the block item in your main hand.
+* Permission: `eb.cmd.inspect`
+
+#### List the events ExecutableBlocks listens to
+
+* Command: **/eb checkevents**
+* The list is sent to the console: the plugin only listens to the events your blocks use.
+* Permission: `eb.cmd.checkevents`
 
 #### Reload the default blocks of ExecutableBlock
 
@@ -119,6 +142,12 @@ It supports entities too just use the entity UUID instead of player name
 * Command: **/eb remove \{x\} \{y\} \{z\} \{world\}** \[replaceWithAir default true]
 * Permission: `eb.cmd.remove`
 
+#### Remove all the EB placed
+
+* Command: **/eb remove-all** \[replaceWithAir default true] \[world]
+* Both arguments are optional, in any order: `true` / `false` is `replaceWithAir`, anything else is a world name.
+* Permission: `eb.cmd.remove-all`
+
 #### Fill a region selection with an EB
 
 * Requirement: This command require to have the plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
@@ -131,9 +160,15 @@ It supports entities too just use the entity UUID instead of player name
 * Command: **/eb wg-fill-region \{world\} \{region\_name\} stone:70,MyEb:30**
 * Permission: `eb.cmd.wg-fill-region`
 
+#### Replace blocks of a selection by an EB
+
+* Requirement: This command require to have the plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Command: **/eb we-replace \{material or id of the EB to replace\} \{id of the new EB\}**
+* Permission: `eb.cmd.we-replace`
+
 #### Remove all EB present in a blocks selection
 
-* equirement: This command require to have the plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Requirement: This command require to have the plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
 * Command: **/eb we-remove \{replaceTheEBByAir true or false\}**
 * Permission: `eb.cmd.we-remove`
 

@@ -34,7 +34,8 @@
 
 #### Delete an ExecutableEvent
 
-* Command: **/ee delete \{id\}**
+* Command: **/ee delete \{id\} confirm**
+* Without `confirm` the command only asks you to confirm.
 * Permission: `ee.cmd.delete`
 
 #### Enables an EE event or a folder of events

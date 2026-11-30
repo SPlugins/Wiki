@@ -16,8 +16,6 @@ ExecutableCrafting empowers Minecraft server owners to go beyond vanilla and cre
 
 Whether you're creating a hardcore RPG survival experience, a magic PvP server, or just want better control over your crafting system, **ExecutableCrafting is the plugin you’ve been looking for**.
 
-Video available soon
-
 ## Support
 
 #### Need help, report a bug or submit a suggestion? Something is not in the wiki or poorly explained ?
@@ -26,8 +24,8 @@ Video available soon
 
 ## Free version
 
+* Download on [SPlugins (official website)](https://splugins.net/plugins/executablecrafting/free)
 * Download on [Modrinth](https://modrinth.com/plugin/executablecrafting)
-* Download on 
 * Download on [Discord](https://discord.com/channels/701066025516531753/1370389666758524938)
 
 ## Premium version 
@@ -47,5 +45,5 @@ For:
 :::tip
 You want the access to all the features, and support my work ?
 
- You can subscribe on the discord into the [channel subscription](https://discord.com/channels/701066025516531753/1333041782010937385).
+You can subscribe on [splugins.net/subscription](https://splugins.net/subscription).
 :::

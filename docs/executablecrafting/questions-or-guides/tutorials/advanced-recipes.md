@@ -13,7 +13,8 @@ This guide assumes you have already created at least one recipe. If not, start w
 
 ## Shaped crafting recipes
 
-A **shaped** recipe (`MATCH_SHAPE`) requires ingredients to be placed in exact slots.
+A **shaped** recipe (`MATCH_SHAPE`) requires ingredients to keep the pattern you defined. Like a vanilla shaped
+recipe, the pattern is accepted anywhere in the grid, and mirrored left to right.
 Slots are numbered left-to-right, top-to-bottom:
 
 ```
@@ -300,7 +301,7 @@ itemCheckers:
   checkExecutableItemVariables: false
 
 playerConditions:
-  requiredPermissions:
+  ifHasPermission:
     - vip.crafting.beacon
 
 blockConditions:
@@ -325,33 +326,33 @@ for the full list of available conditions.
 Recipe groups let you apply shared conditions, commands, or item checkers to
 **multiple recipes at once** — without repeating yourself in every YAML file.
 
-Groups are configured in `plugins/ExecutableCrafting/recipeGroups.yml`.
+Each group is one file in `plugins/ExecutableCrafting/groups/`: the name of the file is the id of the group.
+Create one with `/ec groups-create <id>`, or open the list with `/ec groups`.
 
 ### Example — A "rare_*" group with a level requirement
 
 ```yaml
-# recipeGroups.yml
-rare_tier:
-  recipesList:
-    - rare_*
-  playerConditions:
-    requiredLevel: 30
-  playerCommands:
-    - SEND_MESSAGE &6You crafted a rare item!
-  blockConditions: {}
-  placeholdersConditions: {}
-  itemCheckers:
-    itemCheckerType: CUSTOM_CHECKS
-    checkAmount: false
-    checkDisplayName: false
-    checkMaterial: false
-    checkCustomModelData: false
-    checkLore: false
-    checkDurability: false
-    checkExecutableItemID: false
-    checkExecutableItemUsage: false
-    checkExecutableItemVariables: false
-  config_update: true
+# plugins/ExecutableCrafting/groups/rare_tier.yml
+recipesList:
+  - rare_*
+playerConditions:
+  ifPlayerLevel: '>=30'
+playerCommands:
+  - SEND_MESSAGE &6You crafted a rare item!
+blockConditions: {}
+placeholdersConditions: {}
+itemCheckers:
+  itemCheckerType: CUSTOM_CHECKS
+  checkAmount: false
+  checkDisplayName: false
+  checkMaterial: false
+  checkCustomModelData: false
+  checkLore: false
+  checkDurability: false
+  checkExecutableItemID: false
+  checkExecutableItemUsage: false
+  checkExecutableItemVariables: false
+config_update: true
 ```
 
 All recipes whose ID starts with `rare_` (e.g. `rare_sword`, `rare_pickaxe`) will now
@@ -361,10 +362,10 @@ require the player to be at least level 30, and will fire the message on craft.
 
 ## Recipe books
 
-Recipe books (`recipeBooks.yml`) let you show different recipe sets to different
-players — for example, VIP players get a different book than default players.
+A recipe book (`recipeBooks.yml`) is a menu that lists the recipes you choose. A book is opened by a command,
+for one player. Books show crafting and furnace recipes; an anvil recipe listed in a book does not open.
 
-### Example — Separate books by rank
+### Example — Two books
 
 ```yaml
 # recipeBooks.yml
@@ -376,7 +377,7 @@ recipeBooks:
       - my_first_recipe
     folders: {}
 
-  # VIP book — all recipes, grouped by category
+  # Second book — all recipes, grouped by category
   2:
     recipes: []
     folders:
@@ -394,8 +395,8 @@ Open a book for a player with:
 /ec book <playerName> 1
 ```
 
-Give VIP players their own book by triggering this command when they join,
-or via a permission-based ExecutableEvents event.
+Nothing gives a book to a rank, a world or a permission by itself: run this command for the right players
+from the plugin you already use for menus, NPCs or ranks.
 
 :::tip
 Use `'**'` as a wildcard to include every recipe currently loaded.

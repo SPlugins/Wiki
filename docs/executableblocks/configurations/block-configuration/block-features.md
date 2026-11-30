@@ -2,6 +2,8 @@ import CustomTag from '@site/src/components/CustomTag';
 
 # Block Features
 
+Premium features are labeled with the tag: <CustomTag type="premium" />
+
 
 ## Activators
 
@@ -137,9 +139,9 @@ executableItem: hack
 
 * Required: NO
 
-## Title Features 
+## Title Features <CustomTag type="premium" />
 
-It supports [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) and [CMI](https://www.spigotmc.org/resources/3742/)
+On Minecraft 1.20.4 and above the title is a text display of the game: no hologram plugin is needed. To use [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) or [CMI](https://www.spigotmc.org/resources/3742/) instead, set `hologramsPlugin` in the [SCore config](/tools-for-all-plugins-score/score/general-config.md). On older versions one of these three plugins is required.
 
 ### ACTIVE TITLE 
 
@@ -271,7 +273,7 @@ containerFeatures:
   inventoryTitle: INVENTORY TITLE
 ```
 
-## Furnace features
+## Furnace features <CustomTag type="premium" />
 
 ### furnaceSpeed
 
@@ -387,7 +389,7 @@ beehiveFeatures:
 With a [LOOP activator and `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), a harvested bee nest can be placed again (and so filled again) a fixed time after it was placed.
 :::
 
-## Brewing stand features
+## Brewing stand features <CustomTag type="premium" />
 
 ### brewingStandSpeed
 
@@ -407,7 +409,7 @@ Default -> 1
 Half speed of default -> 0.5
 :::
 
-## Hopper features
+## Hopper features <CustomTag type="premium" />
 
 ### amountItemsTransferred
 

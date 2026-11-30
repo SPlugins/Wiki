@@ -118,15 +118,15 @@ Premium activators are labelled with the tag: <CustomTag type="premium" />
 * Specific placeholders:
   * %raiders% : (UUID LIST) Example "123e4567-e89b-12d3-a456-426614174000,123e4567-e89b-12d3-a456-426614174001"
 
-### REMOTE\_SERVER\_COMMAND
+### REMOTE\_SERVER\_COMMAND <CustomTag type="premium" />
 
 * Info: Activates when a command is received over RCON ([RemoteServerCommandEvent](https://jd.papermc.io/paper/1.14.4/index.html?org/bukkit/event/server/RemoteServerCommandEvent.html)).
 
-### SERVICE\_REGISTER
+### SERVICE\_REGISTER <CustomTag type="premium" />
 
 * Info: Activates when a service is registered ([ServiceRegisterEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/server/ServiceRegisterEvent.html)).
 
-### SERVICE\_UNREGISTER
+### SERVICE\_UNREGISTER <CustomTag type="premium" />
 
 * Info: Activates when a service is unregistered ([ServiceUnregisterEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/server/ServiceUnregisterEvent.html)).
 
@@ -613,7 +613,7 @@ Premium activators are labelled with the tag: <CustomTag type="premium" />
 
 * Info: Activates when a fluid level changes in the world.
 
-### ITEMSADDER\_PLAYER\_BLOCK\_BREAK <CustomTag type="premium" />
+### ITEMSADDER\_PLAYER\_BLOCK\_BREAK
 
 * Info: Activates when a player breaks a custom block from the [ItemsAdder](https://www.spigotmc.org/resources/itemsadder.73355/) plugin.
 
@@ -643,10 +643,6 @@ Premium activators are labelled with the tag: <CustomTag type="premium" />
 ### SIGN\_CHANGE <CustomTag type="premium" />
 
 * Info: Activates when a player edits and confirms the text on a sign.
-
-### SPAWN\_CHANGE <CustomTag type="premium" />
-
-* Info: Activates when the world spawn location changes.
 
 ### SPONGE\_ABSORB <CustomTag type="premium" />
 
