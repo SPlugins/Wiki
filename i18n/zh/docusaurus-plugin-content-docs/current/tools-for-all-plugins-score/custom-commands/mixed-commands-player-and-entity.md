@@ -1,10 +1,10 @@
 ---
 description: >-
-  本页介绍 ExecutableItems 中可同时用于玩家和实体的混合命令，按字母顺序列出
-  AROUND、HITSCAN、DAMAGE、TELEPORT、PARTICLE
-  等命令的参数设置、占位符、使用注意事项与完整配置示例，帮助你在自定义物品中灵活运用。
-source_hash: 8e288b53710ee67c
-translated_at: '2026-11-13T18:06:22.404Z'
+  本页介绍 ExecutableItems 中同时适用于玩家和实体的混合命令，涵盖
+  AROUND、DAMAGE、TELEPORT、HITSCAN_ENTITIES
+  等命令的参数设置、占位符用法和示例，并按字母顺序排列，方便你在配置时快速查找所需命令。
+source_hash: 85a12e51973cc62f
+translated_at: '2026-12-04T21:41:42.495Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 # 混合命令（玩家与实体）
@@ -27,9 +27,9 @@ _按字母顺序排列_
 * 说明：为玩家/实体添加临时属性
 * 命令设置：
     * `{attribute}` ：[属性列表](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html#field-summary)
-    * `{amount}` ：临时属性将拥有的 Double 数值
+    * `{amount}` ：临时属性所具有的 Double 数值
     * `{operation}` ：[运算方式列表](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html#enum-constant-summary)
-    * `{time in ticks}` ：属性过期前的持续时间
+    * `{time in ticks}` ：属性失效前的持续时间
 * 示例：
   * `ADD_TEMPORARY_ATTRIBUTE GRAVITY 2 ADD_NUMBER 5`
   * `ADD_TEMPORARY_ATTRIBUTE attribute:SCALE amount:1.2 operation:ADD_NUMBER timeinticks:120`
@@ -37,7 +37,7 @@ _按字母顺序排列_
 ### ALL\_PLAYERS
 
 * 说明：以所有玩家为目标。
-* 命令设置：
+* 命令设置： 
   * `{command}`：将要执行的命令
 * 示例：
 
@@ -57,7 +57,7 @@ activators:
     - ALL_PLAYERS SEND_MESSAGE %entity% has been hit by %player%
 ```
 
-运行多条命令：给所有玩家随机发放一个物品，每位玩家得到的物品不会相同。
+运行多个命令：给所有玩家随机物品，每个玩家获得的物品不会相同。
 
 ```yaml
 activators:
@@ -78,7 +78,7 @@ activators:
 ### ALL\_MOBS
 
 * 说明：以所有玩家为目标。
-* 命令设置：
+* 命令设置： 
     * `{command(s)}`：将要执行的命令
 * 示例：
 
@@ -105,7 +105,7 @@ activators:
 
 ```
 
-运行多条 playerCommands：
+运行多个 playerCommands：
 
 ```yaml
 activators:
@@ -125,29 +125,29 @@ activators:
 ```
 
 :::info
-支持黑名单和白名单
+它支持黑名单和白名单
 :::
 
 ### AROUND
 
-* 说明：以特定半径内的玩家为目标，并让他们运行命令
+* 说明：以指定半径内的玩家为目标，并让他们运行命令
 * 命令设置：
   * `{distance}`：命令选取玩家的半径范围（默认 3）
   * `{displayMsgIfNoPlayer}`：（true 或 false）当物品是否成功选中玩家时，是否通知使用者（默认 true）
   * `{throughBlocks}`：是否影响位于方块后面的玩家（默认 true）
   * `{safeDistance}`：如果目标与发起者之间的距离小于或等于 safeDistance 的值，则该目标不会受到影响。（默认 0）
-  * `{offsetYaw}`：你希望偏移所朝向的 yaw 方向（与原点的 yaw 值无关）
-  * `{offsetPitch}`：你希望偏移所朝向的 pitch 方向（与原点的 yaw 值无关）
-  * `{offsetDistance}`：在计算出 offsetYaw 和 offsetPitch 之后，使用该值将 AROUND 命令的位置/中心点从原点的 xyz 坐标处移开。
-  * `{limit}`：可以受影响的目标数量
-  * `{sort}`：对 limit 选项很有用。
-    * NEAREST：选择距离原点最近的实体。
-    * RANDOM：在命令范围内随机选择任意实体。
-  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（之后将更新为支持其他领地插件的检查）
+  * `{offsetYaw}`：你希望偏移所使用的 yaw 方向（与原点的 yaw 值无关）
+  * `{offsetPitch}`：你希望偏移所使用的 pitch 方向（与原点的 yaw 值无关）
+  * `{offsetDistance}`：在计算出 offsetYaw 和 offsetPitch 之后，使用该值将 AROUND 命令的位置/中心点从原点的 xyz 位置移开。
+  * `{limit}`：可受影响的目标数量 
+  * `{sort}`：对 limit 选项很有用。 
+    * NEAREST ：选择离原点最近的实体。
+    * RANDOM ：在命令范围内随机选择任意实体。
+  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（后续将更新为支持其他领地插件的检查）
   * `{commands}`：将对目标玩家执行的命令。
 
 :::tip
-你可以添加**多条命令**！请使用分隔符 `<+>`
+你可以添加**多个命令**！请使用分隔符 `<+>`
 
 示例：`SEND_MESSAGE &cYou will be damaged in 5 seconds <+> DELAY 5 <+> DAMAGE 5`
 :::
@@ -159,7 +159,7 @@ activators:
 :::
 
 :::info
-**目标数量：**`%around_target_count%` 返回命令所选中的玩家数量。每个目标得到的数值相同，它统计的是经过 `distance`、`safeDistance`、`throughBlocks`、`regionCheck` 和 `limit` 筛选后保留的目标。对每个目标进行检查的 `CONDITIONS(...)` 不计算在内。它支持 `+N` / `-N` 简写：`%around_target_count%-1`。
+**目标数量：**`%around_target_count%` 返回该命令选中的玩家数量。每个目标得到的值相同，统计的是经过 `distance`、`safeDistance`、`throughBlocks`、`regionCheck` 和 `limit` 筛选后保留的目标。对每个目标进行检查的 `CONDITIONS(...)` 不计入。它支持 `+N` / `-N` 简写：`%around_target_count%-1`。
 
 示例：`AROUND distance:10 displayMsgIfNoPlayer:false SEND_MESSAGE &eYou are one of the %around_target_count% players hit !`
 :::
@@ -176,7 +176,7 @@ activators:
     - AROUND distance:20 displayMsgIfNoPlayer:false execute at %around_target% run summon lightning_bolt
 ```
 
-向距离在 5 到 10 格之间的玩家发送消息
+向 5 到 10 格之间的玩家发送消息
 
 ```yaml
 activators:
@@ -243,9 +243,9 @@ activators:
 
       \<my\_placeholder\_name> 是占位符的名称
 
-      \<comparator> 比较运算符："`<`"、"`<=`"、"`=`"、"`>`"、"`>=`"
+      \<comparator> 比较符："`<`"、"`<=`"、"`=`"、"`>`"、"`>=`"
 
-      \<value> 是值
+      \<value> 数值
 
  你可以使用分隔符 "&&" 添加多个条件
 :::
@@ -261,7 +261,7 @@ activators:
 ```
 
 :::info
-请注意，CONDITIONS() 部分会使用被 AROUND 命令选中的玩家来解析其中的占位符。因此，上面的占位符实际执行的是：检查目标的生命值是否大于 10，并且被 AROUND 命令选中的该玩家名称是否为 "2Ssomar"
+请注意，CONDITIONS() 部分会以被 AROUND 命令选中的玩家来解析其中的占位符。因此上面的占位符实际上是在检查目标的生命值是否大于 10，以及被 AROUND 命令选中的该玩家是否名为 "2Ssomar"
 :::
 
 ```yaml
@@ -281,17 +281,17 @@ activators:
 ```
 
 :::info
-来自 ExecutableItems、ExecutableBlocks 等插件的占位符，不会使用受 AROUND 命令影响的玩家来解析。
+来自 ExecutableItems、ExecutableBlocks 等插件的占位符不会以受 AROUND 命令影响的玩家来解析。
 
-例如，在 ExecutableBlocks 中，CONDITIONS(%var\_faction%=%::factionsuuid\_faction\_name::%) 的作用是检查方块的 factions 变量值是否等于被选中玩家的派系\
+例如，对于 ExecutableBlocks，CONDITIONS(%var\_faction%=%::factionsuuid\_faction\_name::%) 会检查方块的 factions 变量值是否等于被选中玩家的派系\
 占位符来源：[PlaceholderAPI](https://factions.support/placeholderapi/))
 :::
 
 ### BACK\_DASH
 
-* 说明：将玩家/目标朝其面向方向的反方向发射出去**（你无法在空中被发射）**
+* 说明：将玩家/目标向其面朝方向的反方向发射（**你无法在空中被发射**）
 * 命令设置：
-  * `{amount}`：发射力度的数值
+  * `{amount}`：发射的力度
 * 示例：
 
 ```yaml
@@ -314,7 +314,7 @@ activators:
 
 * 说明：点燃玩家/目标
 * 命令设置：
- * `{timeinsecs}`：燃烧时间（秒）
+ * `{timeinsecs}`：燃烧时间，单位为秒
 * 示例：
 
 ```yaml
@@ -360,7 +360,7 @@ activators:
 
 * 说明：复制目标的效果
 * 命令设置：
-  * `[limitDuration]`：（可选）（默认 = 无限制）例如目标拥有 3 分钟的中毒效果，如果你将其限制为 5 秒，那么你只会获得 5 秒的中毒效果
+  * `[limitDuration]`：（可选）（默认 = 无限制）例如目标有 3 分钟的中毒效果，如果你将其限制为 5 秒，你只会获得 5 秒的中毒效果
 * 示例：
 
 ```yaml
@@ -405,7 +405,7 @@ activators:
     - CUSTOMDASH1 %entity_x% %entity_y% %entity_z% true # This will dash up the entity
 ```
 
-如果你的激活器涉及两种类型的目标，则可以这样做
+如果激活器涉及两种类型的目标，你可以这样做
 
 * 示例 1 | 玩家 - 实体实例 | 让玩家向实体冲刺
 
@@ -440,7 +440,7 @@ activators:
     blockCommands: []
 ```
 
-你可以通过多次运行该命令来增加力度（但不能在同一个 tick 内运行，必须在时间上错开，否则没有意义，因为这样会让玩家从同一位置向该位置冲刺），示例：
+你可以多次运行该命令来增强力度（但不能在同一个 tick 内运行，必须在时间上错开，否则没有意义，因为这相当于让玩家从同一位置朝该位置冲刺），示例：
 
 * 手动多次运行
 
@@ -471,12 +471,12 @@ activators:
 
 ### CUSTOMDASH2
 
-* 说明：将你从指定位置向远处发射
+* 说明：将你从指定位置发射开
 * 命令设置：
   * `{x}`：X 坐标
   * `{y}`：Y 坐标
   * `{z}`：Z 坐标
-  * `{strength}`：冲刺力度
+  * `{strength}`：冲刺的力度
 * 示例：
 
 ```yaml
@@ -495,7 +495,7 @@ activators:
     - CUSTOMDASH2 %entity_x% %entity_y% %entity_z% 5 # This will dash down the entity with strength 5
 ```
 
-如果你的激活器涉及两种类型的目标，则可以这样做
+如果激活器涉及两种类型的目标，你可以这样做
 
 * 示例 1 | 玩家 - 实体实例 | 让玩家远离实体冲刺
 
@@ -557,21 +557,21 @@ activators:
 
 ### DAMAGE
 
-* 说明：对玩家造成指定数量的伤害。（通过此命令造成的伤害会被计为玩家伤害）
-  * 此命令会触发 ExecutableItems 和 ExecutableEvents 中与伤害相关的激活器
-  *   如果激活器中涉及玩家，则 spigot 伤害类型为 ENTITY\_ATTACK。
+* 说明：对玩家造成指定数量的伤害。（通过该命令造成的伤害会被视为玩家伤害）
+  * 该命令会触发 ExecutableItems 和 ExecutableEvents 中与伤害相关的激活器
+  *   如果激活器中涉及玩家，则 Spigot 伤害类型为 ENTITY\_ATTACK。
 
-      否则，spigot 伤害类型为 CUSTOM
+      否则，Spigot 伤害类型为 CUSTOM
 * 命令设置：
-  * `{amount}`：伤害量（以生命值点数计，而非心形数）
-  * `{amplified If Strength Effect}`：true 或 false，力量 1 -> + 1.5 点伤害，....
-  * `{amplified with attack attribute}`：true 或 false，会获取你所有现有 ATTACK_DAMAGE 属性中运算方式为 `MULTIPLY_SCALAR_1` 的数值之和，并根据你当前的攻击伤害（如果启用，包括力量效果）进行相乘
+  * `{amount}`：伤害数值，单位为生命值点数（不是心形）
+  * `ifStr:`（默认 false）：true 或 false，是否受 Strength 效果加成，Strength 1 -> + 1.5 伤害，....
+  * `ifAttr:`（默认 false）：true 或 false，是否受攻击属性加成：它会获取你所有现有的、运算方式为 `MULTIPLY_SCALAR_1` 的 ATTACK_DAMAGE 属性之和，并根据你当前的攻击伤害（若启用则包括 Strength 效果）对其进行相乘
   <br/>
   :::info
   公式：  
   `total damage` = (`amount` * `strength effect`) * (`sum of all of your attack damage attributes with the operator (add_multiplied_total/MULTIPLY_SCALAR_1)`+1) 
   :::
-  * `{damageType}`：伤害类型 -> [DamageType 列表](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/damage/DamageType.html)
+  * `type:` 伤害类型，例如 `type:MAGIC` -> [DamageType 列表](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/damage/DamageType.html)
 * 示例：
 
 ```yaml
@@ -607,24 +607,24 @@ activators:
 ```
 
 :::info
-若要造成真实伤害，你可以使用：\
+要造成真实伤害，你可以使用：\
 \- 1.20.5++ 使用 /minecraft\:damage 命令，例如\
 minecraft\:damage %target% 10 by %player%\
 \
-\- 1.20.5-- 使用 REGAIN HEALTH 命令，这不是最佳方案，但可以作为变通办法。
+\- 1.20.5-- 使用 REGAIN HEALTH 命令，这不是最佳方案，但可作为变通办法。
 :::
 
 ### DAMAGE\_NO\_KNOCKBACK
 
-* 说明：对玩家造成指定数量的伤害，且不施加击退。（通过此命令造成的伤害不会被计为玩家伤害，更接近间接伤害）
-  * 此命令会触发 ExecutableItems 和 ExecutableEvents 中与伤害相关的激活器
-  *   如果激活器中涉及玩家，则 spigot 伤害类型为 ENTITY\_ATTACK。
+* 说明：对玩家造成指定数量的伤害，且不产生击退。（通过该命令造成的伤害不会被视为玩家伤害，更接近间接伤害）
+  * 该命令会触发 ExecutableItems 和 ExecutableEvents 中与伤害相关的激活器
+  *   如果激活器中涉及玩家，则 Spigot 伤害类型为 ENTITY\_ATTACK。
 
-      否则，spigot 伤害类型为 CUSTOM
+      否则，Spigot 伤害类型为 CUSTOM
 * 命令设置：
-  * `{amount}`：伤害量（以生命值点数计，而非心形数）
-  * `{amplified If Strength Effect}`：true 或 false，力量 1 -> + 1.5 点伤害，....
-  * `{amplified with attack attribute}`：true 或 false，拥有 500% 额外伤害的玩家，该命令将造成 5 x "\<damage>"。
+  * `{amount}`：伤害数值，单位为生命值点数（不是心形）
+  * `ifStr:`（默认 false）：true 或 false，是否受 Strength 效果加成，Strength 1 -> + 1.5 伤害，....
+  * `ifAttr:`（默认 false）：true 或 false，是否受攻击属性加成：如果玩家有 500% 的额外伤害，该命令将造成 5 x "\<damage>"。
 * 示例：
 
 ```yaml
@@ -661,13 +661,13 @@ activators:
 
 ### DAMAGE\_BOOST
 
-* 说明：让你为自己添加自定义伤害加成
-  * 此命令也会提升自定义命令的伤害，例如（DAMAGE、DAMAGE\_NO\_KNOCKBACK）
-  * 此命令不会提升投射物的伤害
+* 说明：让你为自己赋予自定义伤害加成
+  * 该命令同样会加成自定义命令的伤害，例如（DAMAGE、DAMAGE\_NO\_KNOCKBACK）
+  * 该命令不会加成投射物的伤害
 * 命令设置：
-  * `{modification in percentage example 100}`：加成的数值。示例如下：
-    * 50 = 使你造成的伤害 +50%
-    * -80 = 使你造成的伤害 -80%
+  * `{modification in percentage example 100}`：加成数值。示例如下：
+    * 50 = 让你造成的伤害 +50%
+    * -80 = 让你造成的伤害 -80%
   * `{timeinticks}`：自定义伤害加成的持续时间
 * 示例：（下面的命令会让你在 10 秒内造成的伤害 +50%）
 
@@ -688,7 +688,7 @@ activators:
 
 ```
 
-此命令可以多次使用，加成会叠加。在这个示例中，你会看到在 \[0-10] 秒内玩家会多造成 50% 的伤害，在 \[10-20] 秒内会多造成 100% 的伤害，然后在 \[20-30] 秒内多造成 50% 的伤害，这是因为在 \[10-20] 秒内叠加了两个 DAMAGE\_BOOST 命令。
+该命令可以多次使用，加成会叠加。在这个示例中，你会看到在 \[0-10] 秒内玩家造成的伤害多 50%，在 \[10-20] 秒内造成的伤害多 100%，然后在 \[20-30] 秒内造成的伤害多 50%，这是因为在 \[10-20] 秒内叠加了两个 DAMAGE\_BOOST 命令。
 
 ```yaml
 activators:
@@ -702,11 +702,11 @@ activators:
 
 ### DAMAGE\_RESISTANCE
 
-* 说明：通过为自己设置自定义的受伤倍率，让你为自己添加自定义伤害抗性
+* 说明：通过为自己设置自定义的受到伤害倍率，让你获得自定义伤害抗性
 * 命令设置：
-  * `{modification in percentage example 100}`：倍率的数值。示例如下：
-    * 50 = 使你受到的伤害 +50%\
-      -80 = 使你受到的伤害 -80%
+  * `{modification in percentage example 100}`：倍率数值。示例如下：
+    * 50 = 让你受到的伤害 +50%\
+      -80 = 让你受到的伤害 -80%
   * `{timeinticks}`：自定义伤害抗性的持续时间
 * 示例：（下面的命令会让你在 10 秒内受到的伤害 +50%）
 
@@ -716,10 +716,10 @@ activators:
 
 ### EQUIPMENT\_VISUAL\_REPLACE
 
-* 说明：在视觉上（不会有丢失物品的风险）用指定材质替换某个装备栏位
-  * 需要 [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)。
-  * 能看到该玩家/实体的玩家（以及该玩家自己）都会看到这一视觉效果。之后走近的玩家也会看到。
-  * 一个实体的每个栏位只有一个视觉效果：在同一栏位上再次使用 EQUIPMENT\_VISUAL\_REPLACE 会替换之前的效果，并使用新的时间。视觉效果会在 `{timeinticks}` 之后结束，或通过 EQUIPMENT\_VISUAL\_CANCEL 结束，或在实体死亡、消失或玩家离开时结束。
+* 说明：以视觉方式（不会有丢失物品的风险）将装备栏位替换为指定材质的物品
+  * 它需要 [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)。
+  * 能看到该玩家/实体的玩家（以及该玩家本人）都会看到这一视觉效果。之后走近的玩家也会看到。
+  * 每个实体的每个栏位只有一个视觉效果：在同一栏位上再次使用 EQUIPMENT\_VISUAL\_REPLACE 会以新的时间替换之前的效果。视觉效果会在 `{timeinticks}` 之后结束，或通过 EQUIPMENT\_VISUAL\_CANCEL 结束，或在实体死亡、消失或玩家离开时结束。
 * 命令设置：
   * `{EquipmentSlot}`：栏位
     * 选项：
@@ -729,10 +729,10 @@ activators:
       * 37
       * 38
       * 39
-  * `{material}`：你想要替换成的材质的物品 ID 或 EI ID
-  * `{amount}`：堆叠数量
+  * `{material}`：你想替换成的材质的物品 ID 或 EI ID
+  * `{amount}`：堆叠数量 
   * `{timeinticks}`：伪装持续的时间。（20 ticks = 1 秒）
-*   示例：
+*   示例： 
 
 ```yaml
 - EQUIPMENT_VISUAL_REPLACE 39 CARVED_PUMPKIN 1 100
@@ -745,7 +745,7 @@ activators:
 ### EQUIPMENT\_VISUAL\_CANCEL
 
 * 说明：取消 EQUIPMENT\_VISUAL\_REPLACE 命令
-  * 它对玩家和生物都有效：能看到该实体的玩家会在这个栏位上重新看到其真实的物品。
+  * 它对玩家和生物都有效：能看到该实体的玩家会在此栏位重新看到其真实的物品。
 * 命令设置：
   * `{EquipmentSlot}`：栏位
     * 选项：
@@ -768,8 +768,8 @@ activators:
   * **栏位模式**：丢弃指定物品栏栏位中的物品
   * **EI ID 模式**：丢弃物品栏中所有与给定 ExecutableItem ID 匹配的物品（仅限玩家）
 * 命令设置：
-  * `slot:`：数字，-1 表示主手（默认：-1）。请参阅下方的栏位参考图。
-  * `ei_id:`：要丢弃的 ExecutableItem 的 ID（提供后会覆盖栏位模式）
+  * `slot:`：数字，-1 表示主手（默认：-1）。请参见下方的栏位参考图。
+  * `ei_id:`：要丢弃的 ExecutableItem 的 ID（提供时会覆盖栏位模式）
 
 ![](https://media.ssomar.com/m/docs-img-slots-info.png)
 
@@ -788,11 +788,11 @@ activators:
 
 ### FRONTDASH
 
-* 说明：将玩家/目标朝其面向的方向发射出去
+* 说明：将玩家/目标向其面朝的方向发射
 * 命令设置：
-  * `{number}`：发射力度的数值
-  * `{custom_y}` ：设置垂直方向的助推（如果你不想跳得太高，建议设置为 0.5 - 1 之类的较小数值。）
-  * `{falldamage}`：设置启用或禁用摔落伤害
+  * `{number}`：发射的力度
+  * `{custom_y}` ：设置垂直方向的提升（如果你不想跳得太高，建议设置一个较小的值，如 0.5 - 1。）
+  * `{falldamage}`：设置是否启用摔落伤害
 * 示例：
 
 ```yaml
@@ -803,7 +803,7 @@ activators:
 
 * 说明：应用 Minecraft 1.18 粉雪的冻结效果
 * 命令设置：
- * `{time in ticks}`：冻结时间（单位为 tick）。（20 ticks = 1 秒）
+ * `{time in ticks}`：冻结时间，单位为 ticks。（20 ticks = 1 秒）
 * 示例：
 
 ```yaml
@@ -814,7 +814,7 @@ activators:
 
 * 说明：为玩家应用发光效果
 * 命令设置：
-  * `{time in ticks}`：发光持续时间（单位为 tick）
+  * `{time in ticks}`：发光持续时间，单位为 ticks
   * `{color}`：发光的颜色。[颜色参考](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Color.html)
 * 示例：
 
@@ -824,24 +824,24 @@ activators:
 
 ### HITSCAN\_ENTITIES
 
-* 说明：允许沿着特定方向对实体运行命令
+* 说明：允许朝某个方向对实体运行命令
 * 命令设置：
-  * `{range}`：实体与你的距离在多远范围内可以被 HITSCAN 命令选中
-  * `{radiusOfHitscan}`：圆柱体有多宽。基本上就是射出子弹与射出炮弹的区别。
+  * `{range}`：实体距离多远时仍可被 HITSCAN 命令选中
+  * `{radiusOfHitscan}`：圆柱体的宽度。这基本上就相当于射出子弹与射出炮弹的区别。
   * `{pitch}`：相对于玩家 pitch 的射击方向
   * `{yaw}`：与 Pitch 相同，但针对 yaw
   * `{leftRightShift}`：
     * -5 = hitscan 从左侧 5 格处开始。
     * 0 = Hitscan 以玩家所在位置为中心。
-    * 5 = hitscan 从玩家右侧 5 格处开始。
-  * `{yShift}`：与左右相同，只是轴向不同。
+    * 5 = hitscan 从玩家右侧 5 格处开始。 
+  * `{yShift}`：与左右相同，只是轴不同。 
   * `{throughEntities}`：布尔值：HITSCAN 是否可以穿过实体。
   * `{throughBlocks}`：布尔值：HITSCAN 是否可以穿过方块。
-  * `{limit}`：可以受影响的目标数量
+  * `{limit}`：可受影响的目标数量
   * `{sort}`：对 limit 选项很有用。
-    * NEAREST：选择距离原点最近的实体。
-    * RANDOM：在命令范围内随机选择任意实体。
-  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（之后将更新为支持其他领地插件的检查）
+    * NEAREST ：选择离原点最近的实体。
+    * RANDOM ：在命令范围内随机选择任意实体。
+  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（后续将更新为支持其他领地插件的检查）
   * `{command(s)}`：与 AROUND 命令相同，你可以输入 `command1 <+> command2` ... 并使用占位符 %around\_target%
 * 示例：
 
@@ -850,46 +850,46 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 ```
 
 :::info
-`HITSCAN_ENTITIES` 之后的命令（以及每个 `<+>` 之后的命令）会像实体命令一样，在**每个被命中的实体**上运行：`REGAIN_HEALTH 4` 会治疗被命中的实体，而不是施法者。若要作用于施法者，请使用带有 `%player%` 的原版命令，例如 `HITSCAN_ENTITIES range:8 DAMAGE 4 <+> effect give %player% instant_health 1 0 true`。
+`HITSCAN_ENTITIES` 之后的命令（以及每个 `<+>` 之后的命令）会像实体命令一样，对**每个被命中的实体**运行：`REGAIN_HEALTH 4` 治疗的是被命中的实体，而不是施法者。若要作用于施法者，请使用带有 `%player%` 的原版命令，例如 `HITSCAN_ENTITIES range:8 DAMAGE 4 <+> effect give %player% instant_health 1 0 true`。
 :::
-* 辅助理解的图片：
+* 图示说明：
 ![](https://media.ssomar.com/m/docs-img-hitscan-entities.png)
 
 ### HITSCAN\_PLAYERS
 
-* 说明：允许沿着特定方向对玩家运行命令
+* 说明：允许朝某个方向对玩家运行命令
 * 命令设置：
-  * `{range}`：实体与你的距离在多远范围内可以被 HITSCAN 命令选中
-  * `{radiusOfHitscan}`：圆柱体有多宽。基本上就是射出子弹与射出炮弹的区别。
+  * `{range}`：实体距离多远时仍可被 HITSCAN 命令选中
+  * `{radiusOfHitscan}`：圆柱体的宽度。这基本上就相当于射出子弹与射出炮弹的区别。
   * `{pitch}`：相对于玩家 pitch 的射击方向
   * `{yaw}`：与 Pitch 相同，但针对 yaw
   * `{leftRightShift}`：
     * -5 = hitscan 从左侧 5 格处开始。
     * 0 = Hitscan 以玩家所在位置为中心。
     * 5 = hitscan 从玩家右侧 5 格处开始。
-  * `{yShift}`：与左右相同，只是轴向不同。
+  * `{yShift}`：与左右相同，只是轴不同。
   * `{throughEntities}`：布尔值：HITSCAN 是否可以穿过实体。
   * `{throughBlocks}`：布尔值：HITSCAN 是否可以穿过方块。
-  * `{limit}`：可以受影响的目标数量
+  * `{limit}`：可受影响的目标数量
   * `{sort}`：对 limit 选项很有用。
-    * NEAREST：选择距离原点最近的实体。
-    * RANDOM：在命令范围内随机选择任意实体。
-  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（之后将更新为支持其他领地插件的检查）
+    * NEAREST ：选择离原点最近的实体。
+    * RANDOM ：在命令范围内随机选择任意实体。
+  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（后续将更新为支持其他领地插件的检查）
   * `{command(s)}`：与 AROUND 命令相同，你可以输入 `command1 <+> command2` ... 并使用占位符 %around\_target%
 * 示例：
 
 ```yaml
 - HITSCAN_PLAYERS range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throughBlocks:true throughEntities:true DAMAGE 5 <+> JUMP 5
 ```
-* 辅助理解的图片：
+* 图示说明：
   ![](https://media.ssomar.com/m/docs-img-hitscan-players.png)
 
 ### INVULNERABILITY
 
 * 说明：让玩家在一定时间内处于无敌状态
 * 命令设置：
- * `{ticks}`：无敌时间（单位为 tick）。（20 ticks = 1 秒）
-  * 支持负值，用于减少无敌时间，例如受击后的无敌时间。
+ * `{ticks}`：无敌时间，单位为 ticks。（20 ticks = 1 秒）
+  * 它支持负值，用于减少无敌时间，例如被击中后的无敌时间。
 * 示例：
 
 ```yaml
@@ -900,8 +900,8 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 
 * 说明：将玩家发射到空中
 * 命令设置：
-  * `{number}`：发射力度
-  * `{fall damage}`：（可选）（默认 = false）选择是否希望该命令带有摔落伤害。
+  * `{number}`：发射的力度
+  * `{fall damage}`：（可选）（默认 = false）选择该命令是否会产生摔落伤害。
 * 示例：
 
 ```yaml
@@ -910,7 +910,7 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 
 ### LAUNCH\_ENTITY
 
-* 说明：朝你的方向发射一个实体
+* 说明：向你所面朝的方向发射一个实体
 * 命令设置：
   * `{entityType}`：被发射实体的生物 ID（全大写）[EntityType 列表](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
   * `{speed}`：（数字，Double）定义实体的速度
@@ -939,7 +939,7 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
   * `{knockback}`：true/false，是否击退目标（默认：false）
   * `{element}`：指定攻击属于哪种元素（默认：FIRE）
     * 参考：[MythicLib 元素列表](https://gitlab.com/phoenix-dvpmt/mythiclib/-/blob/master/mythiclib-plugin/src/main/resources/default/elements.yml?ref_type=heads)
-  * `{crit}`：true/false，是否将攻击者的 `CRITICAL_STRIKE_POWER` 加入伤害公式（默认：false）
+  * `{crit}`：true/false，是否将攻击者的 `CRITICAL_STRIKE_POWER` 加入伤害计算公式（默认：false）
     * 公式：`number * (number * (total critical_strike_power/100))`
 * 示例：
 
@@ -949,29 +949,29 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 
 ### MOB\_AROUND
 
-* 说明：以特定半径内的实体为目标，并让它们运行命令
-  * 可用的实体 -> [LivingEntity 列表](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
+* 说明：以指定半径内的实体为目标，并让它们运行命令
+  * 可用实体 -> [LivingEntity 列表](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
 * 命令设置：
   * `{distance}`：命令选取实体的半径范围
-  * `{displayMsgIfNoEntity}`：（true 或 false）当未能选中任何生物时，是否通知物品使用者。
+  * `{displayMsgIfNoEntity}`：（true 或 false）当物品未能选中任何生物时，是否通知使用者。
     * **设置为 false 可隐藏该消息**
   * `{throughBlocks}`：是否影响位于方块后面的生物
   * `{safeDistance}`：如果目标与发起者之间的距离小于或等于 safeDistance 的值，则该目标不会受到影响。
-  * `{offsetYaw}`：你希望偏移所朝向的 yaw 方向（与原点的 yaw 值无关）
-  * `{offsetPitch}`：你希望偏移所朝向的 pitch 方向（与原点的 yaw 值无关）
-  * `{offsetDistance}`：在计算出 offsetYaw 和 offsetPitch 之后，使用该值将 AROUND 命令的位置/中心点从原点的 xyz 坐标处移开。
-  * `{limit}`：可以受影响的目标数量
+  * `{offsetYaw}`：你希望偏移所使用的 yaw 方向（与原点的 yaw 值无关）
+  * `{offsetPitch}`：你希望偏移所使用的 pitch 方向（与原点的 yaw 值无关）
+  * `{offsetDistance}`：在计算出 offsetYaw 和 offsetPitch 之后，使用该值将 AROUND 命令的位置/中心点从原点的 xyz 位置移开。
+  * `{limit}`：可受影响的目标数量
   * `{sort}`：对 limit 选项很有用。
-    * NEAREST：选择距离原点最近的实体。
-    * RANDOM：在命令范围内随机选择任意实体。
-  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（之后将更新为支持其他领地插件的检查）
-  * `{nonliving}`：true/false。如果为 true，它还会以箭矢和盔甲架等其他实体为目标。启用此参数时运行实体命令所出现的任何 bug，很可能会因范围蔓延而被忽略。
-  * 你可以在命令的任意位置添加以下任一项，对实体设置黑名单或白名单：
+    * NEAREST ：选择离原点最近的实体。
+    * RANDOM ：在命令范围内随机选择任意实体。
+  * `{regionCheck}`：true/false。如果为 true，AROUND 命令会检查目标是否位于野外或施法者的领地内（以 GriefPrevention 插件为准）（后续将更新为支持其他领地插件的检查）
+  * `{nonliving}`：true/false。如果为 true，它还会以箭、盔甲架等其他实体为目标。启用该参数时，运行实体命令所出现的任何 bug 很可能会因范围蔓延而被忽略。
+  * 你可以在命令的任意位置添加以下内容，对实体设置黑名单（BLACKLIST）或白名单（WHITELIST）：
     * BLACKLIST(ZOMBIE,ARMOR\_STAND)
     * WHITELIST(CHICKEN)
 
 :::tip
-你可以添加**多条命令**！请使用分隔符 `<+>`
+你可以添加**多个命令**！请使用分隔符 `<+>`
 
 示例：`minecraft:effect give .. <+> DELAY 5 <+>  DAMAGE 5`
 :::
@@ -983,7 +983,7 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 :::
 
 :::info
-**目标数量：**`%around_target_count%` 返回命令所选中的实体数量。每个目标得到的数值相同，它统计的是经过 `distance`、`safeDistance`、`throughBlocks`、`regionCheck` 以及 `WHITELIST(...)` / `BLACKLIST(...)` 和 `limit` 筛选后保留的目标。对每个目标进行检查的 `CONDITIONS(...)` 不计算在内。它支持 `+N` / `-N` 简写：`%around_target_count%-1`。
+**目标数量：**`%around_target_count%` 返回该命令选中的实体数量。每个目标得到的值相同，统计的是经过 `distance`、`safeDistance`、`throughBlocks`、`regionCheck` 以及 `WHITELIST(...)` / `BLACKLIST(...)` 和 `limit` 筛选后保留的目标。对每个目标进行检查的 `CONDITIONS(...)` 不计入。它支持 `+N` / `-N` 简写：`%around_target_count%-1`。
 
 示例：`MOB_AROUND distance:8 WHITELIST(ZOMBIE) DAMAGE %around_target_count%`
 :::
@@ -1003,7 +1003,7 @@ activators:
     - MOB_AROUND distance:10 WHITELIST(ZOMBIE`{CustomName:"*"}`) say HELLO
 ```
 
-若要在 WHITELIST/BLACKLIST 字段中使用实体 nbt，你需要安装 [NBT API](https://www.spigotmc.org/resources/nbt-api.7939/) 插件
+要在 WHITELIST/BLACKLIST 字段中使用实体 nbt，你需要安装 [NBT API](https://www.spigotmc.org/resources/nbt-api.7939/) 插件
 
 它支持 [NBT Tags](https://minecraft.fandom.com/wiki/Tutorials/Command_NBT_tags#Entities)，因此你可以添加类似这样的内容：`ZOMBIE{IsBaby:1}` 
 
@@ -1041,13 +1041,13 @@ activators:
 
 ### MOB\_NEAREST
 
-* 说明：以距离玩家/目标最近的生物为目标。
+* 说明：以离玩家/目标最近的生物为目标。
 * 命令设置：
-    * `{max accepted distance}`：该“实体”可接受的最大距离。
+    * `{max accepted distance}`：允许的"实体"最大距离。
     * `{command(s)}`：将要执行的命令
 
 :::tip
-你可以添加**多条命令**！请使用分隔符 `<+>`
+你可以添加**多个命令**！请使用分隔符 `<+>`
 
 示例：`minecraft:effect give .. <+> DELAY 5 <+> DAMAGE 5`
 :::
@@ -1087,13 +1087,13 @@ activators:
 
 ### NEAREST
 
-* 说明：以距离玩家/目标最近的玩家为目标。
+* 说明：以离玩家/目标最近的玩家为目标。
 * 命令设置：
-    * `{max accepted distance}`：该“目标”可接受的最大距离。
+    * `{max accepted distance}`：允许的"目标"最大距离。
     * `{command}`：将要执行的命令
 
 :::tip
-你可以添加**多条命令**！请使用分隔符 `<+>`
+你可以添加**多个命令**！请使用分隔符 `<+>`
 
 示例：`SEND_MESSAGE &cYou will be damaged in 5 seconds <+> DELAY 5 <+> DAMAGE 5`
 :::
@@ -1147,7 +1147,7 @@ activators:
 * 说明：在玩家/目标所在位置生成粒子。[粒子列表](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Particle.html)
 
 * 命令设置：
-  * `{type}`：粒子的类型（全大写）
+  * `{type}`：粒子类型（全大写）
   * `{quantity}`：生成的粒子数量
   * `{offset}`：粒子可能在玩家/目标所在位置生成的区域半径
   * `{speed}`：粒子的速度或大小
@@ -1161,8 +1161,8 @@ activators:
 
 * 说明：为你恢复指定数量的生命值
 * 命令设置：
-  * `{amount}`：你想要获得的生命值数量
-   * 如果你想造成“真实伤害”，它支持负值。
+  * `{amount}`：你想要恢复的生命值数量
+   * 它支持负值，以便你实现"真实伤害"。 
 * 示例：
 
 ```yaml
@@ -1221,7 +1221,7 @@ SET_HEALTH 10
 
 * 说明：强制玩家看向指定的 pitch 位置（-90/90 度，上下方向）
 * 命令设置：
-  * `{pitch_number}`：你想要输入的数字。占位符同样有效
+  * `{pitch_number}`：你想要输入的数字。也可以使用占位符
   * `{keepVelocity}`：允许保留玩家的速度
 * 示例：
 
@@ -1234,7 +1234,7 @@ SET_HEALTH 10
 
 * 说明：强制玩家看向指定的 yaw 位置（360 度，左右方向）
 * 命令设置：
-  * `{yaw_number}`：你想要输入的数字。占位符同样有效
+  * `{yaw_number}`：你想要输入的数字。也可以使用占位符
   * `{keepVelocity}`：允许保留玩家的速度
 * 示例：
 
@@ -1276,8 +1276,8 @@ SET_HEALTH 10
 
 ### STRIKELIGHTNING
 
-* 说明：在运行该命令的对象处劈下一道不造成伤害的闪电
-* 无命令设置
+* 说明：在运行该命令的对象身上劈下一道不造成伤害的闪电
+* 无命令设置 
 * 示例：
 
 ```yaml
@@ -1285,12 +1285,12 @@ SET_HEALTH 10
 ```
 
 :::info
-这与 Essentials 的 smite 命令不同。如果你想对目标降下天罚，请将其放入 target commands 或 entity commands 中，并搭配合适的激活器，例如 `PLAYER_CLICK_ON_PLAYER`。
+这与 Essentials 的 smite 命令不同。如果你想对目标使用 smite，请将其放在目标命令或实体命令中，并搭配合适的激活器，例如 `PLAYER_CLICK_ON_PLAYER`。
 :::
 
 ### STUN ENABLE/DISABLE
 
-* 说明：启用或禁用玩家的眩晕状态（会让你倒下并锁定你的视角移动）
+* 说明：启用或禁用玩家的眩晕状态（它会让你躺倒，并使你无法移动视角）
 * 命令：
   * STUN\_ENABLE
   * STUN\_DISABLE
@@ -1310,9 +1310,9 @@ SET_HEALTH 10
   * `{x}`：要传送到的位置的 x 坐标。
   * `{y}`：要传送到的位置的 y 坐标。
   * `{z}`：要传送到的位置的 z 坐标。
-  * `[pitch]`：（可选）（默认 = 保持玩家当前 pitch）传送位置的 pitch
-  * `[yaw]`：（可选）（默认 = 保持玩家当前 yaw）传送位置的 yaw
-  * `[keepVelocity]`：（可选）（默认 = true）允许不中断玩家的速度。
+  * `[pitch]`：（可选）（默认 = 保持玩家的 pitch）传送位置的 pitch
+  * `[yaw]`：（可选）（默认 = 保持玩家的 yaw）传送位置的 yaw
+  * `[keepVelocity]`：（可选）（默认 = true）允许不停止玩家的速度。
 * 示例：
 
 ```yaml
@@ -1321,10 +1321,10 @@ SET_HEALTH 10
 
 ### TELEPORT\_ON\_CURSOR
 
-* 说明：将你传送到光标所指的位置
+* 说明：将你传送到准星所指的位置
 * 命令设置：
   * `{range}`：你想要传送的距离
-  * `{acceptAir}`：若想在空中也能传送，需要将其设置为 true
+  * `{acceptAir}`：若要在空中也能传送，需要将其设置为 true
 * 示例：
 
 ```yaml
@@ -1335,8 +1335,8 @@ SET_HEALTH 10
 
 * 说明：转移物品栏中的一个物品
 * 命令设置：
-  * `{slot of launcher}`：将要移动的物品所在的栏位
-  * `{slot of receiver}`：物品将要落入的栏位
+  * `{slot of launcher}`：将被移动的物品所在的栏位
+  * `{slot of receiver}`：物品将被放置的栏位
   ![](https://media.ssomar.com/m/docs-img-slots-info.png)
 * 示例：
 
@@ -1346,7 +1346,7 @@ SET_HEALTH 10
 
 ### UNSAFE\_TELEPORT\_ON\_CURSOR
 
-* 说明：将你传送到光标所指的位置，且不考虑你最终是否会处于不可能存在的位置
+* 说明：将你传送到准星所指的位置，且不考虑你最终是否会落在不可能的位置
 * 命令设置：
   * `[maxRange]`：（可选）（默认 = 200）你想要传送的距离
 * 示例：
@@ -1366,7 +1366,7 @@ UNSAFE_TELEPORT_ON_CURSOR 20
 - WORLD_TELEPORT spawn_end
 ```
 
-## Animation Commands
+## 动画命令
 
 * BREAK\_BOOTS\_ANIMATION
 * BREAK\_CHESTPLATE\_ANIMATION

@@ -1,9 +1,9 @@
 ---
 description: >-
-  Elenco dei comandi dei blocchi di ExecutableBlocks e ExecutableItems: AROUND,
-  MINEINCUBE, SETBLOCK, VEIN_BREAKER e altri, con impostazioni ed esempi.
-source_hash: b9677d85e164ca24
-translated_at: '2026-11-13T17:41:27.467Z'
+  Elenco dei comandi dei blocchi con impostazioni ed esempi: AROUND, MINEINCUBE,
+  VEIN_BREAKER, SETBLOCK e altri, da usare negli attivatori di ExecutableBlocks.
+source_hash: 40b874a98f7a89ac
+translated_at: '2026-12-04T21:34:48.867Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
@@ -29,16 +29,16 @@ Esempio con un placeholder:
 :::
 
 :::info
-Attiva **HIDE USAGE** quando usi un numero grande in **MINEINCUBE**, perché può ridurre il lag che di solito si verifica spesso quando usi `MINEINCUBE 8`, per esempio
+Attiva **HIDE USAGE** quando usi un numero grande in **MINEINCUBE**, perché può ridurre il lag che di solito si verifica molto spesso quando usi `MINEINCUBE 8`, per esempio
 :::
 
 ## Comandi personalizzati
 
-_Ordinati in ordine alfabetico_
+_In ordine alfabetico_
 
 ### &lt;+&gt; (Around Command Connector)
 
-* Info: ti permette di aggiungere più comandi in una sola riga di comando. Funziona bene solo con `AROUND` e `MOB_AROUND`.
+* Info: ti permette di aggiungere più comandi in un'unica riga di comando. Funziona bene solo con `AROUND` e `MOB_AROUND`.
 * Esempio: 
 
 ```text
@@ -53,16 +53,16 @@ _Ordinati in ordine alfabetico_
 
 * Info: seleziona i giocatori in un raggio specifico e fa eseguire loro dei comandi
 * Impostazioni del comando
-    * `{distance}`: fino a che raggio il comando selezionerà i giocatori
-    * `{affectThePlayerThatActivatesTheActivator}`: true/false. Se true, non influenzerà chi lancia il comando.
-      * Situazione di esempio: quando esegui un attivatore di un ExecutableItem e quell'attivatore supporta i comandi dei blocchi,
-      ignorerà la persona che ha attivato l'attivatore. Se invece questa opzione è false, influenzerà anche te.
-    * `{throughBlocks}`: influenza o meno i mob che si trovano dietro ai blocchi
+    * `{distance}`: fino a quale raggio il comando selezionerà i giocatori
+    * `{affectThePlayerThatActivesTheActivator}`: true/false (default true). Se è true, viene influenzato anche il giocatore che ha attivato l'attivatore.
+      * Esempio di situazione: quando esegui l'attivatore di un ExecutableItem e quell'attivatore supporta i comandi dei blocchi,
+      con `affectThePlayerThatActivesTheActivator:false` ignora la persona che ha attivato l'attivatore. Con `true` (il default), influenza anche te.
+    * `{throughBlocks}`: influenza o meno i mob che si trovano dietro i blocchi
     * `{limit}`: il numero di bersagli che possono essere influenzati
     * `{sort}`: utile per l'opzione limit.
     * NEAREST : seleziona le entità più vicine all'origine.
-    * RANDOM : seleziona casualmente qualsiasi entità nel raggio del comando.
-    * `{regionCheck}`: true/false. Se true, il comando AROUND controllerà se il bersaglio si trova nella wilderness oppure nel claim di chi lancia il comando (contesto del plugin GriefPrevention) (sarà aggiornato presto per il controllo con altri plugin di claim)
+    * RANDOM : seleziona casualmente una qualsiasi entità nel raggio del comando.
+    * `{regionCheck}`: true/false. Se è true, il comando AROUND controlla se il bersaglio si trova nella zona selvaggia o nel claim di chi lancia il comando (contesto del plugin GriefPrevention) (verrà aggiornato presto per essere controllato con altri plugin di claim)
     * `{command}`: il comando che i giocatori selezionati eseguiranno
 * Esempio:
 
@@ -73,7 +73,7 @@ _Ordinati in ordine alfabetico_
 * Questo evoca un fulmine sui giocatori in un raggio di 20 blocchi attorno al blocco cliccato.
 
 :::info
-**Numero di bersagli:** `%around_target_count%` restituisce il numero di giocatori selezionati dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `affectThePlayerThatActivatesTheActivator`, `throughBlocks`, `regionCheck` e `limit`. Le `CONDITIONS(...)` controllate su ciascun bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
+**Numero di bersagli:** `%around_target_count%` restituisce il numero di giocatori selezionati dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `affectThePlayerThatActivesTheActivator`, `throughBlocks`, `regionCheck` e `limit`. Le `CONDITIONS(...)` controllate su ogni bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
 
 Esempio: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the block`
 :::
@@ -82,8 +82,8 @@ Esempio: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the 
 
 * La condizione ha questo aspetto: AROUND \<distance> CONDITIONS(\<conditions>) \<command>
 * Le condizioni funzionano con i placeholder, ma devono essere scritte come %::\_::% invece di %\_%
-  * Ad esempio %::player\_health::%
-* Per aggiungere PIÙ di una condizione usa "&&" tra le condizioni
+  * Per esempio %::player\_health::%
+* Per aggiungere PIÙ di 1 condizione usa "&&" tra le condizioni
 * Esempio:
 
 ```
@@ -91,12 +91,12 @@ Esempio: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the 
 ```
 
 :::info
-Tieni presente che la parte CONDITIONS() interpreta i placeholder al suo interno con il giocatore selezionato dal comando AROUND. Quindi, nei placeholder qui sopra, viene controllato se la salute del bersaglio è maggiore di 10 e se il giocatore selezionato dal comando AROUND si chiama "2Ssomar"
+Tieni presente che la parte CONDITIONS() elabora i placeholder al suo interno con il giocatore selezionato dal comando AROUND. Quindi, nei placeholder qui sopra, in realtà si controlla se la salute del bersaglio è maggiore di 10 e se il giocatore selezionato dal comando AROUND si chiama "2Ssomar"
 :::
 
 ### APPLY\_BONEMEAL
 
-* Info: applica lo stesso effetto che si ottiene quando un giocatore usa la farina d'ossa su un blocco (coltura)
+* Info: applica lo stesso effetto che si verifica quando un giocatore usa la farina d'ossa su un blocco (coltura)
 * Nessuna impostazione del comando
 * Esempio:
 
@@ -119,7 +119,7 @@ Tieni presente che la parte CONDITIONS() interpreta i placeholder al suo interno
 * Info: aggiunge un item in un contenitore
 * Impostazioni del comando
   * \{Item\}: item da aggiungere
-  * \[Amount]: quantità da aggiungere (il valore predefinito è 1)
+  * \[Amount]: quantità da aggiungere (il default è 1)
 * Esempio:
 
 ```
@@ -143,7 +143,7 @@ Tieni presente che la parte CONDITIONS() interpreta i placeholder al suo interno
 * Info: rimuove un item da un contenitore
 * Impostazioni del comando
   * \{Item\}: item da rimuovere
-  * \[Amount]: quantità da rimuovere (il valore predefinito è 1)
+  * \[Amount]: quantità da rimuovere (il default è 1)
 * Esempio:
 
 ```
@@ -151,7 +151,7 @@ Tieni presente che la parte CONDITIONS() interpreta i placeholder al suo interno
 ```
 
 :::info
-Non rimuoverà gli ExecutableItems se il materiale corrisponde. L'unico modo è specificarlo con EXECUTABLEITEMS:`{id}`
+Non rimuoverà gli ExecutableItems se il materiale corrisponde. L'unico modo è specificare con EXECUTABLEITEMS:`{id}`
 :::
 
 ### CONSOLEMESSAGE
@@ -197,10 +197,10 @@ Funziona con ItemsAdder
 
 * Info: fa cadere un Executable Item nella posizione del blocco
 * Impostazioni del comando
-  * `{id}`: ID dell'item dell'ExecutableItem
-  * `{quantity}`: la quantità di executable item che verrà fatta cadere
-  * `[owner]`: (facoltativo) il proprietario dell'item fatto cadere (IGN o UUID del giocatore)
-  * `[itemdata]`: (facoltativo) impostazioni dei dati dell'item, che contengono:
+  * `{id}`: ID item dell'ExecutableItem
+  * `{quantity}`: la quantità di executable item che verrà lasciata cadere
+  * `[owner]`: (opzionale) il proprietario dell'item lasciato cadere (IGN o UUID del giocatore)
+  * `[itemdata]`: (opzionale) impostazioni dei dati dell'item che contengono:
     * `Usage`: imposta il valore di utilizzo
     * `Variables`: imposta le variabili personalizzate (formato: `{key:value}`)
     * `Durability`: imposta il valore di durabilità
@@ -215,8 +215,8 @@ Funziona con ItemsAdder
 
 * Info: fa cadere un Executable Block nella posizione del blocco
 * Impostazioni del comando
-  * `{id}`: ID dell'item dell'ExecutableBlock
-  * `{quantity}`: la quantità di executable block che verrà fatta cadere
+  * `{id}`: ID item dell'ExecutableBlock
+  * `{quantity}`: la quantità di executable block che verrà lasciata cadere
 * Esempio:
 
 ```
@@ -229,7 +229,7 @@ Funziona con ItemsAdder
 * Impostazioni del comando
   * `{radius}`: il raggio in blocchi (il limite è 9), puoi aggirare il limite aggiungendo un * prima del raggio (a tuo rischio e pericolo).
   * `{drainType}`: LAVA o WATER (non serve se vuoi entrambe)
-  * `[waterlogged]`: (facoltativo) (predefinito = false) Se true e l'acqua viene drenata (`WATER` o nessun `{drainType}`), prosciuga anche i blocchi waterlogged del cubo (lastre, scale, recinzioni...) e rimuove i blocchi `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` e `BUBBLE_COLUMN` senza far cadere nulla, come fa una spugna. Solo per server 1.13+.
+  * `[waterlogged]`: (opzionale) (default = false) Se è true e l'acqua viene drenata (`WATER` o nessun `{drainType}`), asciuga anche i blocchi waterlogged del cubo (semiblocchi, scale, recinzioni...) e rimuove i blocchi `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` e `BUBBLE_COLUMN` senza far cadere nulla, come fa una spugna. Solo per server 1.13+.
 * Esempio:
 
 ```
@@ -239,7 +239,7 @@ DRAININCUBE 4 WATER waterlogged:true
 ```
 
 :::info
-Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua, che può rifluire nell'area drenata.
+Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua e questa può rifluire nell'area drenata.
 :::
 
 ### DROPITEM
@@ -253,7 +253,7 @@ Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua, che pu
   title="Material"
 />
   
-* `{quantity}`: la quantità di item che verrà fatta cadere
+* `{quantity}`: la quantità di item che verrà lasciata cadere
 * Esempio:
 
 ```
@@ -262,7 +262,7 @@ Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua, che pu
 
 ### EXPLODE
 
-* Informazioni: rompe il blocco che hai preso come bersaglio e fa apparire un TNT innescato in quella posizione
+* Informazione: rompe il blocco che hai selezionato e fa comparire un TNT innescato in quella posizione
 * Nessuna impostazione del comando
 * Esempio:
 
@@ -272,14 +272,14 @@ Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua, che pu
 
 ### FARMINCUBE
 
-* Informazioni: rompe tutte le colture in un dato raggio
+* Informazione: rompe tutte le colture in un dato raggio
 * Impostazioni del comando
   * `{radius}`: raggio dell'area delle colture che vuoi rompere. **(IL LIMITE È 9)**
-  * `{drop}`: (predefinito = true) se il blocco fa cadere o meno il loot
-  * `{onlyMaxAge}`: (predefinito = true) romperà solo le colture all'età massima
-  * `{replant}`: (predefinito = false) se la coltura verrà ripiantata o meno
-  * `{event}`: (predefinito = false, true con `runActivatorOnBlocks:true`) se la coltura genererà o meno l'evento di rottura del blocco.
-  * `[runActivatorOnBlocks]`: (facoltativo) (predefinito = false) solo per ExecutableItems. Se true, anche le colture rotte dal comando eseguono l'attivatore che lo ha lanciato, vedi [runActivatorOnBlocks](#runactivatoronblocks). Può essere scritto in qualsiasi punto del comando e attiva `{event}` a meno che `{event}` non sia scritto false.
+  * `{drop}`: (default = true) se il blocco lascia cadere del loot oppure no
+  * `{onlyMaxAge}`: (default = true) romperà solo le colture con l'età massima
+  * `{replant}`: (default = false) se la coltura verrà ripiantata oppure no
+  * `{event}`: (default = false, true con `runActivatorOnBlocks:true`) se la coltura genererà l'evento di rottura del blocco oppure no.
+  * `[runActivatorOnBlocks]`: (opzionale) (default = false) Solo per ExecutableItems. Se è true, anche le colture rotte dal comando eseguono l'attivatore che lo ha lanciato, vedi [runActivatorOnBlocks](#runactivatoronblocks). Può essere scritto in qualsiasi punto del comando e attiva `{event}` a meno che `{event}` non sia scritto false.
 * Esempio:
 
 ```
@@ -300,22 +300,22 @@ Senza `waterlogged:true`, i blocchi waterlogged mantengono la loro acqua, che pu
 
 ### INLINE\_MINEINCUBE
 
-* Info: distrugge i blocchi in un raggio a forma di rettangolo. Ogni blocco rotto da questo comando viene contato come un evento di rottura di blocco del giocatore.
+* Info: distrugge i blocchi in un raggio a forma di rettangolo. Ogni blocco rotto da questo comando viene conteggiato come un evento di rottura di blocco del giocatore.
 * Impostazioni del comando
   * `{radius}`: quanto sarà grande il raggio del cubo
   * `{depth}`: quanto sarà profondo il rettangolo.
-  * `{drop}`: se il blocco fa cadere o meno il loot
-  * `{createBBEvent}`: se il plugin genererà un blockBreakEvent per ogni blocco rotto da MINEINCUBE (predefinito true)
-  * `[direction]`: (facoltativo) (predefinito = la direzione del giocatore) se vuoi forzare una direzione. 
+  * `{drop}`: se il blocco lascia cadere del loot oppure no
+  * `{createBBEvent}`: se il plugin genererà un blockBreakEvent per ogni blocco rotto da MINEINCUBE (default true)
+  * `[direction]`: (opzionale) (default = la direzione del giocatore) Se vuoi forzare una direzione. 
     * Opzioni:
-      * `north/n/-z` : nord
-      * `south/s/+z` : sud
-      * `east/e/+x` : est
-      * `west/w/-x` : ovest
-      * `up` : su
-      * `down` : giù
-      * `auto` : usa la logica di %player_direction_xz% della Player Expansion di PlaceholderAPI per decidere le direzioni `N/W/S/E`. Per la logica su/giù, direzione `UP` se il pitch è `<=` -45; direzione `DOWN` se il pitch è `>=` 45. 
-  * `[smelt]`: (facoltativo) (predefinito = false) usa la logica del comando SMELT. Se il blocco può essere fuso, fa cadere la versione fusa. Altrimenti fa cadere correttamente il blocco rotto.
+      * `north/n/-z` : Nord
+      * `south/s/+z` : Sud
+      * `east/e/+x` : Est
+      * `west/w/-x` : Ovest
+      * `up` : Su
+      * `down` : Giù
+      * `auto` : usa la logica di %player_direction_xz% della Player Expansion di PlaceholderAPI per decidere le direzioni `N/W/S/E`. Per la logica Su/Giù, direzione `UP` se il pitch è `<=` -45; direzione `DOWN` se il pitch è `>=` 45. 
+  * `[smelt]`: (opzionale) (default = false) Usa la logica del comando SMELT. Se il blocco è fondibile, lascia cadere la versione fusa. Altrimenti lascia cadere correttamente il blocco rotto.
 * Esempio:
 
 ```
@@ -334,7 +334,7 @@ Esempio: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 * Impostazioni del comando
   * `{projectile}`: il tipo di proiettile
   * `{speed}`: la velocità del proiettile
-  * `{despawnDelay}`: il ritardo di despawn è in secondi (predefinito 10)
+  * `{despawnDelay}`: il ritardo di despawn in secondi (default 10)
 * Esempio:
 
 ```
@@ -342,21 +342,21 @@ Esempio: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 ```
 
 :::info
-Il blocco deve essere direzionale per LANCIARE correttamente il proiettile.
+Il blocco deve essere direzionale per LAUNCH il proiettile correttamente.
 
 Esempio: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedSculkSensor, Campfire, Chest, ChiseledBookshelf, Cocoa, CommandBlock, Comparator, CoralWallFan, DecoratedPot, Dispenser, Door, Dripleaf, EnderChest, EndPortalFrame, Furnace, Gate, Grindstone, Hopper, Ladder, Lectern, LightningRod, Observer, PinkPetals, Piston, PistonHead, RedstoneWallTorch, Repeater, SmallDripleaf, Stairs, Switch, TechnicalPiston, TrapDoor, TripwireHook, Vault, WallHangingSign, WallSign, WallSkull
 :::
 
 ### MINEINCUBE
 
-* Info: distrugge i blocchi in un raggio a forma di cuboide. Ogni blocco rotto da questo comando viene contato come un evento di rottura di blocco del giocatore.
+* Info: distrugge i blocchi in un raggio a forma di parallelepipedo. Ogni blocco rotto da questo comando viene conteggiato come un evento di rottura di blocco del giocatore.
 * Impostazioni del comando
   * `{radius}`: raggio del cubo di blocchi che vuoi rompere **(IL LIMITE È 9)**
-  * `{droploot}`: se il blocco fa cadere o meno il loot
-  * `{createEvent}`: se il plugin genererà un blockBreakEvent per ogni blocco rotto da MINEINCUBE (predefinito true)
-  * `{offsetBreak}`: se l'area di blocchi inizia a rompersi dal blocco rotto oppure dal "centro", per far funzionare davvero l'area con il "radius" selezionato. (predefinito false)
-  * `[smelt]`: (facoltativo) (predefinito = false) usa la logica del comando SMELT. Se il blocco può essere fuso, fa cadere la versione fusa. Altrimenti fa cadere correttamente il blocco rotto.
-  * `[runActivatorOnBlocks]`: (facoltativo) (predefinito = false) solo per ExecutableItems. Se true, anche i blocchi rotti dal comando eseguono l'attivatore che lo ha lanciato, vedi [runActivatorOnBlocks](#runactivatoronblocks). Mantieni `{createEvent}` su true.
+  * `{droploot}`: se il blocco lascia cadere del loot oppure no
+  * `{createEvent}`: se il plugin genererà un blockBreakEvent per ogni blocco rotto da MINEINCUBE (default true)
+  * `{offsetBreak}`: se l'area di blocchi inizia a rompersi dal blocco rotto, oppure dal "centro", per far funzionare davvero l'area con il "radius" selezionato. (default false)
+  * `[smelt]`: (opzionale) (default = false) Usa la logica del comando SMELT. Se il blocco è fondibile, lascia cadere la versione fusa. Altrimenti lascia cadere correttamente il blocco rotto.
+  * `[runActivatorOnBlocks]`: (opzionale) (default = false) Solo per ExecutableItems. Se è true, anche i blocchi rotti dal comando eseguono l'attivatore che lo ha lanciato, vedi [runActivatorOnBlocks](#runactivatoronblocks). Mantieni `{createEvent}` true.
 * Esempio:
 
 ```
@@ -367,12 +367,12 @@ Esempio: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScu
 
 ### MINEINSPHERE
 
-* Info: distrugge i blocchi in un raggio a forma sferica. Ogni blocco rotto da questo comando viene contato come un evento di rottura di blocco del giocatore.
+* Info: distrugge i blocchi in un raggio a forma sferica. Ogni blocco rotto da questo comando viene conteggiato come un evento di rottura di blocco del giocatore.
 * Impostazioni del comando
   * `{radius}`: raggio della sfera
-  * `{drop}`: se il blocco fa cadere o meno il loot
+  * `{drop}`: se il blocco lascia cadere del loot oppure no
   * `{create blockBreakEvent}`: se il plugin genererà un blockBreakEvent per ogni blocco rotto dal comando
-  * `[smelt]`: (facoltativo) (predefinito = false) usa la logica del comando SMELT. Se il blocco può essere fuso, fa cadere la versione fusa. Altrimenti fa cadere correttamente il blocco rotto.
+  * `[smelt]`: (opzionale) (default = false) Usa la logica del comando SMELT. Se il blocco è fondibile, lascia cadere la versione fusa. Altrimenti lascia cadere correttamente il blocco rotto.
 * Esempio:
 
 ```
@@ -383,21 +383,21 @@ Esempio: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScu
 
 * Info: seleziona le entità in un raggio specifico e fa eseguire loro dei comandi
 * Impostazioni del comando
-  * `{distance}`: fino a che raggio il comando selezionerà le entità
+  * `{distance}`: fino a quale raggio il comando selezionerà le entità
   * `{displayMsgIfNoEntity}`: (true o false) per avvisare l'utente dell'item se non è riuscito a selezionare nessun mob.
     * **Imposta su false per nascondere il messaggio**
-  * `{throughBlocks}`: influenza o meno i mob che si trovano dietro ai blocchi
-  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia il comando è inferiore o uguale al valore di safeDistance, il bersaglio non verrà influenzato.
-  * `{offsetYaw}`: la direzione yaw che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetPitch}`: la direzione pitch che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando il valore di questa opzione, sposta la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
+  * `{throughBlocks}`: influenza o meno i mob che si trovano dietro i blocchi
+  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia è inferiore o uguale al valore di safeDistance, il bersaglio non verrà influenzato.
+  * `{offsetYaw}`: la direzione yaw che vuoi per il tuo offset (indipendente dal valore yaw dell'origine)
+  * `{offsetPitch}`: la direzione pitch che vuoi per il tuo offset (indipendente dal valore yaw dell'origine)
+  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando questo valore sposta la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
   * `{limit}`: il numero di bersagli che possono essere influenzati
   * `{sort}`: utile per l'opzione limit.
     * NEAREST : seleziona le entità più vicine all'origine.
-    * RANDOM : seleziona casualmente qualsiasi entità nel raggio del comando.
-  * `{regionCheck}`: true/false. Se true, il comando AROUND controllerà se il bersaglio si trova nella wilderness oppure nel claim di chi lancia il comando (contesto del plugin GriefPrevention) (sarà aggiornato presto per il controllo con altri plugin di claim)
-  * `{nonliving}`: true/false. Se true, prenderà come bersaglio anche altre entità come Arrows e Armor Stands. Gli eventuali bug che si verificano eseguendo comandi per entità con questo argomento attivo verranno molto probabilmente ignorati a causa dello scope creep.
-  * Puoi mettere in BLACKLIST o in WHITELIST delle entità aggiungendo una di queste in qualsiasi punto del comando:
+    * RANDOM : seleziona casualmente una qualsiasi entità nel raggio del comando.
+  * `{regionCheck}`: true/false. Se è true, il comando AROUND controlla se il bersaglio si trova nella zona selvaggia o nel claim di chi lancia il comando (contesto del plugin GriefPrevention) (verrà aggiornato presto per essere controllato con altri plugin di claim)
+  * `{nonliving}`: true/false. Se è true, selezionerà anche altre entità come Arrows e Armor Stands. Eventuali bug che si verificano eseguendo comandi sulle entità con questo argomento attivo verranno molto probabilmente ignorati a causa dello scope creep.
+  * Puoi aggiungere in BLACKLIST o in WHITELIST delle entità aggiungendo una di queste in qualsiasi punto del comando:
     * BLACKLIST(ZOMBIE,ARMOR\_STAND)
     * WHITELIST(CHICKEN)
 * Esempio:
@@ -409,7 +409,7 @@ Esempio: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScu
 - MOB_AROUND 5 effect give %around_target_uuid% poison 10 10
 ```
 
-Per usare gli NBT delle entità nel campo WHITELIST/BLACKLIST, devi installare il plugin NBT API
+Per usare gli nbt delle entità nel campo WHITELIST/BLACKLIST, devi installare il plugin NBT API
 
 <LinkPreview
   url="https://www.spigotmc.org/resources/nbt-api.7939/"
@@ -432,7 +432,7 @@ Supporta i tag NBT, quindi puoi aggiungere per esempio qualcosa come: `ZOMBIE{Is
 
 ### MOVE
 
-* Info: sposta tutte le entità che si trovano sopra il blocco nella direzione del blocco (per capirci, è come fa un nastro trasportatore)
+* Info: sposta tutte le entità sopra il blocco nella direzione del blocco (per capirci meglio, è come fa un nastro trasportatore)
 * Nessuna impostazione del comando
 * Esempio:
 
@@ -448,7 +448,7 @@ Supporta i tag NBT, quindi puoi aggiungere per esempio qualcosa come: `ZOMBIE{Is
 
 * Info: seleziona il mob più vicino al giocatore/bersaglio.
 * Impostazioni del comando
-    * `{max accepted distance}`:  distanza massima accettata a cui può trovarsi l'"entità".
+    * `{max accepted distance}`: distanza massima accettata a cui può trovarsi l'"entità".
     * `{command(s)}`: il comando che verrà eseguito
 * Esempio:
 
@@ -495,7 +495,7 @@ Danneggia il giocatore più vicino
 
 ### PARTICLE
 
-* Info: fa apparire particelle nella posizione del blocco
+* Info: fa comparire particelle nella posizione del blocco
 * Impostazioni del comando
   * `{type}`: il tipo di particella.
 
@@ -504,9 +504,9 @@ Danneggia il giocatore più vicino
   title="Particles"
 />
 
-* `{quantity}`: la quantità di particelle che appariranno
-* `{offset}`: il raggio dell'area in cui le particelle possono apparire nella posizione del blocco
-* `{speed}`: quanto saranno veloci o grandi le particelle
+* `{quantity}`: la quantità di particelle che compariranno
+* `{offset}`: il raggio dell'area in cui le particelle possono comparire nella posizione del blocco
+* `{speed}`: quanto veloci o quanto grandi saranno le particelle
 * Esempio:
 
 ```
@@ -514,9 +514,9 @@ Danneggia il giocatore più vicino
 ```
 
 ### PLACELIQUID
-* Info: piazza un liquido in una posizione. Se in quella posizione è presente un calderone, lo riempie. Se è presente un blocco che può essere waterlogged, lo riempie d'acqua. Altrimenti non fa nulla
+* Info: posiziona un liquido in una posizione. Se in quella posizione c'è un calderone, lo riempie. Se è presente un blocco che può essere waterlogged, lo riempie d'acqua. Altrimenti non fa nulla
 * Impostazioni del comando
-  * `{type}`: tipo di liquido (predefinito: WATER). Scelte: WATER/LAVA
+  * `{type}`: tipo di liquido (default: WATER). Scelte: WATER/LAVA
 * Esempio:
 
 ```
@@ -529,13 +529,13 @@ Danneggia il giocatore più vicino
 * Info: pianta in un quadrato rispetto al blocco selezionato.
 * Impostazioni del comando
   * `{radius}`: raggio del quadrato
-  * `{takeFromInv}`: predefinito true, prende i semi dall'inventario del giocatore, altrimenti li genera
-  * `{acceptEI}`: predefinito false, accetta gli EI per i semi
-  * `{cropType}`: per impostazione predefinita sono accettati tutti i semi (prende i semi in base al loro ordine nell'inventario)
+  * `{takeFromInv}`: default true, prende i semi dall'inventario del giocatore, altrimenti li genera
+  * `{acceptEI}`: default false, accetta EI per i semi
+  * `{cropType}`: di default sono accettati tutti i semi (prende i semi in base al loro ordine nell'inventario)
     * FARMLAND - WHEAT, CARROTS, BEETROOTS, POTATOES, SWEET\_BERRY\_BUSH, MELON\_STEM, PUMPKIN\_STEM, TORCHFLOWER\_CROP
     * SOUL SAND - NETHER\_WART
     * JUNGLE WOOD/LOG - COCOA
-  * `{isCube}`: trasforma l'area di piantagione da quadrato a cubo. Utile per piantare cacao in area
+  * `{isCube}`: trasforma l'area di piantagione da quadrato a cubo. Utile per piantare il cacao in area
 * Esempio:
 
 ```
@@ -554,9 +554,9 @@ Danneggia il giocatore più vicino
 
 ### SELL\_CONTENT
 
-* Info: vende tutto il contenuto di una chest / fornace / tutti i blocchi che hanno un inventario.
+* Info: vende tutto il contenuto di un baule / fornace / tutti i blocchi che hanno un inventario.
 * Impostazioni del comando
-  * `{price_boost}`: moltiplicatore float per gli item venduti. Ad esempio, se il valore qui è 2, gli item venduti ti daranno il doppio del prezzo di vendita.
+  * `{price_boost}`: moltiplicatore float per gli item venduti. Per esempio, se il valore qui è 2, gli item venduti ti daranno il doppio del prezzo di vendita.
   * `{deleteUnsellable}`: valore booleano per impostare se eliminare gli item non vendibili
 * Esempio:
 
@@ -592,7 +592,7 @@ Richiede ShopGUIPlus (priorità) & Vault & i prezzi di CMI
 ```
 
 :::warning
-Non sostituisce i blocchi che hanno dati aggiuntivi (inventario, rotazione, ecc.)
+Non sostituisce i blocchi che hanno dati extra (inventario, rotazione, ecc.)
 :::
 
 ### SET\_TEMP\_BLOCK\_POS
@@ -606,12 +606,12 @@ Non sostituisce i blocchi che hanno dati aggiuntivi (inventario, rotazione, ecc.
 ```
 
 :::warning
-Non sostituisce i blocchi che hanno dati aggiuntivi (inventario, rotazione, ecc.)
+Non sostituisce i blocchi che hanno dati extra (inventario, rotazione, ecc.)
 :::
 
 ### SETBLOCKPOS
 
-* Info: imposta un blocco in una determinata posizione
+* Info: imposta un blocco in una certa posizione
 * Impostazioni del comando
   * `{x}`: la posizione X del blocco
   * `{y}`: la posizione Y del blocco
@@ -629,13 +629,13 @@ Non sostituisce i blocchi che hanno dati aggiuntivi (inventario, rotazione, ecc.
 * Info: comando setblock, ma per gli Executable Block
 * Impostazioni del comando
   * `{id}`: ID dell'Executable Block
-  * `{x}`: coordinate X
-  * `{y}`: coordinate Y
-  * `{z}`: coordinate Z
+  * `{x}`: coordinata X
+  * `{y}`: coordinata Y
+  * `{z}`: coordinata Z
   * `{world}`: il mondo in cui vuoi che si trovi l'Executable Block
-  * `{replace}`: se vuoi sostituire o meno un blocco già presente in quella posizione
-  * `{bypassProtection}`: (predefinito false) se vuoi sostituire il blocco anche quando in quel punto c'è una protezione del terreno di un plugin. 
-  * `[ownerUUID]`: (facoltativo) (predefinito = nessun proprietario) l'uuid del giocatore che sarà il proprietario dell'eb
+  * `{replace}`: se vuoi sostituire un blocco che esiste in quella posizione oppure no
+  * `{bypassProtection}`: (default false) se vuoi sostituire il blocco anche se in quel punto c'è una protezione del terreno di un plugin. 
+  * `[ownerUUID]`: (opzionale) (default = nessun proprietario) l'uuid del giocatore che sarà il proprietario dell'eb
 * Esempio:
 
 ```
@@ -658,14 +658,14 @@ Il comando SILK\_SPAWNER è compatibile solo con i seguenti plugin:
 * RoseStacker
 * WildStacker
 
-E ovviamente con gli spawner vanilla.
+E, ovviamente, con gli spawner vanilla.
 :::
 
 ### SMELT
 
-* Info: fonde il blocco bersaglio facendo cadere l'item fuso, ad esempio iron\_ore -> iron\_ingot, supporta fortune, se non può essere fuso non succede nulla. Il loot del blocco non cambierà.
+* Info: fonde il blocco bersaglio facendo cadere l'item fuso, per esempio iron\_ore -> iron\_ingot, supporta fortune; se non può essere fuso non succede nulla. Il loot del blocco non cambierà.
 * Impostazione del comando
-  * `[generateEvent]`: (facoltativo) (predefinito = true) se genera o meno un evento di rottura del blocco
+  * `[generateEvent]`: (opzionale) (default = true) se genera o meno un evento di rottura del blocco
 * Esempio:
 
 ```
@@ -687,10 +687,10 @@ E ovviamente con gli spawner vanilla.
 
 * Info: rompe i blocchi di un filone con una sola rottura di blocco
 * Impostazioni del comando
-  * `{maxVeinSize}`: (predefinito = 10) numero massimo di blocchi che il comando può rompere
-  * `[createBBEvent]`: (facoltativo) (predefinito = true) se genera o meno un evento di rottura del blocco
-  * `[smelt]`: (facoltativo) (predefinito = false) usa la logica del comando SMELT. Se il blocco può essere fuso, fa cadere la versione fusa. Altrimenti fa cadere correttamente il blocco rotto.
-  * `[runActivatorOnBlocks]`: (facoltativo) (predefinito = false) solo per ExecutableItems. Se true, anche i blocchi del filone eseguono l'attivatore che ha lanciato il comando, vedi [runActivatorOnBlocks](#runactivatoronblocks). Mantieni `createBBEvent` su true.
+  * `{maxVeinSize}`: (default = 10) numero massimo di blocchi che il comando può rompere
+  * `[createBBEvent]`: (opzionale) (default = true) se genera o meno un evento di rottura del blocco
+  * `[smelt]`: (opzionale) (default = false) Usa la logica del comando SMELT. Se il blocco è fondibile, lascia cadere la versione fusa. Altrimenti lascia cadere correttamente il blocco rotto.
+  * `[runActivatorOnBlocks]`: (opzionale) (default = false) Solo per ExecutableItems. Se è true, anche i blocchi del filone eseguono l'attivatore che ha lanciato il comando, vedi [runActivatorOnBlocks](#runactivatoronblocks). Mantieni `createBBEvent` true.
 * Esempio:
 
 ```
@@ -700,21 +700,21 @@ E ovviamente con gli spawner vanilla.
 ```
 
 :::info
-`triggerEvent` non è un'impostazione di VEIN\_BREAKER. Il vecchio template dell'editor in-game scriveva `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: la parte `triggerEvent:true` non ha alcun effetto, puoi rimuoverla. Per scegliere se il comando genera eventi di rottura del blocco, usa `createBBEvent`.
+`triggerEvent` non è un'impostazione di VEIN\_BREAKER. Il vecchio template dell'editor in game scriveva `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: la parte `triggerEvent:true` non ha alcun effetto, puoi rimuoverla. Per scegliere se il comando genera eventi di rottura del blocco, usa `createBBEvent`.
 :::
 
 #### runActivatorOnBlocks
 
 `runActivatorOnBlocks` è un'impostazione di VEIN\_BREAKER, [MINEINCUBE](#mineincube) e [FARMINCUBE](#farmincube). Viene letta solo da ExecutableItems.
 
-* Senza di essa (predefinito `false`), i blocchi rotti dal comando non eseguono l'attivatore che contiene il comando: è ciò che evita un loop di rotture di blocchi. Gli altri attivatori dei tuoi item (quelli senza un comando di rottura) vengono comunque eseguiti per questi blocchi.
-* Con `runActivatorOnBlocks:true`, ogni blocco rotto dal comando esegue anche l'attivatore che lo ha lanciato, come se il giocatore lo avesse rotto: le sue condizioni, `desactiveDrops` (nessun drop vanilla), i suoi altri comandi (ad esempio `DROPITEM`), il suo `usageModification` e le modifiche alle sue variabili si applicano a ogni blocco. Si applica anche `cancelEvent: true`: questi blocchi allora non vengono rotti.
+* Senza di essa (default `false`), i blocchi rotti dal comando non eseguono l'attivatore che contiene il comando: è ciò che impedisce un loop di rotture di blocchi. Gli altri attivatori dei tuoi item (quelli senza un comando di rottura) vengono comunque eseguiti per questi blocchi.
+* Con `runActivatorOnBlocks:true`, ogni blocco rotto dal comando esegue anche l'attivatore che lo ha lanciato, come se il giocatore lo avesse rotto: le sue condizioni, `desactiveDrops` (nessun drop vanilla), i suoi altri comandi (per esempio `DROPITEM`), il suo `usageModification` e le modifiche alle sue variabili si applicano a ogni blocco. Si applica anche `cancelEvent: true`: in tal caso questi blocchi non vengono rotti.
 * Il comando di rottura non viene eseguito di nuovo per questi blocchi, quindi non c'è alcun loop.
 * I cooldown, gli utilizzi al giorno e le funzionalità richieste (`requiredItems`, `requiredExecutableItems`, `requiredMoney`...) non vengono controllati per questi blocchi: vengono controllati e conteggiati una sola volta, per il blocco che ha eseguito l'attivatore. Altrimenti un cooldown fermerebbe il filone dopo il primo blocco.
-* L'attivatore riceve questi blocchi tramite i loro eventi di rottura del blocco: mantieni `createBBEvent` (VEIN\_BREAKER) o `{createEvent}` (MINEINCUBE) su `true`, che è il loro valore predefinito. FARMINCUBE genera da solo gli eventi con `runActivatorOnBlocks:true`, a meno che il suo argomento `{event}` non sia `false`.
+* L'attivatore riceve questi blocchi tramite i loro eventi di rottura del blocco: mantieni `createBBEvent` (VEIN\_BREAKER) o `{createEvent}` (MINEINCUBE) su `true`, il loro default. FARMINCUBE genera gli eventi da solo con `runActivatorOnBlocks:true`, a meno che il suo argomento `{event}` non sia `false`.
 * Questi eventi sono rotture di blocchi, quindi funziona solo quando il comando si trova in un attivatore PLAYER\_BLOCK\_BREAK.
 
-Esempio: ogni blocco del filone fa cadere 1 diamante invece dei suoi drop vanilla e costa 1 utilizzo.
+Esempio: ogni blocco del filone lascia cadere 1 diamante al posto dei suoi drop vanilla e costa 1 utilizzo.
 
 ```yaml
 activators:

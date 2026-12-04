@@ -1,20 +1,22 @@
 ---
 description: >-
-  Pelajari semua fitur blok ExecutableBlocks: pengaturan dasar, drop, kontainer,
-  tungku, hopper, display, dan banyak lagi pada setiap blok kustom.
-source_hash: 7bbe17ba1d336968
-translated_at: '2026-11-13T17:47:20.652Z'
+  Daftar lengkap fitur blok ExecutableBlocks: pengaturan dasar, container,
+  furnace, hopper, beehive, display, dan opsi lainnya untuk blok Anda.
+source_hash: 38e8949ad82d8da7
+translated_at: '2026-12-04T21:39:03.014Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
 # Fitur Blok
 
+Fitur premium ditandai dengan tag: <CustomTag type="premium" />
+
 
 ## Aktivator
 
 * Fitur yang sangat penting yang memungkinkan Anda menambahkan kemampuan pada blok Anda
-* Wiki khusus untuk fitur ini : [Daftar Aktivator EB](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) dan [Fitur Aktivator EB](/executableblocks/configurations/activator-configuration/activators-features.md)
+* Wiki khusus untuk fitur ini: [Daftar Aktivator EB](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) dan [Fitur Aktivator EB](/executableblocks/configurations/activator-configuration/activators-features.md)
 
 
 ## Pengaturan Dasar
@@ -32,14 +34,14 @@ import CustomTag from '@site/src/components/CustomTag';
 ### MATERIAL
 
 * Info: Item Minecraft dasar dari executable block. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
-  * Info Tambahan: Item tersebut harus berupa blok yang dapat dipasang.
+  * Info tambahan: Item tersebut harus berupa blok yang dapat ditempatkan.
 
 ```yaml
 material: DIRT
 ```
 
 :::info
-Spawner juga didukung! Jadi jika Anda ingin menentukan tipe untuk spawner Anda, tambahkan:
+Spawner juga didukung! Jadi, jika Anda ingin menentukan tipe untuk spawner Anda, tambahkan:
 
 `spawnerType: CHICKEN`
 
@@ -74,7 +76,7 @@ lore:
 
 ### DROP BLOCK IF IT IS BROKEN
 
-* Info: Menentukan apakah Executable Block Anda dapat diperoleh dengan cara dihancurkan atau tidak
+* Info: Apakah Anda ingin Executable Block Anda dapat diperoleh dengan cara dihancurkan atau tidak
 * Contoh: 
 
 ```yaml
@@ -85,18 +87,18 @@ dropBlockIfItIsBroken: true
 
 ### DROP BLOCK IF IT IS BURNS
 
-* Info: Menentukan apakah Executable Block Anda dapat diperoleh dengan cara dihancurkan atau tidak
+* Info: Apakah Anda ingin Executable Block Anda dapat diperoleh dengan cara dihancurkan atau tidak
 * Contoh: 
 
 ```yaml
-dropBlockIfItIsBurns: true
+dropBlockWhenItBurns: true
 ```
 
-* Wajib: TIDAK (Default: false)
+* Wajib: TIDAK (Default: true)
 
 ### DROP BLOCK WHEN IT EXPLODES
 
-* Info: Menentukan apakah Executable Block Anda dapat diperoleh ketika dihancurkan oleh ledakan apa pun
+* Info: Apakah Anda ingin Executable Block Anda dapat diperoleh ketika dihancurkan oleh ledakan apa pun
 * Contoh:
 
 ```yaml
@@ -114,7 +116,7 @@ dropBlockWhenItExplodes: true
 
 ### ONLY BREAKABLE WITH EI
 
-* Info: Persyaratan untuk setidaknya memegang Executable Item yang diperlukan di tangan utama atau tangan sekunder agar dapat menghancurkan executable block
+* Info: Persyaratan untuk setidaknya memegang Executable Item yang dibutuhkan di tangan utama atau tangan kedua agar dapat menghancurkan executable block
 * Contoh:
 
 ```yaml
@@ -126,7 +128,7 @@ onlyBreakableWithEI:
 
 ### CANBEMOVED
 
-* Info: Menentukan apakah blok dapat dipindahkan menggunakan piston atau tidak.
+* Info: Apakah blok dapat dipindahkan menggunakan piston atau tidak.
 * Contoh:
 
 ```yaml
@@ -136,7 +138,7 @@ canBeMoved: false
 ### EXECUTABLE ITEMS ID
 
 * Info: Pada dasarnya ini adalah opsi yang memungkinkan Anda menyinkronkan executable block Anda dengan sebuah executable item.
-  * Info Tambahan: Executable block menyalin nama, material, dan lore dari executable item, jadi ketika Anda mencoba mengubah nama, material, atau lore dari EB, tidak akan ada yang berubah. Anda harus mengubah nama, material, dan lore dari EI agar perubahan pada EB berlaku
+  * Info tambahan: Executable block menyalin nama, material, dan lore dari executable item, jadi ketika Anda mencoba mengedit nama, material, atau lore dari eb, tidak akan ada yang berubah. Anda harus mengedit nama, material, dan lore dari ei agar perubahan pada eb berlaku
 * Contoh: 
 
 ```yaml
@@ -145,13 +147,13 @@ executableItem: hack
 
 * Wajib: TIDAK
 
-## Fitur Title 
+## Fitur Title <CustomTag type="premium" />
 
-Mendukung [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) dan [CMI](https://www.spigotmc.org/resources/3742/)
+Pada Minecraft 1.20.4 ke atas, title adalah text display bawaan game: tidak diperlukan plugin hologram. Untuk menggunakan [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) atau [CMI](https://www.spigotmc.org/resources/3742/) sebagai gantinya, atur `hologramsPlugin` di [config SCore](/tools-for-all-plugins-score/score/general-config.md). Pada versi yang lebih lama, salah satu dari ketiga plugin ini diperlukan.
 
 ### ACTIVE TITLE 
 
-* Info: Menentukan apakah hologram title diaktifkan atau tidak
+* Info: Apakah hologram title diaktifkan atau tidak
 * Contoh:
 
 ```yaml
@@ -189,7 +191,7 @@ titleAdjustment: 0.5
 ```
 
 * Wajib: TIDAK
-  * Info Tambahan: Angka positif untuk ke atas, angka negatif untuk ke bawah
+  * Info tambahan: Angka positif untuk ke atas, angka negatif untuk ke bawah
 
 ```yaml
 titleFeatures:
@@ -207,14 +209,14 @@ titleFeatures:
 
 #### USAGE
 
-* Info: Nilai yang menentukan berapa kali Anda dapat menggunakannya. Paling sering digunakan untuk fungsi modifikasi usage pada aktivator.
+* Info: Nilai yang menentukan berapa kali blok dapat digunakan. Sebagian besar digunakan untuk fungsi modifikasi usage pada aktivator.
 * Contoh: 
 
 ```yaml
 usage: 0
 ```
 
-Untuk blok dengan penggunaan tak terbatas:
+Untuk penggunaan blok tanpa batas:
 
 ```yaml
 usage: -1
@@ -223,10 +225,10 @@ usage: -1
 * Wajib: TIDAK (Default: 0)
 
 :::info
-usage: 0 sama dengan usage:1, tetapi tidak akan menampilkan teks "Remaining use:..." di lore.
+usage: 0 sama dengan usage:1, tetapi teks "Remaining use:..." tidak akan ditampilkan di lore.
 :::
 
-## Fitur Kontainer
+## Fitur Container
 
 :::info
 Filter item mendukung tag `{CUSTOMODELDATA:X}` dengan benar, sehingga Anda dapat membuat hopper yang hanya mengambil item dengan tekstur tertentu
@@ -234,7 +236,7 @@ Filter item mendukung tag `{CUSTOMODELDATA:X}` dengan benar, sehingga Anda dapat
 
 ### whitelistMaterials
 
-* Di sini Anda dapat menambahkan daftar material yang dapat diletakkan di dalam blok Anda
+* Di sini Anda dapat menambahkan daftar material yang dapat ditempatkan di dalam blok Anda
 
 ```
 containerFeatures:
@@ -244,7 +246,7 @@ containerFeatures:
 
 ### blacklistMaterials
 
-* Di sini Anda dapat menambahkan daftar material yang tidak dapat diletakkan di dalam blok Anda
+* Di sini Anda dapat menambahkan daftar material yang tidak dapat ditempatkan di dalam blok Anda
 
 ```
 containerFeatures:
@@ -253,16 +255,16 @@ containerFeatures:
 ```
 
 :::info
-Pada HOPPER, whitelist dan blacklist membatasi item yang dapat dihisap oleh hopper.
+Pada kasus HOPPER, whitelist dan blacklist membatasi item yang dapat disedot oleh hopper.
 :::
 
 ### isLocked
 
-* Menentukan apakah kontainer terkunci atau tidak
+* Apakah container terkunci atau tidak
 
 ### lockedName
 
-* Jika kontainer terkunci, Anda harus memilih nama dari kunci tersebut
+* Jika terkunci, Anda harus memilih nama dari kunci
 
 ```
 containerFeatures:
@@ -272,18 +274,18 @@ containerFeatures:
 
 ### inventoryTitle
 
-* Judul inventaris dari kontainer 
+* Judul inventory dari container 
 
 ```
 containerFeatures:
   inventoryTitle: INVENTORY TITLE
 ```
 
-## Fitur Tungku
+## Fitur Furnace <CustomTag type="premium" />
 
 ### furnaceSpeed
 
-* Memungkinkan Anda menyesuaikan kecepatan tungku Anda.
+* Memungkinkan Anda menyesuaikan kecepatan furnace Anda.
 * Contoh:
 
 ```
@@ -301,7 +303,7 @@ Setengah kecepatan default -> 0.5
 
 ### infiniteFuel
 
-* Membuat blok tidak memerlukan bahan bakar untuk beroperasi
+* Membuat blok tidak membutuhkan bahan bakar untuk berjalan
 
 ```
 furnaceFeatures:
@@ -310,7 +312,7 @@ furnaceFeatures:
 
 ### infiniteVisualLit
 
-* Membuat blok terlihat seperti sedang menyala
+* Membuat blok terlihat menyala
 
 ```
 furnaceFeatures:
@@ -327,7 +329,7 @@ furnaceFeatures:
 ```
 
 :::info
-Nilainya dapat negatif untuk mengurangi item dari penyimpanan hasil.
+Nilainya bisa negatif untuk mengurangi item dari penyimpanan hasil.
 :::
 
 ### fortuneChance
@@ -339,11 +341,11 @@ furnaceFeatures:
   fortuneChance: 0.95
 ```
 
-## Fitur Arah
+## Fitur Directional
 
 ### forceBlockFaceOnPlace
 
-* Memaksa blok dipasang menghadap arah tertentu
+* Memaksa blok ditempatkan menghadap ke arah tertentu
 * Contoh:
 
 ```
@@ -353,7 +355,7 @@ directionalFeatures:
 
 ### blockFaceOnPlace
 
-* Menetapkan sisi dari blok ketika dipasang
+* Mengatur sisi dari blok ketika ditempatkan
 * Contoh:
 
 ```
@@ -363,24 +365,24 @@ directionalFeatures:
 ```
 
 :::info
-`blockFaceOnPlace` hanya diterapkan ketika `forceBlockFaceOnPlace` bernilai `true`. Tanpa itu, blok mempertahankan arah saat dipasang. Opsi-opsi ini hanya memutar blok berarah (blok yang memiliki `facing`).
+`blockFaceOnPlace` hanya diterapkan ketika `forceBlockFaceOnPlace` bernilai `true`. Tanpa itu, blok mempertahankan arah saat ditempatkan. Opsi-opsi ini hanya memutar blok directional (blok yang memiliki `facing`).
 
-Perintah [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) juga dapat menerima arah, yang akan diprioritaskan di atas opsi-opsi ini.
+Perintah [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) juga dapat menerima arah, yang lebih diutamakan daripada opsi-opsi ini.
 :::
 
 ## Fitur Beehive <CustomTag type="version" version="1.15" /> {#beehive-features}
 
-Mengisi sarang lebah atau beehive terlebih dahulu saat dipasang. Hanya untuk ExecutableBlocks yang materialnya adalah `BEEHIVE` atau `BEE_NEST` (dibuat dengan `BASIC_CREATION` atau `IMPORT_FROM_EXECUTABLE_ITEMS`), opsi ini tidak berpengaruh pada blok lainnya. Di editor dalam game, tombolnya hanya muncul untuk kedua material tersebut.
+Mengisi sebelumnya sebuah beehive atau bee nest saat ditempatkan. Hanya untuk ExecutableBlocks yang materialnya `BEEHIVE` atau `BEE_NEST` (dibuat dengan `BASIC_CREATION` atau `IMPORT_FROM_EXECUTABLE_ITEMS`), opsi ini tidak berpengaruh pada blok lainnya. Di editor dalam game, tombolnya hanya muncul untuk kedua material ini.
 
 Kedua opsi bersifat opsional: ketika tidak ada yang diatur, blok tidak dimodifikasi dan tidak ada yang ditulis di config.
 
 ### honeyLevel
 
-* Info: Tingkat madu dari blok yang dipasang, dari `0` (kosong) sampai `5` (penuh, madu dapat dipanen). Jika tidak diatur: tingkat madu tidak dimodifikasi.
+* Info: Level madu dari blok yang ditempatkan, dari `0` (kosong) hingga `5` (penuh, madu dapat dipanen). Tidak diatur: level madu tidak dimodifikasi.
 
 ### bees
 
-* Info: Jumlah lebah yang dimasukkan ke dalam blok yang dipasang. Jika tidak diatur atau `0`: tidak ada lebah. Sebuah sarang menampung 3 lebah secara default, lebah tambahan tidak ditambahkan.
+* Info: Jumlah lebah yang dimasukkan ke dalam blok yang ditempatkan. Tidak diatur atau `0`: tanpa lebah. Sebuah sarang menampung 3 lebah secara default, lebah tambahan tidak akan ditambahkan.
 
 * Contoh:
 
@@ -392,10 +394,10 @@ beehiveFeatures:
 ```
 
 :::tip
-Dengan [aktivator LOOP dan `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), sarang lebah yang telah dipanen dapat dipasang kembali (sehingga terisi kembali) setelah waktu tertentu sejak dipasang.
+Dengan [aktivator LOOP dan `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), sebuah bee nest yang sudah dipanen dapat ditempatkan lagi (dan dengan demikian diisi lagi) setelah waktu tetap sejak ditempatkan.
 :::
 
-## Fitur Brewing stand
+## Fitur Brewing Stand <CustomTag type="premium" />
 
 ### brewingStandSpeed
 
@@ -415,12 +417,12 @@ Default -> 1
 Setengah kecepatan default -> 0.5
 :::
 
-## Fitur Hopper
+## Fitur Hopper <CustomTag type="premium" />
 
 ### amountItemsTransferred
 
 * Memungkinkan Anda menyesuaikan jumlah item yang dipindahkan pada setiap transfer hopper.
-* Berlaku baik ketika hopper mendorong item ke kontainer yang dihadapinya maupun (sejak 26.11) ketika hopper menarik item dari kontainer di atasnya.
+* Ini berlaku baik ketika hopper mendorong item ke container yang dihadapinya maupun (sejak 26.11) ketika hopper menarik item dari container di atasnya.
 * Contoh:
 
 ```yaml
@@ -517,7 +519,7 @@ DisplayFeatures:
 
 ### Click to break
 
-* Jumlah klik yang diperlukan untuk menghancurkan display creation
+* Jumlah klik yang dibutuhkan untuk menghancurkan display creation
 * Contoh:
 
 ```
@@ -529,7 +531,7 @@ DisplayFeatures:
 
 ### occupiedSlots
 
-* Menetapkan slot mana (indeks 0-5) yang akan berisi buku
+* Mengatur slot mana (indeks 0-5) yang akan berisi buku
 
 ```
 chiseledBookshelfFeatures:
@@ -542,7 +544,7 @@ chiseledBookshelfFeatures:
 
 ### cancelLiquidDestroy
 
-* Info: Akan membatalkan penghancuran bibit dan kepala pemain oleh air/lava
+* Info: Ini akan membatalkan penghancuran bibit dan kepala pemain oleh air/lava
 * Contoh: 
 
 ```

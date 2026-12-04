@@ -1,9 +1,9 @@
 ---
 description: >-
-  Liste des commandes d'entité d'ExecutableItems : soigner, téléporter, tuer,
-  changer ou modifier une entité, avec les paramètres et des exemples.
-source_hash: f04bd6ad6572d292
-translated_at: '2026-11-13T17:16:07.698Z'
+  Liste des commandes d'entité d'ExecutableItems : soigner, tuer, téléporter,
+  dropper des items, changer le type d'une entité, et bien plus encore.
+source_hash: 20cc92d7a18a26a5
+translated_at: '2026-12-04T21:27:53.435Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
@@ -37,7 +37,7 @@ En plus de la liste de commandes suivante, vous pouvez aussi utiliser :
   title="Mixed commands (Compatible with Player and Entity)"
 />
 
-Ces commandes peuvent être utilisées dans les commandes liées au joueur OU dans les commandes liées à l'entité.
+Ces commandes peuvent être utilisées dans les commandes liées au joueur OU dans les commandes liées aux entités.
 
 ## Commandes personnalisées
 
@@ -45,9 +45,9 @@ _Classées par ordre alphabétique_
 
 ### ANGRY\_AT
 
-* Info : Définit la cible de l'entité sur un UUID précis
+* Info : définit la cible de l'entité sur un UUID précis
 * Paramètre de la commande :
-  * `{entityUUID}` : L'UUID de l'entité cible
+  * `{entityUUID}` : l'UUID de l'entité cible
 * Exemple :
 
 ```
@@ -58,10 +58,10 @@ _Classées par ordre alphabétique_
 
 ### AWARENESS
 
-* Info : Définit si ce mob est conscient de son environnement. Les mobs non conscients se déplacent quand même s'ils sont poussés, attaqués, etc., mais ne se déplacent pas et n'effectuent aucune action d'eux-mêmes. Ils peuvent aussi avoir d'autres comportements non spécifiés désactivés, comme la noyade.
+* Info : définit si ce mob est conscient de son environnement. Les mobs inconscients se déplacent tout de même s'ils sont poussés, attaqués, etc., mais ne bougent ni n'effectuent aucune action de leur propre initiative. Les mobs inconscients peuvent aussi avoir d'autres comportements non spécifiés désactivés, comme la noyade.
 
 :::info
-Cela ne fonctionne que pour la 1.16.5+
+Fonctionne uniquement en 1.16.5+
 :::
 
 * Paramètre de la commande :
@@ -74,12 +74,12 @@ Cela ne fonctionne que pour la 1.16.5+
 
 ### CHANGE\_INTO\_ITEM
 
-* Info : Remplace un item au sol (une entité item posée par terre ou en l'air) par un item vanilla ou un ExecutableItem. L'entité reste la même, seul l'item qu'elle porte change.
-* Conçue pour l'activateur `PLAYER_FISH_FISH` d'ExecutableItems : dans ce cas, l'entité ciblée par `entityCommands` est l'item pêché. Elle est modifiée avant d'être remontée, donc le joueur garde l'animation de pêche normale et reçoit votre item à la place du poisson. Pas besoin de `/ei give`, de `DELAYTICK` ni de `data merge`.
+* Info : remplace un item au sol (une entité item posée au sol ou en l'air) par un item vanilla ou un ExecutableItem. L'entité reste la même, seul l'item qu'elle porte change.
+* Conçue pour l'activateur `PLAYER_FISH_FISH` d'ExecutableItems : dans ce cas, l'entité ciblée par `entityCommands` est l'item attrapé. Elle est modifiée avant d'être remontée, de sorte que le joueur garde l'animation de pêche normale et reçoit votre item à la place du poisson. Pas besoin de `/ei give`, ni de `DELAYTICK`, ni de `data merge`.
   * Dans ExecutableEvents (toutes les cannes à pêche du serveur), écrivez-la dans le `targetEntityCommands` de `PLAYER_FISH_FISH`.
 * Paramètres de la commande :
-  * `item` : Un matériau (`DIAMOND`) ou l'id d'un ExecutableItem (`my_custom_fish`).
-  * `amount` : (Optionnel) La quantité du nouvel item. Par défaut : 1
+  * `item` : un matériau (`DIAMOND`) ou l'id d'un ExecutableItem (`my_custom_fish`).
+  * `amount` : (Optionnel) la quantité du nouvel item. Par défaut : 1
 * Exemple :
 
 ```yaml
@@ -99,17 +99,17 @@ activators:
 * Si un ExecutableItem et un matériau portent le même nom, l'ExecutableItem est utilisé. Écrivez `EI:my_id` pour n'accepter qu'un ExecutableItem.
 * L'ExecutableItem est construit pour le joueur qui a déclenché l'activateur (propriétaire, placeholders de l'item).
 * La commande ne fait rien si l'entité ciblée n'est pas un item au sol (un mob, un joueur...), et elle affiche un message dans la console si `item` n'est ni un matériau ni un ExecutableItem chargé.
-* Exemple complet avec une table de loot aléatoire : [Loot de pêche personnalisé](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
+* Exemple complet avec une table de loot aléatoire : [Custom fishing loot](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
 :::
 
 ### CHANGE\_TO
 
-* Info : Remplace le mob par une entité d'un autre type. Elle conservera la vélocité actuelle de l'entité d'origine.
+* Info : remplace le mob par une entité d'un autre type. Elle conserve la vélocité de l'entité actuelle.
   * Vous pouvez indiquer un [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
-  * Ou une définition d'entité, par exemple : `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
+  * Ou un exemple de définition d'entité : `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
   * Ou un ID de MythicMob
 * Paramètre de la commande :
-  * `{entity}` : La spécification de l'entité
+  * `{entity}` : la spécification de l'entité
 * Exemple :
 
 ```
@@ -128,15 +128,15 @@ activators:
 
 ### DROPEXECUTABLEITEM
 
-* Info : Fait tomber un ExecutableItem à l'emplacement de l'entité
+* Info : fait tomber un ExecutableItem à l'emplacement de l'entité
 * Paramètres de la commande :
-  * `{id}` : L'id de l'ExecutableItem
-  * `{quantity}` : La quantité d'ExecutableItem qui sera lâchée
-  * `[owner]` : (Optionnel) Le propriétaire de l'item lâché (pseudo ou UUID du joueur)
-  * `[itemdata]` : (Optionnel) Paramètres de données de l'item contenant :
-    * `Usage` : Définit la valeur d'utilisation
-    * `Variables` : Définit des variables personnalisées (format : `{key:value}`)
-    * `Durability` : Définit la valeur de durabilité
+  * `{id}` : l'id de l'ExecutableItem
+  * `{quantity}` : la quantité d'ExecutableItem qui tombera
+  * `[owner]` : (Optionnel) le propriétaire de l'item au sol (pseudo ou UUID du joueur)
+  * `[itemdata]` : (Optionnel) les paramètres de données de l'item, contenant :
+    * `Usage` : définit la valeur d'utilisation
+    * `Variables` : définit des variables personnalisées (format : `{key:value}`)
+    * `Durability` : définit la valeur de durabilité
 * Exemple :
 
 ```
@@ -146,10 +146,10 @@ activators:
 
 ### DROPEXECUTABLEBLOCK
 
-* Info : Fait tomber un ExecutableBlock à l'emplacement de l'entité
+* Info : fait tomber un ExecutableBlock à l'emplacement de l'entité
 * Paramètres de la commande :
-  * `{id}` : L'id de l'ExecutableBlock
-  * `{quantity}` : La quantité d'ExecutableBlock qui sera lâchée
+  * `{id}` : l'id de l'ExecutableBlock
+  * `{quantity}` : la quantité d'ExecutableBlock qui tombera
 * Exemple :
 
 ```
@@ -158,10 +158,10 @@ activators:
 
 ### DROPITEM
 
-* Info : Fait tomber un item à l'emplacement de l'entité
+* Info : fait tomber un item à l'emplacement de l'entité
 * Paramètres de la commande :
-  * `{material}` : Le type d'item. [Référence](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(DOIT ÊTRE EN MAJUSCULES)**
-  * `{quantity}` : La quantité d'items qui sera lâchée
+  * `{material}` : le type d'item. [Référence](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(DOIT ÊTRE ENTIÈREMENT EN MAJUSCULES)**
+  * `{quantity}` : la quantité d'items qui tomberont
 * Exemple :
 
 ```
@@ -170,9 +170,9 @@ activators:
 
 ### HEAL
 
-* Info : Soigne l'entité d'une quantité précise ; si rien n'est indiqué, l'entité est soignée complètement.
+* Info : soigne l'entité d'une quantité précise ; si elle n'est pas indiquée, l'entité est soignée entièrement.
 * Paramètre de la commande :
-  * `{amount}` : La quantité de soin
+  * `{amount}` : la quantité de soin
 * Exemple :
 
 ```
@@ -186,7 +186,7 @@ activators:
 
 ### KILL
 
-* Info : Tue le mob sans animation de mort
+* Info : tue le mob sans l'animation de mort
 * Aucun paramètre de commande
 * Exemple :
 
@@ -194,11 +194,11 @@ activators:
 - KILL
 ```
 
-### PLAYER\_RIDE\_ENTITY
+### PLAYER\_RIDE\_ON\_ENTITY
 
-* Info : Fait monter le joueur sur l'entité ciblée.
+* Info : fait monter le joueur sur l'entité ciblée.
 * Paramètres de la commande :
-  * `{control}` : true/false, pour savoir si vous pouvez contrôler manuellement l'entité ou non
+  * `{control}` : true/false, pour indiquer si vous pouvez contrôler manuellement l'entité ou non
   * `{speed}` : la vitesse à laquelle l'entité peut aller quand vous la montez
 * Exemple :
 
@@ -208,7 +208,7 @@ activators:
 
 ### SET\_AI
 
-* Info : Définit l'état de l'IA de l'entité
+* Info : définit l'état de l'IA de l'entité
 * Paramètres de la commande :
   * `{value}` : true pour activer l'IA de l'entité et false pour la désactiver.
 * Exemple :
@@ -219,7 +219,7 @@ activators:
 
 ### SET\_ADULT
 
-* Info : Met l'entité à l'état « adulte »
+* Info : place l'entité dans son état « adulte »
 * Aucun paramètre de commande
 * Exemple :
 
@@ -228,11 +228,11 @@ activators:
 ```
 
 * Exemple de situation :
-  * Si cette commande est exécutée sur un poussin, il se transformera en sa forme adulte.
+  * Si cette commande est exécutée sur un poussin, il se transformera en poule adulte.
 
 ### SET\_BABY
 
-* Info : Met l'entité à l'état « bébé »
+* Info : place l'entité dans son état « bébé »
 * Aucun paramètre de commande
 * Exemple :
 
@@ -241,11 +241,11 @@ activators:
 ```
 
 * Exemple de situation :
-  * Si cette commande est exécutée sur une poule adulte, elle se transformera en sa forme bébé.
+  * Si cette commande est exécutée sur une poule adulte, elle se transformera en poussin.
 
 ### SET\_ENTITY\_NAME
 
-* Info : Force le nom de l'entité
+* Info : force le nom de l'entité
 * Paramètre de la commande :
   * `{name}` : le nouveau nom de l'entité
 * Exemple :
@@ -256,7 +256,7 @@ activators:
 
 ### SHEAR
 
-* Info : Tond l'entité
+* Info : tond l'entité
 * Aucun paramètre de commande
 * Exemple :
 
@@ -266,7 +266,7 @@ activators:
 
 ### TELEPORT\_ENTITY\_TO\_PLAYER
 
-* Info : Téléporte l'entité vers l'utilisateur de l'item
+* Info : téléporte l'entité vers l'utilisateur de l'item
 * Aucun paramètre de commande
 * Exemple :
 
@@ -276,7 +276,7 @@ activators:
 
 ### TELEPORT\_PLAYER\_TO\_ENTITY
 
-* Info : Téléporte l'utilisateur de l'item vers l'entité
+* Info : téléporte l'utilisateur de l'item vers l'entité
 * Aucun paramètre de commande
 * Exemple :
 
@@ -286,11 +286,11 @@ activators:
 
 ### TELEPORT\_POSITION
 
-* Info : Téléporte l'entité à un emplacement précis
+* Info : téléporte l'entité à un emplacement précis
 * Paramètres de la commande :
-  * `{x}` : Coordonnée X
-  * `{y}` : Coordonnée Y
-  * `{z}` : Coordonnée Z
+  * `{x}` : coordonnée X
+  * `{y}` : coordonnée Y
+  * `{z}` : coordonnée Z
 * Exemple :
 
 ```

@@ -1,20 +1,22 @@
 ---
 description: >-
-  Alle Block-Funktionen von ExecutableBlocks im Überblick: Aktivatoren,
-  Grundeinstellungen, Titel, Container, Ofen, Trichter, Display und mehr.
-source_hash: 7bbe17ba1d336968
-translated_at: '2026-11-13T17:22:53.325Z'
+  Alle Funktionen und Einstellungen von ExecutableBlocks im Überblick:
+  Aktivatoren, Anzeigename, Lore, Container, Öfen, Hopper, Displays und mehr.
+source_hash: 38e8949ad82d8da7
+translated_at: '2026-12-04T21:31:29.443Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
 # Block-Funktionen
 
+Premium-Funktionen sind mit diesem Tag gekennzeichnet: <CustomTag type="premium" />
+
 
 ## Aktivatoren
 
 * Sehr wichtige Funktionen, mit denen Du Deinen Blöcken Fähigkeiten hinzufügen kannst
-* Eigenes Wiki für diese Funktion: [EB-Aktivatorenliste](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) und [EB-Aktivator-Funktionen](/executableblocks/configurations/activator-configuration/activators-features.md)
+* Eigenes Wiki für diese Funktion: [EB Activators list](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) und [EB Activators features](/executableblocks/configurations/activator-configuration/activators-features.md)
 
 
 ## Grundeinstellungen
@@ -31,19 +33,19 @@ import CustomTag from '@site/src/components/CustomTag';
 
 ### MATERIAL
 
-* Info: Das Minecraft-Basis-Item des Executable Blocks. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
-  * Zusätzliche Info: Das Item muss ein platzierbarer Block sein.
+* Info: Das Basis-Minecraft-Item des Executable Blocks. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+  * Zusatzinfo: Das Item muss ein platzierbarer Block sein.
 
 ```yaml
 material: DIRT
 ```
 
 :::info
-Spawner werden unterstützt! Wenn Du einen Typ für Deinen Spawner festlegen möchtest, füge Folgendes hinzu:
+Spawner werden unterstützt! Wenn Du also einen Typ für Deinen Spawner festlegen möchtest, füge Folgendes hinzu:
 
 `spawnerType: CHICKEN`
 
-[EntityType-Liste](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
+[EntityType list](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
 :::
 
 
@@ -89,10 +91,10 @@ dropBlockIfItIsBroken: true
 * Beispiel: 
 
 ```yaml
-dropBlockIfItIsBurns: true
+dropBlockWhenItBurns: true
 ```
 
-* Erforderlich: NEIN (Standard: false)
+* Erforderlich: NEIN (Standard: true)
 
 ### DROP BLOCK WHEN IT EXPLODES
 
@@ -107,14 +109,14 @@ dropBlockWhenItExplodes: true
 
 ### DROP TYPE
 
-* Info: Wähle die Art des Drops, den der EB-Block hinterlässt
+* Info: Wähle die Art des Drops, den der EB-Block haben soll
 * Drop-Arten:
   * IN\_THE\_INVENTORY
   * ON\_THE\_GROUND
 
 ### ONLY BREAKABLE WITH EI
 
-* Info: Voraussetzung, dass mindestens das erforderliche Executable Item in der Haupthand oder Nebenhand gehalten wird, um den Executable Block abzubauen
+* Info: Voraussetzung, dass sich mindestens das erforderliche Executable Item in der Haupt- oder Nebenhand befindet, um den Executable Block abzubauen
 * Beispiel:
 
 ```yaml
@@ -135,8 +137,8 @@ canBeMoved: false
 
 ### EXECUTABLE ITEMS ID
 
-* Info: Im Grunde eine Option, mit der Du Deinen Executable Block mit einem Executable Item synchronisieren kannst.
-  * Zusätzliche Info: Der Executable Block übernimmt Name, Material und Lore des Executable Items. Wenn Du versuchst, Name, Material oder Lore des EB zu bearbeiten, ändert sich daher nichts. Du musst Name, Material und Lore des EI bearbeiten, damit die Änderungen im EB wirksam werden
+* Info: Eine Option, mit der Du Deinen Executable Block mit einem Executable Item synchronisieren kannst.
+  * Zusatzinfo: Der Executable Block übernimmt Name, Material und Lore des Executable Items. Wenn Du also versuchst, Name, Material oder Lore des EB zu bearbeiten, ändert sich nichts. Du musst Name, Material und Lore des EI bearbeiten, damit die Änderungen im EB wirksam werden
 * Beispiel: 
 
 ```yaml
@@ -145,13 +147,13 @@ executableItem: hack
 
 * Erforderlich: NEIN
 
-## Title-Funktionen 
+## Titel-Funktionen <CustomTag type="premium" />
 
-Unterstützt werden [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) und [CMI](https://www.spigotmc.org/resources/3742/)
+Ab Minecraft 1.20.4 ist der Titel ein Text Display des Spiels: Es wird kein Hologramm-Plugin benötigt. Um stattdessen [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) oder [CMI](https://www.spigotmc.org/resources/3742/) zu verwenden, setze `hologramsPlugin` in der [SCore-Config](/tools-for-all-plugins-score/score/general-config.md). Bei älteren Versionen ist eines dieser drei Plugins erforderlich.
 
 ### ACTIVE TITLE 
 
-* Info: Legt fest, ob das Title-Hologramm aktiviert ist oder nicht
+* Info: Legt fest, ob das Titel-Hologramm aktiviert ist oder nicht
 * Beispiel:
 
 ```yaml
@@ -169,7 +171,7 @@ activeTitle: false
 title: '&7&oDefault title'
 ```
 
-* (Mit HolographicDisplay) Du kannst im Title ein Item anzeigen, Typ ITEM::MATERIAL
+* (Mit HolographicDisplay) Du kannst ein Item im Titel anzeigen mit ITEM::MATERIAL
 
 ```yaml
 title: 
@@ -181,7 +183,7 @@ title:
 
 ### TITLE ADJUSTMENT 
 
-* Info: Wie hoch oder niedrig die Höhe des Title-Hologramms angepasst wird
+* Info: Wie hoch oder niedrig das Titel-Hologramm in der Höhe verschoben wird
 * Beispiel:
 
 ```yaml
@@ -189,7 +191,7 @@ titleAdjustment: 0.5
 ```
 
 * Erforderlich: NEIN
-  * Zusätzliche Info: Positive Zahl für nach oben, negative Zahl für nach unten
+  * Zusatzinfo: Positive Zahl für aufwärts, negative Zahl für abwärts
 
 ```yaml
 titleFeatures:
@@ -203,18 +205,18 @@ titleFeatures:
   titleAdjustment: 0.5
 ```
 
-## Benutzerdefinierte Usage-Einstellungen
+## Einstellungen für benutzerdefinierte Nutzung
 
 #### USAGE
 
-* Info: Der Wert, wie oft Du ihn verwenden kannst. Wird meist für die Usage-Änderungsfunktion von Aktivatoren verwendet.
+* Info: Der Wert, wie oft Du ihn verwenden kannst. Wird meist für die Funktion zur Änderung der Nutzung (usage) bei Aktivatoren verwendet.
 * Beispiel: 
 
 ```yaml
 usage: 0
 ```
 
-Für unendliche Blocknutzung:
+Für unbegrenzte Blocknutzung:
 
 ```yaml
 usage: -1
@@ -229,7 +231,7 @@ usage: 0 entspricht usage:1, zeigt aber den Text "Remaining use:..." nicht in de
 ## Container-Funktionen
 
 :::info
-Item-Filter unterstützen den Tag `{CUSTOMODELDATA:X}` korrekt, sodass Du einen Trichter erstellen kannst, der nur Items mit einer bestimmten Textur aufnimmt
+Item-Filter unterstützen den Tag `{CUSTOMODELDATA:X}` korrekt, sodass Du einen Hopper erstellen kannst, der nur ein Item mit einer bestimmten Textur aufnimmt
 :::
 
 ### whitelistMaterials
@@ -253,7 +255,7 @@ containerFeatures:
 ```
 
 :::info
-Bei TRICHTERN (HOPPERS) schränken Whitelist und Blacklist die Items ein, die der Trichter einsaugen kann.
+Bei HOPPERN beschränken Whitelist und Blacklist die Items, die der Hopper einsaugen kann.
 :::
 
 ### isLocked
@@ -262,7 +264,7 @@ Bei TRICHTERN (HOPPERS) schränken Whitelist und Blacklist die Items ein, die de
 
 ### lockedName
 
-* Falls er gesperrt ist, musst Du den Namen des Schlüssels auswählen
+* Falls er gesperrt ist, musst Du den Namen des Schlüssels angeben
 
 ```
 containerFeatures:
@@ -279,7 +281,7 @@ containerFeatures:
   inventoryTitle: INVENTORY TITLE
 ```
 
-## Ofen-Funktionen
+## Ofen-Funktionen <CustomTag type="premium" />
 
 ### furnaceSpeed
 
@@ -310,7 +312,7 @@ furnaceFeatures:
 
 ### infiniteVisualLit
 
-* Lässt den Block so aussehen, als wäre er an
+* Der Block sieht aus, als wäre er angezündet
 
 ```
 furnaceFeatures:
@@ -343,7 +345,7 @@ furnaceFeatures:
 
 ### forceBlockFaceOnPlace
 
-* Erzwingt, dass der Block in eine bestimmte Richtung blickend platziert wird
+* Erzwingt, dass der Block in eine bestimmte Richtung zeigend platziert wird
 * Beispiel:
 
 ```
@@ -353,7 +355,7 @@ directionalFeatures:
 
 ### blockFaceOnPlace
 
-* Legt die Seite des Blocks fest, wenn er platziert wird
+* Legt die Seite des Blocks beim Platzieren fest
 * Beispiel:
 
 ```
@@ -363,16 +365,16 @@ directionalFeatures:
 ```
 
 :::info
-`blockFaceOnPlace` wird nur angewendet, wenn `forceBlockFaceOnPlace` `true` ist. Ohne diese Option behält der Block die Richtung, mit der er platziert wurde. Diese Optionen drehen nur gerichtete Blöcke (die Blöcke mit einem `facing`).
+`blockFaceOnPlace` wird nur angewendet, wenn `forceBlockFaceOnPlace` auf `true` steht. Ohne diese Einstellung behält der Block die Richtung, mit der er platziert wurde. Diese Optionen drehen nur gerichtete Blöcke (die Blöcke mit einem `facing`).
 
-Der Befehl [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) kann ebenfalls eine Richtung entgegennehmen, die Vorrang vor diesen Optionen hat.
+Der Befehl [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) kann ebenfalls eine Richtung annehmen, die Vorrang vor diesen Optionen hat.
 :::
 
 ## Beehive-Funktionen <CustomTag type="version" version="1.15" /> {#beehive-features}
 
-Befüllt einen Bienenstock oder ein Bienennest vor, wenn er bzw. es platziert wird. Nur für die ExecutableBlocks, deren Material `BEEHIVE` oder `BEE_NEST` ist (erstellt mit `BASIC_CREATION` oder `IMPORT_FROM_EXECUTABLE_ITEMS`), bei allen anderen Blöcken bewirken die Optionen nichts. Im Ingame-Editor erscheint der Button nur für diese beiden Materialien.
+Befüllt einen Bienenstock oder ein Bienennest vor, wenn es platziert wird. Nur für die ExecutableBlocks, deren Material `BEEHIVE` oder `BEE_NEST` ist (erstellt mit `BASIC_CREATION` oder `IMPORT_FROM_EXECUTABLE_ITEMS`); bei anderen Blöcken haben die Optionen keine Wirkung. Im Editor im Spiel erscheint der Button nur für diese beiden Materialien.
 
-Beide Optionen sind optional: Wenn keine davon gesetzt ist, wird der Block nicht verändert und nichts in die Config geschrieben.
+Beide Optionen sind optional: Wenn keine von ihnen gesetzt ist, wird der Block nicht verändert und es wird nichts in die Config geschrieben.
 
 ### honeyLevel
 
@@ -392,14 +394,14 @@ beehiveFeatures:
 ```
 
 :::tip
-Mit einem [LOOP-Aktivator und `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-) kann ein geerntetes Bienennest eine feste Zeit nach dem Platzieren erneut platziert (und damit erneut befüllt) werden.
+Mit einem [LOOP-Aktivator und `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-) kann ein abgeerntetes Bienennest eine feste Zeit nach dem Platzieren erneut platziert (und damit wieder befüllt) werden.
 :::
 
-## Braustand-Funktionen
+## Brewing-Stand-Funktionen <CustomTag type="premium" />
 
 ### brewingStandSpeed
 
-* Damit kannst Du die Geschwindigkeit Deines Braustands anpassen
+* Damit kannst Du die Geschwindigkeit Deines Brauständers anpassen
 * Beispiel:
 
 ```
@@ -415,12 +417,12 @@ Doppelte Standardgeschwindigkeit -> 2
 Halbe Standardgeschwindigkeit -> 0.5
 :::
 
-## Trichter-Funktionen
+## Hopper-Funktionen <CustomTag type="premium" />
 
 ### amountItemsTransferred
 
-* Damit kannst Du die Menge der Items anpassen, die bei jedem Trichter-Transfer übertragen wird.
-* Sie gilt sowohl, wenn der Trichter Items in den Container schiebt, auf den er zeigt, als auch (seit 26.11), wenn er Items aus dem Container über ihm zieht.
+* Damit kannst Du die Anzahl der Items anpassen, die bei jedem Hopper-Transfer übertragen werden.
+* Sie gilt sowohl, wenn der Hopper Items in den Container schiebt, auf den er zeigt, als auch (seit 26.11), wenn er Items aus dem Container über ihm zieht.
 * Beispiel:
 
 ```yaml
@@ -500,7 +502,7 @@ DisplayFeatures:
   glow: false
 ```
 
-### Interaction zone features
+### Funktionen der Interaktionszone
 
 * Breite des Displays
 * Höhe des Displays
@@ -525,11 +527,11 @@ DisplayFeatures:
   clickToBreak: 3
 ```
 
-## Gemeißeltes Bücherregal
+## Chiseled Bookshelf
 
 ### occupiedSlots
 
-* Legt fest, welche Slots (Index 0-5) ein Buch enthalten
+* Legt fest, in welchen Slots (Index 0-5) sich ein Buch befindet
 
 ```
 chiseledBookshelfFeatures:
@@ -538,7 +540,7 @@ chiseledBookshelfFeatures:
   - '5'
 ```
 
-## Abbrechen
+## Cancel
 
 ### cancelLiquidDestroy
 

@@ -1,19 +1,21 @@
 ---
 description: >-
-  Découvrez toutes les fonctionnalités des blocs ExecutableBlocks : activateurs,
-  drops, titres, conteneurs, fours, ruches, affichages et plus.
-source_hash: 7bbe17ba1d336968
-translated_at: '2026-11-13T17:10:11.178Z'
+  Découvrez toutes les fonctionnalités des blocs d'ExecutableBlocks :
+  activateurs, paramètres de base, conteneurs, fours, hoppers, displays et plus.
+source_hash: 38e8949ad82d8da7
+translated_at: '2026-12-04T21:27:31.177Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
 # Fonctionnalités des blocs
 
+Les fonctionnalités premium sont signalées par le tag : <CustomTag type="premium" />
+
 
 ## Activateurs
 
-* Fonctionnalités très importantes qui vous permettent d'ajouter des capacités à vos blocs
+* Des fonctionnalités très importantes qui vous permettent d'ajouter des capacités à vos blocs
 * Wiki dédié à cette fonctionnalité : [Liste des activateurs EB](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) et [Fonctionnalités des activateurs EB](/executableblocks/configurations/activator-configuration/activators-features.md)
 
 
@@ -21,7 +23,7 @@ import CustomTag from '@site/src/components/CustomTag';
 
 ### CreationType
 
-* La méthode de création de l'EB
+* La façon de créer l'EB
   * BASIC\_CREATION
   * DISPLAY\_CREATION
   * IMPORT FROM EI
@@ -31,8 +33,8 @@ import CustomTag from '@site/src/components/CustomTag';
 
 ### MATERIAL
 
-* Info : l'item Minecraft de base du bloc exécutable. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
-  * Info supplémentaire : l'item doit être un bloc plaçable.
+* Info : L'item Minecraft de base de l'Executable Block. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+  * Info supplémentaire : L'item doit être un bloc plaçable.
 
 ```yaml
 material: DIRT
@@ -49,7 +51,7 @@ Les spawners sont pris en charge ! Si vous voulez définir un type pour votre sp
 
 ### DISPLAYNAME
 
-* Info : le nom du bloc
+* Info : Le nom du bloc
 * Exemple : 
 
 ```yaml
@@ -58,7 +60,7 @@ name: '&cEpic Sword'
 
 ### LORE
 
-* Info : le lore du bloc
+* Info : Le lore du bloc
 * Exemple :
 
 ```yaml
@@ -70,11 +72,11 @@ lore:
 - §6>> §e----------- §6<<
 ```
 
-* Placeholders utilisables dans le lore : %player%, [%usage%](block-features.md#hide-usage-1.14+), etc.
+* Placeholders que vous pouvez utiliser dans le lore : %player%, [%usage%](block-features.md#hide-usage-1.14+), etc.
 
 ### DROP BLOCK IF IT IS BROKEN
 
-* Info : permet de rendre ou non votre Executable Block obtenable en le cassant
+* Info : Indique si vous voulez que votre Executable Block puisse être obtenu en le cassant ou non
 * Exemple : 
 
 ```yaml
@@ -85,18 +87,18 @@ dropBlockIfItIsBroken: true
 
 ### DROP BLOCK IF IT IS BURNS
 
-* Info : permet de rendre ou non votre Executable Block obtenable en le cassant
+* Info : Indique si vous voulez que votre Executable Block puisse être obtenu en le cassant ou non
 * Exemple : 
 
 ```yaml
-dropBlockIfItIsBurns: true
+dropBlockWhenItBurns: true
 ```
 
-* Requis : NON (par défaut : false)
+* Requis : NON (par défaut : true)
 
 ### DROP BLOCK WHEN IT EXPLODES
 
-* Info : permet de rendre ou non votre Executable Block obtenable lorsqu'il est détruit par une explosion
+* Info : Indique si vous voulez que votre Executable Block puisse être obtenu lorsqu'il est détruit par une explosion
 * Exemple :
 
 ```yaml
@@ -107,14 +109,14 @@ dropBlockWhenItExplodes: true
 
 ### DROP TYPE
 
-* Info : sélectionne le type de drop du bloc EB
-* Types de drops :
+* Info : Sélectionnez le type de drop du bloc EB
+* Types de drop :
   * IN\_THE\_INVENTORY
   * ON\_THE\_GROUND
 
 ### ONLY BREAKABLE WITH EI
 
-* Info : impose d'avoir au moins l'Executable Item requis dans la main principale ou la seconde main pour casser le bloc exécutable
+* Info : Impose d'avoir au moins l'Executable Item requis dans la main principale ou la seconde main pour casser l'Executable Block
 * Exemple :
 
 ```yaml
@@ -126,7 +128,7 @@ onlyBreakableWithEI:
 
 ### CANBEMOVED
 
-* Info : indique si le bloc peut être déplacé avec un piston ou non.
+* Info : Indique si le bloc peut être déplacé à l'aide d'un piston ou non.
 * Exemple :
 
 ```yaml
@@ -135,8 +137,8 @@ canBeMoved: false
 
 ### EXECUTABLE ITEMS ID
 
-* Info : il s'agit d'une option qui permet de synchroniser votre bloc exécutable avec un executable item.
-  * Info supplémentaire : le bloc exécutable copie le nom, le material et le lore de l'executable item. Si vous essayez de modifier le nom, le material ou le lore de l'EB, rien ne changera. Vous devez modifier le nom, le material et le lore de l'EI pour que les changements s'appliquent à l'EB
+* Info : C'est une option qui vous permet de synchroniser votre Executable Block avec un Executable Item.
+  * Info supplémentaire : L'Executable Block copie le nom, le material et le lore de l'Executable Item. Ainsi, si vous essayez de modifier le nom, le material ou le lore de l'EB, rien ne changera. Vous devez modifier le nom, le material et le lore de l'EI pour que les changements s'appliquent à l'EB
 * Exemple : 
 
 ```yaml
@@ -145,13 +147,13 @@ executableItem: hack
 
 * Requis : NON
 
-## Fonctionnalités du titre (Title) 
+## Fonctionnalités du titre <CustomTag type="premium" />
 
-Compatible avec [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) et [CMI](https://www.spigotmc.org/resources/3742/)
+Sur Minecraft 1.20.4 et supérieur, le titre est un text display du jeu : aucun plugin d'hologrammes n'est nécessaire. Pour utiliser plutôt [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) ou [CMI](https://www.spigotmc.org/resources/3742/), définissez `hologramsPlugin` dans la [config SCore](/tools-for-all-plugins-score/score/general-config.md). Sur les versions plus anciennes, l'un de ces trois plugins est requis.
 
 ### ACTIVE TITLE 
 
-* Info : indique si l'hologramme du titre est activé ou non
+* Info : Indique si l'hologramme du titre est activé ou non
 * Exemple :
 
 ```yaml
@@ -162,7 +164,7 @@ activeTitle: false
 
 ### TITLE NAME 
 
-* Info : le texte affiché de l'hologramme
+* Info : Le texte affiché de l'hologramme
 * Exemple : 
 
 ```yaml
@@ -181,7 +183,7 @@ title:
 
 ### TITLE ADJUSTMENT 
 
-* Info : l'ajustement de la hauteur de l'hologramme du titre, vers le haut ou vers le bas
+* Info : Le réglage de la hauteur de l'hologramme du titre (plus haut ou plus bas)
 * Exemple :
 
 ```yaml
@@ -189,7 +191,7 @@ titleAdjustment: 0.5
 ```
 
 * Requis : NON
-  * Info supplémentaire : un nombre positif pour monter, un nombre négatif pour descendre
+  * Info supplémentaire : Un nombre positif pour monter, un nombre négatif pour descendre
 
 ```yaml
 titleFeatures:
@@ -207,7 +209,7 @@ titleFeatures:
 
 #### USAGE
 
-* Info : le nombre de fois où vous pouvez l'utiliser. Surtout utilisé pour la fonction de modification d'usage des activateurs.
+* Info : Le nombre de fois où il peut être utilisé. Surtout utilisé pour la fonction de modification d'usage des activateurs.
 * Exemple : 
 
 ```yaml
@@ -229,12 +231,12 @@ usage: 0 équivaut à usage:1, mais le texte « Remaining use:... » ne sera pas
 ## Fonctionnalités des conteneurs
 
 :::info
-Les filtres d'items prennent correctement en charge le tag `{CUSTOMODELDATA:X}`, ce qui vous permet de créer un entonnoir qui n'accepte qu'un item avec une texture précise
+Les filtres d'items gèrent correctement le tag `{CUSTOMODELDATA:X}`, ce qui vous permet de créer un hopper qui ne prend qu'un item avec une texture spécifique
 :::
 
 ### whitelistMaterials
 
-* Vous pouvez ajouter ici une liste de materials qui peuvent être placés dans votre bloc
+* Ici, vous pouvez ajouter une liste de materials qui peuvent être placés dans votre bloc
 
 ```
 containerFeatures:
@@ -244,7 +246,7 @@ containerFeatures:
 
 ### blacklistMaterials
 
-* Vous pouvez ajouter ici une liste de materials qui ne peuvent pas être placés dans votre bloc
+* Ici, vous pouvez ajouter une liste de materials qui ne peuvent pas être placés dans votre bloc
 
 ```
 containerFeatures:
@@ -253,7 +255,7 @@ containerFeatures:
 ```
 
 :::info
-Dans le cas des HOPPERS, la whitelist et la blacklist restreignent les items que l'entonnoir peut aspirer.
+Dans le cas des HOPPERS, la whitelist et la blacklist limitent les items que le hopper peut aspirer.
 :::
 
 ### isLocked
@@ -279,7 +281,7 @@ containerFeatures:
   inventoryTitle: INVENTORY TITLE
 ```
 
-## Fonctionnalités des fours
+## Fonctionnalités des fours <CustomTag type="premium" />
 
 ### furnaceSpeed
 
@@ -301,7 +303,7 @@ Moitié de la vitesse par défaut -> 0.5
 
 ### infiniteFuel
 
-* Le bloc n'a plus besoin de combustible pour fonctionner
+* Le bloc n'a pas besoin de combustible pour fonctionner
 
 ```
 furnaceFeatures:
@@ -310,7 +312,7 @@ furnaceFeatures:
 
 ### infiniteVisualLit
 
-* Le bloc apparaît comme étant allumé
+* Le bloc a l'apparence d'un bloc allumé
 
 ```
 furnaceFeatures:
@@ -327,19 +329,19 @@ furnaceFeatures:
 ```
 
 :::info
-Il peut être négatif pour retirer des items du stockage des résultats.
+Il peut être négatif pour retirer des items du stockage de résultat.
 :::
 
 ### fortuneChance
 
-* Probabilité que la fortune s'applique
+* Chance que la fortune s'applique
 
 ```
 furnaceFeatures:
   fortuneChance: 0.95
 ```
 
-## Fonctionnalités directionnelles
+## Fonctionnalités de direction
 
 ### forceBlockFaceOnPlace
 
@@ -363,24 +365,24 @@ directionalFeatures:
 ```
 
 :::info
-`blockFaceOnPlace` ne s'applique que lorsque `forceBlockFaceOnPlace` vaut `true`. Sans cela, le bloc garde la direction avec laquelle il a été placé. Ces options ne font tourner que les blocs directionnels (les blocs ayant un `facing`).
+`blockFaceOnPlace` ne s'applique que lorsque `forceBlockFaceOnPlace` vaut `true`. Sans cela, le bloc conserve la direction avec laquelle il a été placé. Ces options ne font tourner que les blocs directionnels (les blocs ayant un `facing`).
 
 La commande [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) peut aussi prendre une direction, qui l'emporte sur ces options.
 :::
 
 ## Fonctionnalités des ruches <CustomTag type="version" version="1.15" /> {#beehive-features}
 
-Pré-remplit une ruche ou un nid d'abeilles lorsqu'il est placé. Uniquement pour les ExecutableBlocks dont le material est `BEEHIVE` ou `BEE_NEST` (créés avec `BASIC_CREATION` ou `IMPORT_FROM_EXECUTABLE_ITEMS`) ; les options ne font rien sur les autres blocs. Dans l'éditeur en jeu, le bouton n'apparaît que pour ces deux materials.
+Pré-remplit une ruche ou un nid d'abeilles lorsqu'il est placé. Uniquement pour les ExecutableBlocks dont le material est `BEEHIVE` ou `BEE_NEST` (créés avec `BASIC_CREATION` ou `IMPORT_FROM_EXECUTABLE_ITEMS`) : les options ne font rien sur les autres blocs. Dans l'éditeur en jeu, le bouton n'apparaît que pour ces deux materials.
 
 Les deux options sont facultatives : lorsqu'aucune n'est définie, le bloc n'est pas modifié et rien n'est écrit dans la config.
 
 ### honeyLevel
 
-* Info : niveau de miel du bloc placé, de `0` (vide) à `5` (plein, le miel peut être récolté). Non défini : le niveau de miel n'est pas modifié.
+* Info : Niveau de miel du bloc placé, de `0` (vide) à `5` (plein, le miel peut être récolté). Non défini : le niveau de miel n'est pas modifié.
 
 ### bees
 
-* Info : nombre d'abeilles placées dans le bloc posé. Non défini ou `0` : aucune abeille. Une ruche contient 3 abeilles par défaut, les abeilles en trop ne sont pas ajoutées.
+* Info : Nombre d'abeilles placées dans le bloc posé. Non défini ou `0` : aucune abeille. Une ruche contient 3 abeilles par défaut, les abeilles en trop ne sont pas ajoutées.
 
 * Exemple :
 
@@ -392,10 +394,10 @@ beehiveFeatures:
 ```
 
 :::tip
-Avec un [activateur LOOP et `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), un nid d'abeilles récolté peut être placé à nouveau (et donc rempli à nouveau) un certain temps après avoir été posé.
+Avec un [activateur LOOP et `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), un nid d'abeilles récolté peut être placé de nouveau (et donc rempli de nouveau) un temps fixe après avoir été placé.
 :::
 
-## Fonctionnalités de l'alambic
+## Fonctionnalités de l'alambic <CustomTag type="premium" />
 
 ### brewingStandSpeed
 
@@ -415,12 +417,12 @@ Par défaut -> 1
 Moitié de la vitesse par défaut -> 0.5
 :::
 
-## Fonctionnalités de l'entonnoir
+## Fonctionnalités des hoppers <CustomTag type="premium" />
 
 ### amountItemsTransferred
 
-* Permet de personnaliser la quantité d'items transférés à chaque transfert de l'entonnoir.
-* S'applique aussi bien lorsque l'entonnoir pousse des items vers le conteneur qu'il fait face que (depuis la 26.11) lorsqu'il tire des items du conteneur situé au-dessus de lui.
+* Permet de personnaliser la quantité d'items transférés à chaque transfert du hopper.
+* S'applique à la fois lorsque le hopper pousse des items dans le conteneur qu'il fait face et (depuis 26.11) lorsqu'il récupère des items du conteneur situé au-dessus de lui.
 * Exemple :
 
 ```yaml
@@ -428,7 +430,7 @@ hopperFeatures:
   amountItemsTransferred: 5
 ```
 
-## Fonctionnalités d'affichage
+## Fonctionnalités de display
 
 ### Material
 
@@ -452,7 +454,7 @@ DisplayFeatures:
 
 ### Scale
 
-* Échelle de l'affichage
+* Échelle du display
 * Exemple :
 
 ```
@@ -462,7 +464,7 @@ DisplayFeatures:
 
 ### aligned
 
-* Pour que l'affichage soit aligné ou non
+* Si vous voulez que le display soit aligné
 * Exemple :
 
 ```
@@ -472,7 +474,7 @@ aligned: false
 
 ### customPitch
 
-* Sélectionne le pitch personnalisé
+* Sélectionnez le pitch personnalisé
 * Exemple :
 
 ```
@@ -482,7 +484,7 @@ DisplayFeatures:
 
 ### customY
 
-* Sélectionne le Y personnalisé
+* Sélectionnez le Y personnalisé
 * Exemple :
 
 ```
@@ -492,7 +494,7 @@ DisplayFeatures:
 
 ### Glow
 
-* Brillance activée ou non
+* Avec effet de lueur ou non
 * Exemple :
 
 ```
@@ -502,9 +504,9 @@ DisplayFeatures:
 
 ### Fonctionnalités de la zone d'interaction
 
-* Largeur de l'affichage
-* Hauteur de l'affichage
-* Collisions activées ou non
+* Largeur du display
+* Hauteur du display
+* Avec collision ou non
 * Exemple :
 
 ```
@@ -517,7 +519,7 @@ DisplayFeatures:
 
 ### Click to break
 
-* Nombre de clics nécessaires pour casser la création d'affichage
+* Nombre de clics nécessaires pour casser la création display
 * Exemple :
 
 ```
@@ -525,11 +527,11 @@ DisplayFeatures:
   clickToBreak: 3
 ```
 
-## Bibliothèque sculptée
+## Chiseled Bookshelf
 
 ### occupiedSlots
 
-* Définit quels emplacements (index 0-5) contiennent un livre
+* Définit quels slots (index 0-5) contiendront un livre
 
 ```
 chiseledBookshelfFeatures:
@@ -538,11 +540,11 @@ chiseledBookshelfFeatures:
   - '5'
 ```
 
-## Annulation
+## Cancel
 
 ### cancelLiquidDestroy
 
-* Info : annule la destruction des graines et des têtes de joueur par l'eau ou la lave
+* Info : Annule la destruction des graines et des têtes de joueur par l'eau ou la lave
 * Exemple : 
 
 ```
