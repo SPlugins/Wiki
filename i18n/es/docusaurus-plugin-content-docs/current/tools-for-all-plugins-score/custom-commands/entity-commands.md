@@ -1,10 +1,9 @@
 ---
 description: >-
-  Lista de comandos de entidad de ExecutableItems: ANGRY_AT, CHANGE_INTO_ITEM,
-  CHANGE_TO, KILL, HEAL, SET_AI, teletransportes y más, con sus ajustes y
-  ejemplos.
-source_hash: f04bd6ad6572d292
-translated_at: '2026-11-13T18:15:47.639Z'
+  Lista de comandos de entidad de ExecutableItems: ANGRY_AT, CHANGE_TO, HEAL,
+  KILL, SET_AI, TELEPORT_POSITION y más, con su configuración y ejemplos.
+source_hash: 20cc92d7a18a26a5
+translated_at: '2026-12-04T21:17:26.796Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
@@ -42,12 +41,12 @@ Estos comandos se pueden usar en los comandos relacionados con el jugador O en l
 
 ## Comandos personalizados
 
-_Ordenados alfabéticamente_
+_Ordenados por orden alfabético_
 
 ### ANGRY\_AT
 
 * Info: Establece el objetivo de la entidad en un UUID específico
-* Ajuste del comando:
+* Configuración del comando:
   * `{entityUUID}`: El UUID de la entidad objetivo
 * Ejemplo:
 
@@ -59,13 +58,13 @@ _Ordenados alfabéticamente_
 
 ### AWARENESS
 
-* Info: Establece si este mob es consciente de su entorno. Los mobs no conscientes seguirán moviéndose si los empujan, los atacan, etc., pero no se moverán ni realizarán ninguna acción por sí solos. Los mobs no conscientes también pueden tener desactivados otros comportamientos no especificados, como ahogarse.
+* Info: Establece si este mob es consciente de su entorno. Los mobs no conscientes seguirán moviéndose si los empujan, los atacan, etc., pero no se moverán ni realizarán ninguna acción por sí mismos. Los mobs no conscientes también pueden tener desactivados otros comportamientos no especificados, como ahogarse.
 
 :::info
 solo funciona en 1.16.5+
 :::
 
-* Ajuste del comando:
+* Configuración del comando:
   * `{value}`: true o false
 * Ejemplo:
 
@@ -76,9 +75,9 @@ solo funciona en 1.16.5+
 ### CHANGE\_INTO\_ITEM
 
 * Info: Reemplaza un ítem soltado (una entidad de ítem en el suelo o en el aire) por un ítem vanilla o un ExecutableItem. La entidad sigue siendo la misma, solo cambia el ítem que lleva.
-* Hecho para el activador `PLAYER_FISH_FISH` de ExecutableItems: allí, la entidad objetivo de `entityCommands` es el ítem pescado. Se cambia antes de recogerlo con la caña, así que el jugador conserva la animación normal de pesca y recibe tu ítem en lugar del pez. No hacen falta `/ei give`, `DELAYTICK` ni `data merge`.
+* Hecho para el activador `PLAYER_FISH_FISH` de ExecutableItems: ahí, la entidad objetivo de `entityCommands` es el ítem pescado. Se cambia antes de recogerlo con la caña, así que el jugador conserva la animación de pesca normal y recibe tu ítem en lugar del pez. No necesitas `/ei give`, `DELAYTICK` ni `data merge`.
   * En ExecutableEvents (todas las cañas de pescar del servidor), escríbelo en el `targetEntityCommands` de `PLAYER_FISH_FISH`.
-* Ajustes del comando:
+* Configuraciones del comando:
   * `item`: Un material (`DIAMOND`) o el id de un ExecutableItem (`my_custom_fish`).
   * `amount`: (Opcional) La cantidad del nuevo ítem. Por defecto: 1
 * Ejemplo:
@@ -97,10 +96,10 @@ activators:
 ```
 
 :::info
-* Si un ExecutableItem y un material tienen el mismo nombre, se usa el ExecutableItem. Escribe `EI:my_id` para aceptar únicamente un ExecutableItem.
+* Si un ExecutableItem y un material tienen el mismo nombre, se usa el ExecutableItem. Escribe `EI:my_id` para aceptar solo un ExecutableItem.
 * El ExecutableItem se construye para el jugador que activó el activador (propietario, placeholders del ítem).
-* El comando no hace nada si la entidad objetivo no es un ítem soltado (un mob, un jugador...), e imprime un mensaje en la consola si `item` no es ni un material ni un ExecutableItem cargado.
-* Ejemplo completo con una tabla de botín aleatoria: [Custom fishing loot](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
+* El comando no hace nada si la entidad objetivo no es un ítem soltado (un mob, un jugador...), y muestra un mensaje en la consola si `item` no es ni un material ni un ExecutableItem cargado.
+* Ejemplo completo con una tabla de botín aleatoria: [Botín de pesca personalizado](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
 :::
 
 ### CHANGE\_TO
@@ -109,7 +108,7 @@ activators:
   * Puedes especificar un [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
   * O un ejemplo de definición de entidad: `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
   * O un ID de MythicMob
-* Ajuste del comando:
+* Configuración del comando:
   * `{entity}`: La especificación de la entidad
 * Ejemplo:
 
@@ -129,12 +128,12 @@ activators:
 
 ### DROPEXECUTABLEITEM
 
-* Info: Suelta un Executable Item en la ubicación de la entidad
-* Ajustes del comando:
-  * `{id}`: Id del ExecutableItem
-  * `{quantity}`: La cantidad del ítem ejecutable que se soltará
-  * `[owner]`: (Opcional) El propietario del ítem soltado (IGN o UUID del jugador)
-  * `[itemdata]`: (Opcional) Ajustes de datos del ítem que contienen:
+* Info: Suelta un ExecutableItem en la ubicación de la entidad
+* Configuraciones del comando:
+  * `{id}`: ID del ítem del ExecutableItem
+  * `{quantity}`: La cantidad del ExecutableItem que se soltará
+  * `[owner]`: (Opcional) El propietario del ítem soltado (nombre del jugador o UUID)
+  * `[itemdata]`: (Opcional) Configuración de los datos del ítem, que contiene:
     * `Usage`: Establece el valor de uso
     * `Variables`: Establece variables personalizadas (formato: `{key:value}`)
     * `Durability`: Establece el valor de durabilidad
@@ -147,10 +146,10 @@ activators:
 
 ### DROPEXECUTABLEBLOCK
 
-* Info: Suelta un Executable Block en la ubicación de la entidad
-* Ajustes del comando:
-  * `{id}`: Id del ExecutableBlock
-  * `{quantity}`: La cantidad del bloque ejecutable que se soltará
+* Info: Suelta un ExecutableBlock en la ubicación de la entidad
+* Configuraciones del comando:
+  * `{id}`: ID del ítem del ExecutableBlock
+  * `{quantity}`: La cantidad del ExecutableBlock que se soltará
 * Ejemplo:
 
 ```
@@ -160,7 +159,7 @@ activators:
 ### DROPITEM
 
 * Info: Suelta un ítem en la ubicación de la entidad
-* Ajustes del comando:
+* Configuraciones del comando:
   * `{material}`: El tipo de ítem. [Referencia](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(DEBE ESTAR TODO EN MAYÚSCULAS)**
   * `{quantity}`: La cantidad del ítem que se soltará
 * Ejemplo:
@@ -172,7 +171,7 @@ activators:
 ### HEAL
 
 * Info: Cura a la entidad con una cantidad específica; si no se especifica, la curará por completo.
-* Ajuste del comando:
+* Configuración del comando:
   * `{amount}`: La cantidad de curación
 * Ejemplo:
 
@@ -188,19 +187,19 @@ activators:
 ### KILL
 
 * Info: Mata al mob sin la animación de muerte
-* Sin ajustes del comando
+* Sin configuración del comando
 * Ejemplo:
 
 ```
 - KILL
 ```
 
-### PLAYER\_RIDE\_ENTITY
+### PLAYER\_RIDE\_ON\_ENTITY
 
 * Info: Hace que el jugador monte la entidad objetivo.
-* Ajustes del comando:
+* Configuraciones del comando:
   * `{control}`: true/false, si puedes controlar manualmente la entidad o no
-  * `{speed}`: qué tan rápido puede ir la entidad mientras la montas
+  * `{speed}`: la velocidad a la que puede ir la entidad mientras la montas
 * Ejemplo:
 
 ```yaml
@@ -210,7 +209,7 @@ activators:
 ### SET\_AI
 
 * Info: Establece el estado de la IA de la entidad
-* Ajustes del comando:
+* Configuraciones del comando:
   * `{value}`: true para activar la IA de la entidad y false para desactivarla.
 * Ejemplo:
 
@@ -220,8 +219,8 @@ activators:
 
 ### SET\_ADULT
 
-* Info: Pone a la entidad en su estado "adulto"
-* Sin ajustes del comando
+* Info: Establece la entidad en su estado "adulto"
+* Sin configuración del comando
 * Ejemplo:
 
 ```
@@ -233,8 +232,8 @@ activators:
 
 ### SET\_BABY
 
-* Info: Pone a la entidad en su estado "bebé"
-* Sin ajustes del comando
+* Info: Establece la entidad en su estado "bebé"
+* Sin configuración del comando
 * Ejemplo:
 
 ```
@@ -247,7 +246,7 @@ activators:
 ### SET\_ENTITY\_NAME
 
 * Info: Establece a la fuerza el nombre de la entidad
-* Ajuste del comando:
+* Configuración del comando:
   * `{name}`: el nuevo nombre de la entidad
 * Ejemplo:
 
@@ -257,8 +256,8 @@ activators:
 
 ### SHEAR
 
-* Info: Esquila a la entidad
-* Sin ajustes del comando
+* Info: Esquila la entidad
+* Sin configuración del comando
 * Ejemplo:
 
 ```
@@ -267,8 +266,8 @@ activators:
 
 ### TELEPORT\_ENTITY\_TO\_PLAYER
 
-* Info: Teletransporta a la entidad al usuario del ítem
-* Sin ajustes del comando
+* Info: Teletransporta la entidad al usuario del ítem
+* Sin configuración del comando
 * Ejemplo:
 
 ```
@@ -278,7 +277,7 @@ activators:
 ### TELEPORT\_PLAYER\_TO\_ENTITY
 
 * Info: Teletransporta al usuario del ítem a la entidad
-* Sin ajustes del comando
+* Sin configuración del comando
 * Ejemplo:
 
 ```
@@ -287,8 +286,8 @@ activators:
 
 ### TELEPORT\_POSITION
 
-* Info: Teletransporta a la entidad a una ubicación específica
-* Ajustes del comando:
+* Info: Teletransporta la entidad a una ubicación específica
+* Configuraciones del comando:
   * `{x}`: Coordenada X
   * `{y}`: Coordenada Y
   * `{z}`: Coordenada Z
