@@ -1,9 +1,9 @@
 ---
 description: >-
-  Alle Entity-Befehle für ExecutableItems: Mobs heilen, teleportieren,
-  verwandeln, Items droppen und mehr, mit Einstellungen und Beispielen.
-source_hash: f04bd6ad6572d292
-translated_at: '2026-11-13T17:29:10.869Z'
+  Alle Entity-Befehle in ExecutableItems: Multi-World-Support, eigene Befehle
+  wie CHANGE_TO, DROPITEM, HEAL, KILL und Teleport-Befehle mit Beispielen.
+source_hash: 20cc92d7a18a26a5
+translated_at: '2026-12-04T21:32:11.192Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
@@ -11,11 +11,11 @@ import LinkPreview from '@site/src/components/LinkPreview';
 # Entity-Befehle
 
 :::tip
-„Multi-World"-Kompatibilität für die Vanilla-Befehle.
+„Multi-World“-Kompatibilität für die Vanilla-Befehle.
 
 `execute in <<NAME_OF_YOUR_WORLD>> run ...`
 
-Beispiel: Du möchtest einen Zombie in der Welt SsomarWorld spawnen:
+Beispiel: Du möchtest einen Zombie in der Welt SsomarWorld beschwören:
 
 `execute in <<SsomarWorld>> run summon zombie 100 50 100`
 
@@ -37,7 +37,7 @@ Zusätzlich zur folgenden Befehlsliste kannst du auch Folgendes verwenden:
   title="Mixed commands (Compatible with Player and Entity)"
 />
 
-Diese Befehle können in den spielerbezogenen Befehlen ODER in den entitybezogenen Befehlen verwendet werden.
+Diese Befehle können in den Spieler-Befehlen ODER in den Entity-Befehlen verwendet werden.
 
 ## Eigene Befehle
 
@@ -58,10 +58,10 @@ _Alphabetisch sortiert_
 
 ### AWARENESS
 
-* Info: Legt fest, ob dieser Mob seine Umgebung wahrnimmt. Nicht wahrnehmende Mobs bewegen sich weiterhin, wenn sie geschubst, angegriffen usw. werden, bewegen sich aber nicht von selbst und führen auch keine Aktionen von selbst aus. Bei nicht wahrnehmenden Mobs können außerdem weitere nicht näher bezeichnete Verhaltensweisen deaktiviert sein, etwa das Ertrinken.
+* Info: Legt fest, ob dieser Mob seine Umgebung wahrnimmt. Nicht aufmerksame Mobs bewegen sich weiterhin, wenn sie geschoben, angegriffen usw. werden, bewegen sich aber nicht von selbst und führen auch keine Aktionen von selbst aus. Bei nicht aufmerksamen Mobs können außerdem weitere, nicht näher genannte Verhaltensweisen deaktiviert sein, zum Beispiel das Ertrinken.
 
 :::info
-Das funktioniert nur ab 1.16.5+
+Das funktioniert nur ab 1.16.5 und höher
 :::
 
 * Befehlseinstellung:
@@ -74,11 +74,11 @@ Das funktioniert nur ab 1.16.5+
 
 ### CHANGE\_INTO\_ITEM
 
-* Info: Ersetzt ein fallen gelassenes Item (eine Item-Entity am Boden oder in der Luft) durch ein Vanilla-Item oder ein ExecutableItem. Die Entity bleibt dieselbe, nur das Item, das sie trägt, ändert sich.
-* Gedacht für den Aktivator `PLAYER_FISH_FISH` von ExecutableItems: Dort ist die von `entityCommands` anvisierte Entity das gefangene Item. Sie wird verändert, bevor sie eingeholt wird, sodass der Spieler die normale Angelanimation behält und statt des Fisches dein Item erhält. Kein `/ei give`, kein `DELAYTICK`, kein `data merge` nötig.
-  * In ExecutableEvents (jede Angel des Servers) schreibst du ihn in die `targetEntityCommands` von `PLAYER_FISH_FISH`.
+* Info: Ersetzt ein fallengelassenes Item (eine Item-Entity am Boden oder in der Luft) durch ein Vanilla-Item oder ein ExecutableItem. Die Entity bleibt dieselbe, nur das Item, das sie trägt, ändert sich.
+* Gedacht für den Aktivator `PLAYER_FISH_FISH` von ExecutableItems: Dort ist die von `entityCommands` anvisierte Entity das gefangene Item. Es wird geändert, bevor es eingeholt wird, sodass der Spieler die normale Angelanimation behält und dein Item anstelle des Fischs erhält. Kein `/ei give`, kein `DELAYTICK`, kein `data merge` nötig.
+  * In ExecutableEvents (jede Angel des Servers) schreibst du ihn in den `targetEntityCommands` von `PLAYER_FISH_FISH`.
 * Befehlseinstellungen:
-  * `item`: Ein Material (`DIAMOND`) oder die ID eines ExecutableItems (`my_custom_fish`).
+  * `item`: Ein Material (`DIAMOND`) oder die ID eines ExecutableItem (`my_custom_fish`).
   * `amount`: (Optional) Die Anzahl des neuen Items. Standard: 1
 * Beispiel:
 
@@ -98,7 +98,7 @@ activators:
 :::info
 * Wenn ein ExecutableItem und ein Material denselben Namen haben, wird das ExecutableItem verwendet. Schreibe `EI:my_id`, um nur ein ExecutableItem zu akzeptieren.
 * Das ExecutableItem wird für den Spieler erstellt, der den Aktivator ausgelöst hat (Besitzer, Platzhalter des Items).
-* Der Befehl tut nichts, wenn die Ziel-Entity kein fallen gelassenes Item ist (ein Mob, ein Spieler...), und er gibt eine Meldung in der Konsole aus, wenn `item` weder ein Material noch ein geladenes ExecutableItem ist.
+* Der Befehl tut nichts, wenn die Ziel-Entity kein fallengelassenes Item ist (ein Mob, ein Spieler ...), und er gibt eine Meldung in der Konsole aus, wenn `item` weder ein Material noch ein geladenes ExecutableItem ist.
 * Vollständiges Beispiel mit einer zufälligen Loot-Tabelle: [Eigener Angel-Loot](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
 :::
 
@@ -106,7 +106,7 @@ activators:
 
 * Info: Ersetzt den Mob durch eine Entity eines anderen Typs. Die aktuelle Geschwindigkeit der aktuellen Entity bleibt erhalten.
   * Du kannst einen [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) angeben
-  * Oder eine Entity-Definition, Beispiel: `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
+  * Oder eine Entity-Definition, zum Beispiel: `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
   * Oder eine MythicMob-ID
 * Befehlseinstellung:
   * `{entity}`: Die Entity-Angabe
@@ -130,10 +130,10 @@ activators:
 
 * Info: Lässt ein ExecutableItem an der Position der Entity fallen
 * Befehlseinstellungen:
-  * `{id}`: Item-ID des ExecutableItems
-  * `{quantity}`: Die Anzahl des ExecutableItems, das fallen gelassen wird
-  * `[owner]`: (Optional) Der Besitzer des fallen gelassenen Items (Spieler-IGN oder UUID)
-  * `[itemdata]`: (Optional) Item-Dateneinstellungen mit:
+  * `{id}`: Item-ID des ExecutableItem
+  * `{quantity}`: Die Anzahl des ExecutableItem, die fallen gelassen wird
+  * `[owner]`: (Optional) Der Besitzer des fallengelassenen Items (Spielername oder UUID)
+  * `[itemdata]`: (Optional) Item-Dateneinstellungen, bestehend aus:
     * `Usage`: Setzt den Nutzungswert
     * `Variables`: Setzt benutzerdefinierte Variablen (Format: `{key:value}`)
     * `Durability`: Setzt den Haltbarkeitswert
@@ -148,8 +148,8 @@ activators:
 
 * Info: Lässt einen ExecutableBlock an der Position der Entity fallen
 * Befehlseinstellungen:
-  * `{id}`: Item-ID des ExecutableBlocks
-  * `{quantity}`: Die Anzahl des ExecutableBlocks, der fallen gelassen wird
+  * `{id}`: Item-ID des ExecutableBlock
+  * `{quantity}`: Die Anzahl des ExecutableBlock, die fallen gelassen wird
 * Beispiel:
 
 ```
@@ -160,8 +160,8 @@ activators:
 
 * Info: Lässt ein Item an der Position der Entity fallen
 * Befehlseinstellungen:
-  * `{material}`: Der Item-Typ. [Referenz](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(MUSS KOMPLETT IN GROSSBUCHSTABEN GESCHRIEBEN SEIN)**
-  * `{quantity}`: Die Anzahl des Items, das fallen gelassen wird
+  * `{material}`: Der Item-Typ. [Referenz](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(MUSS IN GROSSBUCHSTABEN SEIN)**
+  * `{quantity}`: Die Anzahl des Items, die fallen gelassen wird
 * Beispiel:
 
 ```
@@ -170,9 +170,9 @@ activators:
 
 ### HEAL
 
-* Info: Heilt die Entity um einen bestimmten Betrag. Wird keiner angegeben, wird die Entity vollständig geheilt.
+* Info: Heilt die Entity um einen bestimmten Betrag; wenn nichts angegeben ist, wird die Entity vollständig geheilt.
 * Befehlseinstellung:
-  * `{amount}`: Die Heilmenge
+  * `{amount}`: Die Menge der Heilung
 * Beispiel:
 
 ```
@@ -194,12 +194,12 @@ activators:
 - KILL
 ```
 
-### PLAYER\_RIDE\_ENTITY
+### PLAYER\_RIDE\_ON\_ENTITY
 
 * Info: Lässt den Spieler auf der anvisierten Entity reiten.
 * Befehlseinstellungen:
   * `{control}`: true/false, ob du die Entity manuell steuern kannst oder nicht
-  * `{speed}`: Wie schnell die Entity beim Reiten sein kann
+  * `{speed}`: wie schnell die Entity sich bewegen kann, während du sie reitest
 * Beispiel:
 
 ```yaml
@@ -219,7 +219,7 @@ activators:
 
 ### SET\_ADULT
 
-* Info: Setzt die Entity in ihren „erwachsenen" Zustand
+* Info: Setzt die Entity in ihren Zustand „erwachsen“
 * Keine Befehlseinstellung
 * Beispiel:
 
@@ -228,11 +228,11 @@ activators:
 ```
 
 * Beispielsituation:
-  * Wird dieser Befehl bei einem Küken ausgeführt, verwandelt es sich in seine erwachsene Form.
+  * Wird dieser Befehl bei einem Babyhuhn ausgeführt, verwandelt es sich in seine erwachsene Form.
 
 ### SET\_BABY
 
-* Info: Setzt die Entity in ihren „Baby"-Zustand
+* Info: Setzt die Entity in ihren Zustand „Baby“
 * Keine Befehlseinstellung
 * Beispiel:
 
@@ -247,7 +247,7 @@ activators:
 
 * Info: Setzt den Namen der Entity zwangsweise
 * Befehlseinstellung:
-  * `{name}`: Der neue Name der Entity
+  * `{name}`: der neue Name der Entity
 * Beispiel:
 
 ```

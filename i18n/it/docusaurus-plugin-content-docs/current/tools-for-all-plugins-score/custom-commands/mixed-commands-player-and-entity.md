@@ -1,15 +1,15 @@
 ---
 description: >-
-  Elenco alfabetico dei comandi personalizzati che funzionano sia per il
-  giocatore sia per l'entità in SCore, con impostazioni ed esempi.
-source_hash: 8e288b53710ee67c
-translated_at: '2026-11-13T17:42:55.701Z'
+  Elenco alfabetico dei comandi misti di SCore che funzionano sia sui giocatori
+  sia sulle entità: AROUND, DAMAGE, TELEPORT, HITSCAN e altri.
+source_hash: 85a12e51973cc62f
+translated_at: '2026-12-04T21:34:32.813Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 # Comandi misti (giocatore ed entità)
 
 :::info
-Questi comandi personalizzati funzionano per il giocatore ma anche per l'entità
+Questi comandi personalizzati funzionano per il giocatore ma anche per le entità
 
 Quindi in:
 * playerCommands
@@ -19,23 +19,23 @@ Quindi in:
 * ...
 :::
 
-_Ordinati in ordine alfabetico_
+_In ordine alfabetico_
 
 ### ADD\_TEMPORARY\_ATTRIBUTE
 
-* Info: aggiunge attributi temporanei a un giocatore/entità
+* Info: aggiunge attributi temporanei a un giocatore/un'entità
 * Impostazioni del comando:
     * `{attribute}` : [Elenco degli attributi](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html#field-summary)
     * `{amount}` : valore double che avrà l'attributo temporaneo
     * `{operation}` : [Elenco delle operazioni](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html#enum-constant-summary)
-    * `{time in ticks}` : tempo che deve trascorrere prima che l'attributo scada
+    * `{time in ticks}` : tempo prima che l'attributo scada
 * Esempio:
   * `ADD_TEMPORARY_ATTRIBUTE GRAVITY 2 ADD_NUMBER 5`
   * `ADD_TEMPORARY_ATTRIBUTE attribute:SCALE amount:1.2 operation:ADD_NUMBER timeinticks:120`
 
 ### ALL\_PLAYERS
 
-* Info: prende di mira tutti i giocatori.
+* Info: ha come bersaglio tutti i giocatori.
 * Impostazione del comando: 
   * `{command}`: il comando che verrà eseguito
 * Esempio:
@@ -56,7 +56,7 @@ activators:
     - ALL_PLAYERS SEND_MESSAGE %entity% has been hit by %player%
 ```
 
-Eseguire più comandi: dai un item casuale a tutti i giocatori, non tutti riceveranno lo stesso.
+Eseguire più comandi: dà un item casuale a tutti i giocatori, tutti i giocatori non avranno lo stesso.
 
 ```yaml
 activators:
@@ -76,7 +76,7 @@ activators:
 
 ### ALL\_MOBS
 
-* Info: prende di mira tutti i giocatori.
+* Info: ha come bersaglio tutti i giocatori.
 * Impostazione del comando: 
     * `{command(s)}`: il comando che verrà eseguito
 * Esempio:
@@ -129,15 +129,15 @@ Supporta blacklist e whitelist
 
 ### AROUND
 
-* Info: prende di mira i giocatori in un raggio specifico e fa eseguire loro dei comandi
+* Info: ha come bersaglio i giocatori in un raggio specifico e fa eseguire loro dei comandi
 * Impostazioni del comando:
-  * `{distance}`: fino a che raggio il comando selezionerà i giocatori (predefinito 3)
-  * `{displayMsgIfNoPlayer}`: (true o false) per notificare o meno all'utente dell'item se è riuscito a colpire dei giocatori (predefinito true)
-  * `{throughBlocks}`: influenzerà o meno i giocatori che si trovano dietro dei blocchi (predefinito true)
-  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia il comando è inferiore o uguale al valore di safeDistance, il bersaglio non sarà influenzato. (predefinito 0)
-  * `{offsetYaw}`: la direzione yaw che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetPitch}`: la direzione pitch che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando il valore di questa impostazione, sposterà la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
+  * `{distance}`: fino a che distanza di raggio il comando selezionerà i giocatori (default 3)
+  * `{displayMsgIfNoPlayer}`: (true o false) per notificare all'utente dell'item se è riuscito o meno a colpire dei giocatori (default true)
+  * `{throughBlocks}`: influenzerà o meno i giocatori che si trovano dietro i blocchi (default true)
+  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia il comando è inferiore o uguale al valore di safeDistance, il bersaglio non verrà influenzato. (default 0)
+  * `{offsetYaw}`: la direzione yaw che vuoi per il tuo offset (indipendente dal valore di yaw dell'origine)
+  * `{offsetPitch}`: la direzione pitch che vuoi per il tuo offset (indipendente dal valore di yaw dell'origine)
+  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando questo valore, sposterà la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
   * `{limit}`: il numero di bersagli che possono essere influenzati 
   * `{sort}`: utile per l'opzione limit. 
     * NEAREST : seleziona le entità più vicine all'origine.
@@ -146,26 +146,26 @@ Supporta blacklist e whitelist
   * `{commands}`: i comandi che verranno eseguiti per i giocatori bersaglio.
 
 :::tip
-Puoi aggiungere **più comandi**! Usa il separatore `<+>`
+Puoi aggiungere **più comandi** ! Usa il separatore `<+>`
 
 Esempio: `SEND_MESSAGE &cYou will be damaged in 5 seconds <+> DELAY 5 <+> DAMAGE 5`
 :::
 
 :::info
-**Placeholder:** i placeholder sono gli stessi dei [Placeholder del giocatore](https://splugins.net/docs/tools-for-all-plugins-score/placeholders#player-placeholders) ma devi sostituire "player" con "around\_target"
+**Placeholder:** i placeholder sono gli stessi dei [Player Placeholders](https://splugins.net/docs/tools-for-all-plugins-score/placeholders#player-placeholders) ma devi sostituire "player" con "around\_target"
 
 Esempio: %around\_target%, %around\_target\_uuid%
 :::
 
 :::info
-**Numero di bersagli:** `%around_target_count%` restituisce il numero di giocatori selezionati dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `safeDistance`, `throughBlocks` e `regionCheck` e `limit`. Le `CONDITIONS(...)` controllate su ciascun bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
+**Numero di bersagli:** `%around_target_count%` restituisce il numero di giocatori selezionati dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `safeDistance`, `throughBlocks` e `regionCheck` e `limit`. Le `CONDITIONS(...)` controllate su ogni bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
 
 Esempio: `AROUND distance:10 displayMsgIfNoPlayer:false SEND_MESSAGE &eYou are one of the %around_target_count% players hit !`
 :::
 
 * Esempi:
 
-Questo fa cadere un fulmine sui giocatori in un raggio di 20 blocchi
+Questo evoca un fulmine sui giocatori in un raggio di 20 blocchi
 
 ```yaml
 activators:
@@ -188,7 +188,7 @@ activators:
 :::warning
 Puoi annidare AROUND con i comandi: AROUND, IF, NEAREST, ALL\_PLAYERS
 
-In tal caso il separatore e i placeholder cambiano in base al livello di annidamento.
+Se lo fai, il separatore e i placeholder cambieranno in base al livello di annidamento.
 
 separatore del comando base : `<+>`
 
@@ -230,7 +230,7 @@ activators:
 ```
 
 :::info
-Puoi aggiungere **condizioni** con placeholder personalizzati per regolare i giocatori colpiti
+Puoi aggiungere **condizioni** con placeholder personalizzati per regolare i giocatori bersaglio
 
 Formato:  AROUND \<settings> CONDITIONS(\<conditions>) \<command>
 
@@ -242,7 +242,7 @@ Formato delle condizioni:  CONDITIONS(%::\<my\_placeholder\_name>::%\<comparator
 
       \<my\_placeholder\_name> è il nome del placeholder
 
-      \<comparator> il comparatore: "`<`", "`<=`", "`=`", "`>`", "`>=`"
+      \<comparator> Il comparatore : "`<`", "`<=`", "`=`", "`>`", "`>=`"
 
       \<value> il valore
 
@@ -260,7 +260,7 @@ activators:
 ```
 
 :::info
-Tieni presente che la parte CONDITIONS() interpreta i placeholder al suo interno con il giocatore selezionato dal comando AROUND. Quindi quello che succede in realtà nei placeholder qui sopra è che controlla se la salute del bersaglio è maggiore di 10 e se il giocatore selezionato dal comando AROUND si chiama "2Ssomar"
+Tieni presente che la parte CONDITIONS() elabora i placeholder al suo interno con il giocatore selezionato dal comando AROUND. Quindi, quello che succede nei placeholder qui sopra è che controlla se la salute del bersaglio è maggiore di 10 e se il giocatore selezionato dal comando AROUND si chiama "2Ssomar"
 :::
 
 ```yaml
@@ -280,17 +280,17 @@ activators:
 ```
 
 :::info
-I placeholder provenienti da plugin come ExecutableItems, ExecutableBlocks non verranno interpretati con il giocatore influenzato dal comando AROUND.
+I placeholder provenienti da plugin come ExecutableItems, ExecutableBlocks non verranno elaborati con il giocatore influenzato dal comando AROUND.
 
-Per esempio, con ExecutableBlocks, CONDITIONS(%var\_faction%=%::factionsuuid\_faction\_name::%) funziona controllando se il valore della variabile factions del blocco è uguale alla fazione del giocatore bersaglio\
+Ad esempio, con ExecutableBlocks, CONDITIONS(%var\_faction%=%::factionsuuid\_faction\_name::%) funziona controllando se il valore della variabile factions del blocco è uguale alla fazione del giocatore bersaglio\
 Fonte del placeholder: [PlaceholderAPI](https://factions.support/placeholderapi/))
 :::
 
 ### BACK\_DASH
 
-* Info: lancia il giocatore/bersaglio nella direzione opposta a quella in cui sta guardando **(NON PUOI ESSERE LANCIATO IN ARIA)**
+* Info: lancia il giocatore/bersaglio nella direzione opposta a quella verso cui è rivolto **(NON PUOI ESSERE LANCIATO IN ARIA)**
 * Impostazione del comando:
-  * `{amount}`: il valore che determina quanto sarà forte il lancio
+  * `{amount}`: il valore che indica quanto sarà forte il lancio
 * Esempio:
 
 ```yaml
@@ -313,7 +313,7 @@ activators:
 
 * Info: fa bruciare il giocatore/bersaglio
 * Impostazione del comando:
- * `{timeinsecs}`: durata dell'incendio in secondi
+ * `{timeinsecs}`: durata dell'effetto di fuoco in secondi
 * Esempio:
 
 ```yaml
@@ -359,7 +359,7 @@ activators:
 
 * Info: copia gli effetti del bersaglio
 * Impostazione del comando:
-  * `[limitDuration]`: (opzionale) (predefinito = nessun limite) significa che, se per esempio il bersaglio ha 3 minuti di effetto veleno e lo limiti a 5 secondi, riceverai solo un effetto veleno di 5 secondi
+  * `[limitDuration]`: (facoltativo) (default = nessun limite) significa che se il bersaglio ha ad esempio 3 minuti di effetto veleno e lo limiti a 5 secondi, riceverai solo un effetto veleno di 5 secondi
 * Esempio:
 
 ```yaml
@@ -385,7 +385,7 @@ activators:
   * `{x}`: coordinata X
   * `{y}`: coordinata Y
   * `{z}`: coordinata Z
-  * `{fallDamage}`: true o false. Se il giocatore subirà o meno danni da caduta dopo essere stato lanciato.
+  * `{fallDamage}`: true o false. Indica se il giocatore subirà danni da caduta dopo essere stato lanciato.
 * Esempio:
 
 ```yaml
@@ -404,7 +404,7 @@ activators:
     - CUSTOMDASH1 %entity_x% %entity_y% %entity_z% true # This will dash up the entity
 ```
 
-Se hai attivatori che collegano due tipi di bersagli, puoi fare così
+Se hai attivatori collegati tra due tipi di bersagli, puoi fare così
 
 * Esempio 1 | Istanza di giocatore - entità | Lancia il giocatore verso l'entità
 
@@ -439,7 +439,7 @@ activators:
     blockCommands: []
 ```
 
-Puoi aumentare la forza del comando eseguendolo più volte (ma non nello stesso tick: le esecuzioni devono essere distanziate nel tempo, altrimenti non avrebbe senso, dato che farebbero lanciare il giocatore dalla stessa posizione verso la posizione di destinazione), esempi:
+Puoi aumentare la forza del comando eseguendolo più volte (ma non nello stesso tick, devono essere distanziati nel tempo, altrimenti non avrebbe senso dato che fai lanciare il giocatore dalla stessa posizione verso la posizione), esempi:
 
 * Eseguendolo più volte manualmente
 
@@ -455,7 +455,7 @@ activators:
     - CUSTOMDASH1 %player_x% %player_y%+5 %player_z% true # This will dash up the player
 ```
 
-* Usando il comando di utilità LOOP START
+* Usando il comando Utility LOOP START
 
 ```yaml
 activators:
@@ -494,7 +494,7 @@ activators:
     - CUSTOMDASH2 %entity_x% %entity_y% %entity_z% 5 # This will dash down the entity with strength 5
 ```
 
-Se hai attivatori che collegano due tipi di bersagli, puoi fare così
+Se hai attivatori collegati tra due tipi di bersagli, puoi fare così
 
 * Esempio 1 | Istanza di giocatore - entità | Lancia il giocatore lontano dall'entità
 
@@ -533,8 +533,8 @@ activators:
 
 * Info: lancia il bersaglio seguendo una specifica funzione matematica
 * Impostazioni del comando:
-  * `{function}`: la funzione matematica da seguire. [Sito per calcolare le funzioni](https://www.geogebra.org/calculator)
-  * `{max x value}`: valore massimo di x della funzione
+  * `{function}`: la funzione matematica da seguire. [Sito per il calcolo delle funzioni](https://www.geogebra.org/calculator)
+  * `{max x value}`: valore x massimo della funzione
   * `{front z}`: se il dash è in avanti o all'indietro
 * Esempio:
 
@@ -556,21 +556,21 @@ activators:
 
 ### DAMAGE
 
-* Info: infligge al giocatore una quantità specifica di danno. (Il danno inflitto tramite questo comando viene conteggiato come danno del giocatore)
-  * Questo comando attiva gli attivatori legati al danno di ExecutableItems e ExecutableEvents
-  *   Il tipo di danno spigot è ENTITY\_ATTACK se nell'attivatore è coinvolto un giocatore.
+* Info: infligge al giocatore una quantità specifica di danni. (I danni inflitti con questo comando sono conteggiati come danni del giocatore)
+  * Questo comando attiva gli attivatori relativi ai danni di ExecutableItems e ExecutableEvents
+  *   Il tipo di danno di Spigot è ENTITY\_ATTACK se nell'attivatore è coinvolto un giocatore.
 
-      Altrimenti, il tipo di danno spigot è CUSTOM
+      Altrimenti, il tipo di danno di Spigot è CUSTOM
 * Impostazioni del comando:
-  * `{amount}`: quantità di danno in punti ferita (non in cuori)
-  * `{amplified If Strength Effect}`: true o false, Strength 1 -> + 1.5 di danno, ....
-  * `{amplified with attack attribute}`: true o false, prenderà la somma di tutti i tuoi attributi ATTACK_DAMAGE esistenti che hanno l'operatore `MULTIPLY_SCALAR_1`, e la moltiplicherà in base al tuo danno d'attacco attuale (incluso l'effetto Strength se attivato)
+  * `{amount}`: quantità di danni in punti salute (non in cuori)
+  * `ifStr:` (default false): true o false, amplificato dall'effetto Strength, Strength 1 -> + 1.5 danni, ....
+  * `ifAttr:` (default false): true o false, amplificato con l'attributo di attacco: otterrà la somma di tutti i tuoi attributi ATTACK_DAMAGE esistenti che hanno l'operatore `MULTIPLY_SCALAR_1`, la moltiplicherà in base al tuo attuale danno d'attacco (incluso l'effetto Strength se abilitato)
   <br/>
   :::info
   Formula:  
   `total damage` = (`amount` * `strength effect`) * (`sum of all of your attack damage attributes with the operator (add_multiplied_total/MULTIPLY_SCALAR_1)`+1) 
   :::
-  * `{damageType}`: il tipo di danno -> [Elenco di DamageType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/damage/DamageType.html)
+  * `type:` il tipo di danno, esempio `type:MAGIC` -> [Elenco dei DamageType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/damage/DamageType.html)
 * Esempio:
 
 ```yaml
@@ -606,8 +606,8 @@ activators:
 ```
 
 :::info
-Per applicare danno reale puoi usare:\
-\- 1.20.5++ usa il comando /minecraft\:damage, per esempio\
+Per applicare danni reali puoi usare:\
+\- 1.20.5++ usa il comando /minecraft\:damage, ad esempio\
 minecraft\:damage %target% 10 by %player%\
 \
 \- 1.20.5-- usa il comando REGAIN HEALTH, non è la soluzione migliore ma è un'alternativa.
@@ -615,15 +615,15 @@ minecraft\:damage %target% 10 by %player%\
 
 ### DAMAGE\_NO\_KNOCKBACK
 
-* Info: infligge al giocatore una quantità specifica di danno senza applicare knockback. (Il danno inflitto tramite questo comando non viene conteggiato come danno del giocatore ed è più che altro un danno indiretto)
-  * Questo comando attiva gli attivatori legati al danno di ExecutableItems e ExecutableEvents
-  *   Il tipo di danno spigot è ENTITY\_ATTACK se nell'attivatore è coinvolto un giocatore.
+* Info: infligge al giocatore una quantità specifica di danni senza applicare knockback. (I danni inflitti con questo comando non sono conteggiati come danni del giocatore e sono più che altro un danno indiretto)
+  * Questo comando attiva gli attivatori relativi ai danni di ExecutableItems e ExecutableEvents
+  *   Il tipo di danno di Spigot è ENTITY\_ATTACK se nell'attivatore è coinvolto un giocatore.
 
-      Altrimenti, il tipo di danno spigot è CUSTOM
+      Altrimenti, il tipo di danno di Spigot è CUSTOM
 * Impostazioni del comando:
-  * `{amount}`: quantità di danno in punti ferita (non in cuori)
-  * `{amplified If Strength Effect}`: true o false, Strength 1 -> + 1.5 di danno, ....
-  * `{amplified with attack attribute}`: true o false, con un giocatore con il 500% di danno bonus, il comando farà 5 x "\<damage>".
+  * `{amount}`: quantità di danni in punti salute (non in cuori)
+  * `ifStr:` (default false): true o false, amplificato dall'effetto Strength, Strength 1 -> + 1.5 danni, ....
+  * `ifAttr:` (default false): true o false, amplificato con l'attributo di attacco: con un giocatore con il 500% di danni bonus, il comando infliggerà 5 x "\<damage>".
 * Esempio:
 
 ```yaml
@@ -660,15 +660,15 @@ activators:
 
 ### DAMAGE\_BOOST
 
-* Info: ti permette di darti un bonus di danno personalizzato
-  * Questo comando potenzia anche il danno dei comandi personalizzati, per esempio (DAMAGE, DAMAGE\_NO\_KNOCKBACK)
-  * Questo comando non potenzia il danno dei proiettili
+* Info: ti permette di darti un bonus di danni personalizzato
+  * Questo comando potenzia anche i danni dei comandi personalizzati, ad es. (DAMAGE, DAMAGE\_NO\_KNOCKBACK)
+  * Questo comando non potenzia i danni dei proiettili
 * Impostazioni del comando:
-  * `{modification in percentage example 100}`: entità del bonus. Esempio qui sotto:
-    * 50 = ti fa infliggere +50% di danno
-    * -80 = ti fa infliggere -80% di danno
-  * `{timeinticks}`: la durata del bonus di danno personalizzato
-* Esempio: (il comando qui sotto ti dà +50% di danno inflitto per 10s)
+  * `{modification in percentage example 100}`: quantità del bonus. Esempio qui sotto:
+    * 50 = ti fa infliggere +50% di danni
+    * -80 = ti fa infliggere -80% di danni
+  * `{timeinticks}`: la durata del bonus di danni personalizzato
+* Esempio: (il comando qui sotto ti dà +50% di danni inflitti per 10s)
 
 ```yaml
 activators:
@@ -687,7 +687,7 @@ activators:
 
 ```
 
-Questo comando può essere usato più volte e i bonus si sommano: in questo esempio vedrai che da \[0-10] secondi il giocatore infligge il 50% di danno in più, poi da \[10-20] secondi infligge il 100% di danno in più e infine da \[20-30] secondi il 50% di danno in più, perché in \[10-20] si sono sommati due comandi DAMAGE\_BOOST.
+Questo comando può essere usato più volte e il bonus si accumula: in questo esempio vedrai che da \[0-10] secondi il giocatore infliggerà il 50% di danni in più, poi da \[10-20] secondi infliggerà il 100% di danni in più e poi da \[20-30] secondi il 50% di danni in più, dato che in \[10-20] si sono sommati due comandi DAMAGE\_BOOST.
 
 ```yaml
 activators:
@@ -701,13 +701,13 @@ activators:
 
 ### DAMAGE\_RESISTANCE
 
-* Info: ti permette di darti una resistenza al danno personalizzata, applicando delle maggiorazioni personalizzate al danno subito
+* Info: ti permette di darti una resistenza ai danni personalizzata, dandoti ingrandimenti personalizzati dei danni subiti
 * Impostazioni del comando:
-  * `{modification in percentage example 100}`: entità della maggiorazione. Esempio qui sotto:
-    * 50 = ti fa subire +50% di danno\
-      -80 = ti fa subire -80% di danno
-  * `{timeinticks}`: la durata della resistenza al danno personalizzata
-* Esempio: (il comando qui sotto ti fa subire +50% di danno per 10s)
+  * `{modification in percentage example 100}`: quantità dell'ingrandimento. Esempio qui sotto:
+    * 50 = ti fa subire +50% di danni\
+      -80 = ti fa subire -80% di danni
+  * `{timeinticks}`: la durata della resistenza ai danni personalizzata
+* Esempio: (il comando qui sotto ti dà +50% di danni subiti per 10s)
 
 ```yaml
 - DAMAGE_RESISTANCE 50 200
@@ -715,10 +715,10 @@ activators:
 
 ### EQUIPMENT\_VISUAL\_REPLACE
 
-* Info: sostituisce VISIVAMENTE (non c'è alcun rischio di perdere item) uno slot dell'equipaggiamento con un certo materiale
+* Info: sostituisce VISIVAMENTE (non c'è rischio di perdere item) uno slot dell'equipaggiamento con un certo materiale
   * Richiede [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/).
   * L'effetto visivo viene mostrato ai giocatori che vedono il giocatore / l'entità (e al giocatore stesso). Un giocatore che si avvicina in seguito lo vede a sua volta.
-  * Un'entità ha un solo effetto visivo per slot: un nuovo EQUIPMENT\_VISUAL\_REPLACE sullo stesso slot sostituisce il precedente, con il nuovo tempo. L'effetto visivo termina dopo `{timeinticks}`, con EQUIPMENT\_VISUAL\_CANCEL, oppure quando l'entità muore, scompare o il giocatore esce.
+  * Un'entità ha un solo effetto visivo per slot: un nuovo EQUIPMENT\_VISUAL\_REPLACE sullo stesso slot sostituisce il precedente, con la nuova durata. L'effetto visivo termina dopo `{timeinticks}`, con EQUIPMENT\_VISUAL\_CANCEL, oppure quando l'entità muore, scompare o il giocatore esce.
 * Impostazioni del comando:
   * `{EquipmentSlot}`: lo slot
     * Opzioni:
@@ -728,9 +728,9 @@ activators:
       * 37
       * 38
       * 39
-  * `{material}`: l'id dell'item del materiale con cui vuoi sostituire oppure l'id EI
+  * `{material}`: l'id dell'item del materiale con cui vuoi sostituire o l'id EI
   * `{amount}`: la quantità dello stack 
-  * `{timeinticks}`: quanto durerà il travestimento. (20 tick = 1 sec)
+  * `{timeinticks}`: per quanto tempo durerà il travestimento. (20 tick = 1 sec)
 *   Esempio: 
 
 ```yaml
@@ -744,7 +744,7 @@ activators:
 ### EQUIPMENT\_VISUAL\_CANCEL
 
 * Info: annulla il comando EQUIPMENT\_VISUAL\_REPLACE
-  * Funziona sui giocatori e sui mob: i giocatori che vedono l'entità rivedono il suo item reale in questo slot.
+  * Funziona sui giocatori e sui mob: i giocatori che vedono l'entità riottengono il suo vero item in questo slot.
 * Impostazione del comando:
   * `{EquipmentSlot}`: lo slot
     * Opzioni:
@@ -763,12 +763,12 @@ activators:
 ### FORCE\_DROP
 
 * Alias: `FORCEDROP`, `DROPSPECIFICEI`
-* Info: costringe il giocatore/l'entità a lasciare cadere un item. Supporta due modalità:
-  * **Modalità slot**: lascia cadere l'item nello slot dell'inventario specificato
-  * **Modalità EI ID**: lascia cadere dall'inventario tutti gli item che corrispondono all'ID ExecutableItem indicato (solo giocatore)
+* Info: costringe il giocatore/l'entità a far cadere un item. Supporta due modalità:
+  * **Modalità slot**: fa cadere l'item nello slot dell'inventario specificato
+  * **Modalità EI ID**: fa cadere tutti gli item corrispondenti all'ID ExecutableItem indicato presenti nell'inventario (solo giocatore)
 * Impostazioni del comando:
-  * `slot:`: numero, -1 per la mano principale (predefinito: -1). Vedi l'immagine di riferimento degli slot qui sotto.
-  * `ei_id:`: l'ID dell'ExecutableItem da lasciare cadere (ha la precedenza sulla modalità slot quando è indicato)
+  * `slot:`: numero, -1 per la mano principale (default: -1). Vedi l'immagine di riferimento degli slot qui sotto.
+  * `ei_id:`: l'ID dell'ExecutableItem da far cadere (ha la precedenza sulla modalità slot quando è indicato)
 
 ![](https://media.ssomar.com/m/docs-img-slots-info.png)
 
@@ -787,11 +787,11 @@ activators:
 
 ### FRONTDASH
 
-* Info: lancia il giocatore/bersaglio nella direzione in cui sta guardando
+* Info: lancia il giocatore/bersaglio nella direzione verso cui è rivolto
 * Impostazioni del comando:
-  * `{number}`: il valore che determina quanto sarà forte il lancio
-  * `{custom_y}` : per impostare una spinta verticale (consiglio di usare un valore piccolo come 0.5 - 1 se non vuoi un salto troppo alto.)
-  * `{falldamage}`: impostalo per attivare o disattivare il danno da caduta
+  * `{number}`: il valore che indica quanto sarà forte il lancio
+  * `{custom_y}` : per impostare una spinta verticale (consiglio di impostare un valore piccolo come 0.5 - 1 se non vuoi un grande salto.)
+  * `{falldamage}`: per abilitare o disabilitare i danni da caduta
 * Esempio:
 
 ```yaml
@@ -800,7 +800,7 @@ activators:
 
 ### GLACIAL\_FREEZE
 
-* Info: applica il congelamento della neve polverosa di Minecraft 1.18
+* Info: applica il congelamento della neve di Minecraft 1.18
 * Impostazione del comando:
  * `{time in ticks}`: durata del congelamento in tick. (20 tick = 1 sec)
 * Esempio:
@@ -825,23 +825,23 @@ activators:
 
 * Info: permette di eseguire un comando in una certa direzione sulle entità
 * Impostazioni del comando:
-  * `{range}`: a che distanza può trovarsi un'entità per essere presa di mira dal comando HITSCAN
+  * `{range}`: quanto può essere lontana un'entità per essere colpita dal comando HITSCAN
   * `{radiusOfHitscan}`: quanto è LARGO il cilindro. È fondamentalmente la differenza tra sparare un proiettile e sparare una palla di cannone.
-  * `{pitch}`: in quale direzione sparare, relativa al pitch del giocatore
-  * `{yaw}`: la stessa cosa del Pitch ma con lo yaw
+  * `{pitch}`: in che direzione sparare, relativamente al pitch del giocatore
+  * `{yaw}`: la stessa cosa del pitch ma con lo yaw
   * `{leftRightShift}`:
     * -5 = l'hitscan PARTE da 5 blocchi a sinistra.
     * 0 = l'hitscan è centrato dove si trova il giocatore.
     * 5 = l'hitscan PARTE da 5 blocchi a destra del giocatore. 
-  * `{yShift}`: come sinistra, destra, ma su un asse diverso. 
-  * `{throughEntities}`: booleano: se l'HITSCAN può attraversare o meno le entità.
-  * `{throughBlocks}`: booleano: se l'HITSCAN può attraversare o meno i blocchi.
+  * `{yShift}`: come sinistra/destra, ma con un asse diverso. 
+  * `{throughEntities}`: booleano: indica se l'HITSCAN può attraversare le entità oppure no.
+  * `{throughBlocks}`: booleano: indica se l'HITSCAN può attraversare i blocchi oppure no.
   * `{limit}`: il numero di bersagli che possono essere influenzati
   * `{sort}`: utile per l'opzione limit.
     * NEAREST : seleziona le entità più vicine all'origine.
     * RANDOM : seleziona casualmente una qualsiasi entità nel raggio del comando.
   * `{regionCheck}`: true/false. Se true, il comando AROUND controllerà se il bersaglio si trova nella wilderness o nel claim di chi lancia il comando (nel contesto del plugin GriefPrevention) (verrà aggiornato presto per essere controllato anche con altri plugin di claim)
-  * `{command(s)}`: lo stesso dei comandi AROUND, puoi scrivere `command1 <+> command2` ... e usare il placeholder %around\_target%
+  * `{command(s)}`: come per i comandi AROUND, puoi scrivere `command1 <+> command2` ... e usare il placeholder %around\_target%
 * Esempio:
 
 ```yaml
@@ -849,7 +849,7 @@ HITSCAN_ENTITIES range:5 radius:0 pitch:0 yaw:0 leftRightShift:0 yShift:0 throug
 ```
 
 :::info
-I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni entità colpita**, come i comandi delle entità: `REGAIN_HEALTH 4` cura l'entità colpita, non chi lancia il comando. Per agire su chi lancia il comando, usa un comando vanilla con `%player%`, per esempio `HITSCAN_ENTITIES range:8 DAMAGE 4 <+> effect give %player% instant_health 1 0 true`.
+I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni entità colpita**, come i comandi delle entità: `REGAIN_HEALTH 4` cura l'entità colpita, non chi lancia il comando. Per agire su chi lancia il comando, usa un comando vanilla con `%player%`, ad esempio `HITSCAN_ENTITIES range:8 DAMAGE 4 <+> effect give %player% instant_health 1 0 true`.
 :::
 * Immagine per capire:
 ![](https://media.ssomar.com/m/docs-img-hitscan-entities.png)
@@ -858,23 +858,23 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 
 * Info: permette di eseguire un comando in una certa direzione sui giocatori
 * Impostazioni del comando:
-  * `{range}`: a che distanza può trovarsi un'entità per essere presa di mira dal comando HITSCAN
+  * `{range}`: quanto può essere lontana un'entità per essere colpita dal comando HITSCAN
   * `{radiusOfHitscan}`: quanto è LARGO il cilindro. È fondamentalmente la differenza tra sparare un proiettile e sparare una palla di cannone.
-  * `{pitch}`: in quale direzione sparare, relativa al pitch del giocatore
-  * `{yaw}`: la stessa cosa del Pitch ma con lo yaw
+  * `{pitch}`: in che direzione sparare, relativamente al pitch del giocatore
+  * `{yaw}`: la stessa cosa del pitch ma con lo yaw
   * `{leftRightShift}`:
     * -5 = l'hitscan PARTE da 5 blocchi a sinistra.
     * 0 = l'hitscan è centrato dove si trova il giocatore.
     * 5 = l'hitscan PARTE da 5 blocchi a destra del giocatore.
-  * `{yShift}`: come sinistra, destra, ma su un asse diverso.
-  * `{throughEntities}`: booleano: se l'HITSCAN può attraversare o meno le entità.
-  * `{throughBlocks}`: booleano: se l'HITSCAN può attraversare o meno i blocchi.
+  * `{yShift}`: come sinistra/destra, ma con un asse diverso.
+  * `{throughEntities}`: booleano: indica se l'HITSCAN può attraversare le entità oppure no.
+  * `{throughBlocks}`: booleano: indica se l'HITSCAN può attraversare i blocchi oppure no.
   * `{limit}`: il numero di bersagli che possono essere influenzati
   * `{sort}`: utile per l'opzione limit.
     * NEAREST : seleziona le entità più vicine all'origine.
     * RANDOM : seleziona casualmente una qualsiasi entità nel raggio del comando.
   * `{regionCheck}`: true/false. Se true, il comando AROUND controllerà se il bersaglio si trova nella wilderness o nel claim di chi lancia il comando (nel contesto del plugin GriefPrevention) (verrà aggiornato presto per essere controllato anche con altri plugin di claim)
-  * `{command(s)}`: lo stesso dei comandi AROUND, puoi scrivere `command1 <+> command2` ... e usare il placeholder %around\_target%
+  * `{command(s)}`: come per i comandi AROUND, puoi scrivere `command1 <+> command2` ... e usare il placeholder %around\_target%
 * Esempio:
 
 ```yaml
@@ -888,7 +888,7 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 * Info: rende il giocatore invulnerabile per un certo periodo di tempo
 * Impostazione del comando:
  * `{ticks}`: durata dell'invulnerabilità in tick. (20 tick = 1 sec)
-  * Supporta valori negativi per ridurre il tempo di invulnerabilità, come quello che segue un colpo subito.
+  * Supporta valori negativi per ridurre il tempo di invulnerabilità, come quello successivo a un colpo subito.
 * Esempio:
 
 ```yaml
@@ -898,9 +898,9 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 ### JUMP
 
 * Info: lancia il giocatore in aria
-* Impostazioni del comando:
+* Impostazione del comando:
   * `{number}`: quanto sarà forte il lancio
-  * `{fall damage}`: (opzionale) (predefinito = false) seleziona se vuoi che il comando causi danni da caduta.
+  * `{fall damage}`: (facoltativo) (default = false) seleziona se vuoi che il comando causi danni da caduta.
 * Esempio:
 
 ```yaml
@@ -911,9 +911,9 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 
 * Info: lancia un'entità nella tua direzione
 * Impostazioni del comando:
-  * `{entityType}`: ID del mob dell'entità lanciata (TUTTO MAIUSCOLO) [Elenco di EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
-  * `{speed}`: (numero, Double) definisce la velocità dell'entità
-  * `[angle rotation y]`: (solo per 1.14 e +) (opzionale) (predefinito = 0) (in gradi) definisce la direzione in cui verrà lanciata l'entità
+  * `{entityType}`: Mob ID dell'entità lanciata (TUTTO MAIUSCOLO) [Elenco degli EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
+  * `{speed}`: (numero, double) definisce la velocità dell'entità
+  * `[angle rotation y]`: (solo per 1.14 e +) (facoltativo) (default = 0) (in gradi) definisce la direzione in cui verrà lanciata l'entità
 * Esempio:
 
 ```yaml
@@ -930,15 +930,15 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 
 ### MLIB\_DAMAGE
 
-* Info: infligge danno al bersaglio, ma il tipo di danno proviene principalmente dal plugin MythicLib
+* Info: infligge danni al bersaglio, ma il tipo di danno proviene principalmente dal plugin MythicLib
 * Impostazioni del comando:
-  * `{number}`: danno inflitto ai bersagli (predefinito: 10)
-  * `{damage_type}`: tipo di danno inflitto (predefinito: PHYSICAL)
+  * `{number}`: danni inflitti ai bersagli (default: 10)
+  * `{damage_type}`: tipo di danno inflitto (default: PHYSICAL)
     * Esempio: MAGIC, PHYSICAL, WEAPON, SKILL, PROJECTILE, UNARMED, ON\_HIT, MINION, DOT;
-  * `{knockback}`: true/false, se respinge o meno il bersaglio (predefinito: false)
-  * `{element}`: specifica che tipo di elemento è l'attacco (predefinito: FIRE)
+  * `{knockback}`: true/false, indica se respinge il bersaglio con knockback (default: false)
+  * `{element}`: specifica che tipo di elemento è l'attacco (default: FIRE)
     * Riferimento: [Elenco degli elementi di MythicLib](https://gitlab.com/phoenix-dvpmt/mythiclib/-/blob/master/mythiclib-plugin/src/main/resources/default/elements.yml?ref_type=heads)
-  * `{crit}`: true/false, se il `CRITICAL_STRIKE_POWER` dell'attaccante viene aggiunto o meno all'equazione del danno (predefinito: false)
+  * `{crit}`: true/false, indica se il `CRITICAL_STRIKE_POWER` dell'attaccante viene aggiunto o meno all'equazione dei danni (default: false)
     * Equazione: `number * (number * (total critical_strike_power/100))`
 * Esempio:
 
@@ -948,41 +948,41 @@ I comandi dopo `HITSCAN_ENTITIES` (e dopo ogni `<+>`) vengono eseguiti su **ogni
 
 ### MOB\_AROUND
 
-* Info: prende di mira le entità in un raggio specifico e fa eseguire loro dei comandi
-  * Entità disponibili -> [Elenco di LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
+* Info: ha come bersaglio le entità in un raggio specifico e fa eseguire loro dei comandi
+  * Entità disponibili -> [Elenco dei LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
 * Impostazioni del comando:
-  * `{distance}`: fino a che raggio il comando selezionerà le entità
+  * `{distance}`: fino a che distanza di raggio il comando selezionerà le entità
   * `{displayMsgIfNoEntity}`: (true o false) per notificare all'utente dell'item se non è riuscito a colpire alcun mob.
     * **Imposta su false per nascondere il messaggio**
-  * `{throughBlocks}`: influenzerà o meno i mob che si trovano dietro dei blocchi
-  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia il comando è inferiore o uguale al valore di safeDistance, il bersaglio non sarà influenzato.
-  * `{offsetYaw}`: la direzione yaw che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetPitch}`: la direzione pitch che vuoi dare al tuo offset (indipendente dal valore di yaw dell'origine)
-  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando il valore di questa impostazione, sposterà la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
+  * `{throughBlocks}`: influenzerà o meno i mob che si trovano dietro i blocchi
+  * `{safeDistance}`: se la distanza tra il bersaglio e chi lancia il comando è inferiore o uguale al valore di safeDistance, il bersaglio non verrà influenzato.
+  * `{offsetYaw}`: la direzione yaw che vuoi per il tuo offset (indipendente dal valore di yaw dell'origine)
+  * `{offsetPitch}`: la direzione pitch che vuoi per il tuo offset (indipendente dal valore di yaw dell'origine)
+  * `{offsetDistance}`: dopo aver calcolato offsetYaw e offsetPitch, usando questo valore, sposterà la posizione/il punto centrale del comando AROUND rispetto alla posizione xyz dell'origine.
   * `{limit}`: il numero di bersagli che possono essere influenzati
   * `{sort}`: utile per l'opzione limit.
     * NEAREST : seleziona le entità più vicine all'origine.
     * RANDOM : seleziona casualmente una qualsiasi entità nel raggio del comando.
   * `{regionCheck}`: true/false. Se true, il comando AROUND controllerà se il bersaglio si trova nella wilderness o nel claim di chi lancia il comando (nel contesto del plugin GriefPrevention) (verrà aggiornato presto per essere controllato anche con altri plugin di claim)
-  * `{nonliving}`: true/false. Se true, prenderà di mira anche altre entità come Arrows e Armor Stands. Gli eventuali bug che si verificano eseguendo comandi delle entità con questo argomento attivato verranno molto probabilmente ignorati a causa dell'espansione dello scopo.
-  * Puoi mettere in BLACKLIST o WHITELIST delle entità aggiungendo una di queste in un punto qualsiasi del comando:
+  * `{nonliving}`: true/false. Se true, avrà come bersaglio anche altre entità come Arrows e Armor Stands. Eventuali bug che si verificano eseguendo comandi per entità con questo argomento abilitato verranno molto probabilmente ignorati a causa dello scope creep.
+  * Puoi aggiungere in BLACKLIST o in WHITELIST delle entità aggiungendo una di queste in qualsiasi punto del comando:
     * BLACKLIST(ZOMBIE,ARMOR\_STAND)
     * WHITELIST(CHICKEN)
 
 :::tip
-Puoi aggiungere **più comandi**! Usa il separatore `<+>`
+Puoi aggiungere **più comandi** ! Usa il separatore `<+>`
 
 Esempio: `minecraft:effect give .. <+> DELAY 5 <+>  DAMAGE 5`
 :::
 
 :::info
-**Placeholder:** i placeholder sono gli stessi dei [Placeholder delle entità](https://splugins.net/docs/tools-for-all-plugins-score/placeholders#entity-placeholders) ma devi sostituire "player" con "around\_target"
+**Placeholder:** i placeholder sono gli stessi degli [Entity Placeholders](https://splugins.net/docs/tools-for-all-plugins-score/placeholders#entity-placeholders) ma devi sostituire "player" con "around\_target"
 
 Esempio: %around\_target%, %around\_target\_uuid%
 :::
 
 :::info
-**Numero di bersagli:** `%around_target_count%` restituisce il numero di entità selezionate dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `safeDistance`, `throughBlocks`, `regionCheck` e dopo `WHITELIST(...)` / `BLACKLIST(...)` e `limit`. Le `CONDITIONS(...)` controllate su ciascun bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
+**Numero di bersagli:** `%around_target_count%` restituisce il numero di entità selezionate dal comando. È lo stesso per ogni bersaglio e conta i bersagli rimasti dopo `distance`, `safeDistance`, `throughBlocks`, `regionCheck` e dopo `WHITELIST(...)` / `BLACKLIST(...)` e `limit`. Le `CONDITIONS(...)` controllate su ogni bersaglio non vengono prese in considerazione. Accetta la scorciatoia `+N` / `-N`: `%around_target_count%-1`.
 
 Esempio: `MOB_AROUND distance:8 WHITELIST(ZOMBIE) DAMAGE %around_target_count%`
 :::
@@ -1002,9 +1002,9 @@ activators:
     - MOB_AROUND distance:10 WHITELIST(ZOMBIE`{CustomName:"*"}`) say HELLO
 ```
 
-Per usare gli NBT delle entità nel campo WHITELIST/BLACKLIST, devi installare il plugin [NBT API](https://www.spigotmc.org/resources/nbt-api.7939/)
+Per usare gli nbt delle entità nel campo WHITELIST/BLACKLIST, devi installare il plugin [NBT API](https://www.spigotmc.org/resources/nbt-api.7939/)
 
-Supporta gli [NBT Tags](https://minecraft.fandom.com/wiki/Tutorials/Command_NBT_tags#Entities), quindi puoi aggiungere per esempio qualcosa come: `ZOMBIE{IsBaby:1}` 
+Supporta gli [NBT Tags](https://minecraft.fandom.com/wiki/Tutorials/Command_NBT_tags#Entities), quindi puoi aggiungere ad esempio qualcosa come: `ZOMBIE{IsBaby:1}` 
 
 Esempi:
 
@@ -1022,7 +1022,7 @@ activators:
 :::warning
 Puoi annidare MOB\_AROUND con i comandi: MOB\_AROUND, IF, MOB\_NEAREST, ALL\_MOBS
 
-In tal caso il separatore e i placeholder cambiano in base al livello di annidamento.\
+Se lo fai, il separatore e i placeholder cambieranno in base al livello di annidamento.\
 
 separatore del comando base : `<+>`
 
@@ -1040,26 +1040,26 @@ primo comando annidato : %around\_target::step1%
 
 ### MOB\_NEAREST
 
-* Info: prende di mira il mob più vicino al giocatore/bersaglio.
+* Info: ha come bersaglio il mob più vicino al giocatore/bersaglio.
 * Impostazioni del comando:
     * `{max accepted distance}`:  distanza massima accettata a cui può trovarsi l'"entità".
     * `{command(s)}`: i comandi che verranno eseguiti
 
 :::tip
-Puoi aggiungere **più comandi**! Usa il separatore `<+>`
+Puoi aggiungere **più comandi** ! Usa il separatore `<+>`
 
 Esempio: `minecraft:effect give .. <+> DELAY 5 <+> DAMAGE 5`
 :::
 
 :::info
-**Placeholder:** i placeholder sono gli stessi dei [Placeholder delle entità](/tools-for-all-plugins-score/placeholders#entity-placeholders) ma devi sostituire "player" con "around\_target"
+**Placeholder:** i placeholder sono gli stessi degli [Entity Placeholders](/tools-for-all-plugins-score/placeholders#entity-placeholders) ma devi sostituire "player" con "around\_target"
 
 Esempio: %around\_target%, %around\_target\_uuid%
 :::
 
 * Esempio:
 
-Danneggia il giocatore più vicino
+Infligge danni al giocatore più vicino
 
 ```yaml
 - MOB_NEAREST 10 DAMAGE 5
@@ -1068,7 +1068,7 @@ Danneggia il giocatore più vicino
 :::warning
 Puoi annidare MOB\_NEAREST con i comandi: MOB\_AROUND, IF, MOB\_NEAREST, ALL\_MOBS
 
-In tal caso il separatore e i placeholder cambiano in base al livello di annidamento.\
+Se lo fai, il separatore e i placeholder cambieranno in base al livello di annidamento.\
 
 separatore del comando base : `<+>`
 
@@ -1086,26 +1086,26 @@ primo comando annidato : %around\_target::step1%
 
 ### NEAREST
 
-* Info: prende di mira il giocatore più vicino al giocatore/bersaglio.
+* Info: ha come bersaglio il giocatore più vicino al giocatore/bersaglio.
 * Impostazioni del comando:
     * `{max accepted distance}`: distanza massima accettata a cui può trovarsi il "bersaglio".
     * `{command}`: il comando che verrà eseguito
 
 :::tip
-Puoi aggiungere **più comandi**! Usa il separatore `<+>`
+Puoi aggiungere **più comandi** ! Usa il separatore `<+>`
 
 Esempio: `SEND_MESSAGE &cYou will be damaged in 5 seconds <+> DELAY 5 <+> DAMAGE 5`
 :::
 
 :::info
-**Placeholder:** i placeholder sono gli stessi dei [Placeholder del giocatore](/tools-for-all-plugins-score/placeholders#player-placeholders) ma devi sostituire "player" con "around\_target"
+**Placeholder:** i placeholder sono gli stessi dei [Player Placeholders](/tools-for-all-plugins-score/placeholders#player-placeholders) ma devi sostituire "player" con "around\_target"
 
 Esempio: %around\_target%, %around\_target\_uuid%
 :::
 
 * Esempio:
 
-Danneggia il giocatore più vicino
+Infligge danni al giocatore più vicino
 
 ```yaml
 - NEAREST 8 DAMAGE 5
@@ -1114,7 +1114,7 @@ Danneggia il giocatore più vicino
 :::warning
 Puoi annidare NEAREST con i comandi: AROUND, IF, NEAREST, ALL\_PLAYERS
 
-In tal caso il separatore e i placeholder cambiano in base al livello di annidamento.\
+Se lo fai, il separatore e i placeholder cambieranno in base al livello di annidamento.\
 
 separatore del comando base : `<+>`
 
@@ -1148,8 +1148,8 @@ primo comando annidato : %around\_target::step1%
 * Impostazioni del comando:
   * `{type}`: il tipo di particella (TUTTO MAIUSCOLO)
   * `{quantity}`: la quantità di particelle che verranno generate
-  * `{offset}`: il raggio dell'area in cui le particelle possono apparire attorno alla posizione del giocatore/bersaglio
-  * `{speed}`: quanto saranno veloci o grandi le particelle
+  * `{offset}`: il raggio dell'area in cui le particelle possono comparire nella posizione del giocatore/bersaglio
+  * `{speed}`: quanto veloci o quanto grandi saranno le particelle
 * Esempio:
 
 ```yaml
@@ -1161,7 +1161,7 @@ primo comando annidato : %around\_target::step1%
 * Info: ti dà una quantità specifica di HP
 * Impostazione del comando:
   * `{amount}`: la quantità di HP che vuoi ottenere
-   * Supporta valori negativi nel caso tu voglia infliggere "danno reale". 
+   * Supporta valori negativi nel caso in cui tu voglia infliggere "danni reali". 
 * Esempio:
 
 ```yaml
@@ -1181,9 +1181,9 @@ primo comando annidato : %around\_target::step1%
 
 ### REMOVE\_GLOW
 
-* Info: rimuove l'effetto di bagliore di un colore specifico dal giocatore | bersaglio.
+* Info: rimuove l'effetto bagliore di un colore specifico dal giocatore | bersaglio.
 * Impostazione del comando:
- * `[color]`: (opzionale) (predefinito = WHITE) il colore da rimuovere. [Riferimento dei colori](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html)
+ * `[color]`: (facoltativo) (default = WHITE) il colore da rimuovere. [Riferimento dei colori](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html)
 * Esempio:
 
 ```yaml
@@ -1192,9 +1192,9 @@ primo comando annidato : %around\_target::step1%
 
 ### SET\_GLOW
 
-* Info: aggiunge l'effetto di bagliore con un colore specifico al giocatore | bersaglio.
+* Info: aggiunge l'effetto bagliore con un colore specifico al giocatore | bersaglio.
 * Impostazione del comando:
- * `[color]`: (opzionale) (predefinito = WHITE) il colore da rimuovere. [Riferimento dei colori](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html)
+ * `[color]`: (facoltativo) (default = WHITE) il colore da rimuovere. [Riferimento dei colori](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html)
 * Esempio:
 
 ```yaml
@@ -1218,7 +1218,7 @@ SET_HEALTH 10
 
 ### SET\_PITCH
 
-* Info: costringe il giocatore a guardare in una certa posizione di pitch (-90/90 gradi, direzione alto basso)
+* Info: costringe il giocatore a guardare in una certa posizione di pitch (-90/90 gradi, direzione su e giù)
 * Impostazioni del comando:
   * `{pitch_number}`: il numero che vuoi inserire. Funzionano anche i placeholder
   * `{keepVelocity}`: permette di mantenere la velocità del giocatore
@@ -1231,7 +1231,7 @@ SET_HEALTH 10
 
 ### SET\_YAW
 
-* Info: costringe il giocatore a guardare in una certa posizione di yaw (360 gradi, direzione sinistra destra)
+* Info: costringe il giocatore a guardare in una certa posizione di yaw (360 gradi, direzione sinistra e destra)
 * Impostazioni del comando:
   * `{yaw_number}`: il numero che vuoi inserire. Funzionano anche i placeholder
   * `{keepVelocity}`: permette di mantenere la velocità del giocatore
@@ -1254,9 +1254,9 @@ SET_HEALTH 10
 ```
 
 :::info
-D: come si congelano bersagli/giocatori/mob?
+D: come si bloccano bersagli/giocatori/mob?
 
-R: esegui **`SPIN {duration} 0`** per esempio
+R: esegui ad esempio **`SPIN {duration} 0`**
 :::
 
 ### STEAL
@@ -1264,7 +1264,7 @@ R: esegui **`SPIN {duration} 0`** per esempio
 * Info: ruba un item dall'inventario del bersaglio
 * Impostazioni del comando:
   * `{slot}`: -1 per la mano principale. Controlla il riferimento degli slot qui sotto.
-  * `[remove item]`: (opzionale) (predefinito = true)
+  * `[remove item]`: (facoltativo) (default = true)
 * Esempio:
 
 ```yaml
@@ -1284,12 +1284,12 @@ R: esegui **`SPIN {duration} 0`** per esempio
 ```
 
 :::info
-Non è la stessa cosa del comando smite di Essentials. Se vuoi colpire con un fulmine i tuoi bersagli, mettilo nei comandi del bersaglio o nei comandi delle entità insieme agli attivatori appropriati, come `PLAYER_CLICK_ON_PLAYER` per esempio.
+Non è la stessa cosa del comando smite di Essentials. Se vuoi colpire i tuoi bersagli con smite, mettilo nei target commands o negli entity commands insieme agli attivatori adatti, come `PLAYER_CLICK_ON_PLAYER` ad esempio.
 :::
 
 ### STUN ENABLE/DISABLE
 
-* Info: attiva o disattiva lo stordimento per il giocatore (lo fa stendere a terra e gli impedisce di muovere la visuale)
+* Info: abilita o disabilita lo stun per il giocatore (ti fa stendere a terra e ti impedisce di muovere la visuale)
 * Comandi:
   * STUN\_ENABLE
   * STUN\_DISABLE
@@ -1303,15 +1303,15 @@ Non è la stessa cosa del comando smite di Essentials. Se vuoi colpire con un fu
 
 ### TELEPORT
 
-* Info: teletrasporta il giocatore/l'entità nella posizione indicata
+* Info: teletrasporta il giocatore/l'entità alla posizione
 * Impostazioni del comando:
   * `{world}`: il mondo della posizione in cui teletrasportare
   * `{x}`: la coordinata x della posizione in cui teletrasportare.
   * `{y}`: la coordinata y della posizione in cui teletrasportare.
   * `{z}`: la coordinata z della posizione in cui teletrasportare.
-  * `[pitch]`: (opzionale) (predefinito = mantiene il pitch del giocatore) pitch della posizione di teletrasporto
-  * `[yaw]`: (opzionale) (predefinito = mantiene lo yaw del giocatore) yaw della posizione di teletrasporto
-  * `[keepVelocity]`: (opzionale) (predefinito = true) permette di non fermare la velocità del giocatore.
+  * `[pitch]`: (facoltativo) (default = mantiene il pitch del giocatore) pitch della posizione di teletrasporto
+  * `[yaw]`: (facoltativo) (default = mantiene lo yaw del giocatore) yaw della posizione di teletrasporto
+  * `[keepVelocity]`: (facoltativo) (default = true) permette di non fermare la velocità del giocatore.
 * Esempio:
 
 ```yaml
@@ -1320,9 +1320,9 @@ Non è la stessa cosa del comando smite di Essentials. Se vuoi colpire con un fu
 
 ### TELEPORT\_ON\_CURSOR
 
-* Info: ti teletrasporta sul cursore
+* Info: ti teletrasporta sul tuo cursore
 * Impostazioni del comando:
-  * `{range}`: fino a che distanza vuoi teletrasportarti
+  * `{range}`: fino a dove vuoi teletrasportarti
   * `{acceptAir}`: per poterti teletrasportare anche in aria, devi impostarlo su true
 * Esempio:
 
@@ -1345,9 +1345,9 @@ Non è la stessa cosa del comando smite di Essentials. Se vuoi colpire con un fu
 
 ### UNSAFE\_TELEPORT\_ON\_CURSOR
 
-* Info: ti teletrasporta sul cursore senza considerare che potresti finire in posti impossibili
+* Info: ti teletrasporta sul tuo cursore senza considerare che potresti finire in posti impossibili
 * Impostazione del comando:
-  * `[maxRange]`: (opzionale) (predefinito = 200) fino a che distanza vuoi teletrasportarti
+  * `[maxRange]`: (facoltativo) (default = 200) fino a dove vuoi teletrasportarti
 * Esempio:
 
 ```yaml

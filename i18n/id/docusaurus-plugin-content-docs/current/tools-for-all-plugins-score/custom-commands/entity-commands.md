@@ -1,14 +1,14 @@
 ---
 description: >-
-  Daftar perintah entity kustom di ExecutableItems: ANGRY_AT, CHANGE_INTO_ITEM,
-  HEAL, KILL, SET_AI, teleportasi, dan lainnya, lengkap dengan contoh.
-source_hash: f04bd6ad6572d292
-translated_at: '2026-11-13T17:52:35.345Z'
+  Daftar perintah entitas kustom untuk ExecutableItems: ANGRY_AT, CHANGE_TO,
+  DROPITEM, HEAL, KILL, SET_AI, TELEPORT_POSITION, beserta contoh penggunaannya.
+source_hash: 20cc92d7a18a26a5
+translated_at: '2026-12-04T21:39:10.650Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
 
-# Perintah Entity
+# Perintah Entitas
 
 :::tip
 Kompatibilitas "multi-world" untuk perintah vanilla.
@@ -25,7 +25,7 @@ Contoh dengan placeholder`:`
 :::
 
 :::info
-Perintah entity mendukung NPC dari Citizens
+Perintah entitas mendukung NPC dari Citizens
 :::
 
 ## Perintah Campuran
@@ -37,7 +37,7 @@ Selain daftar perintah berikut, Anda juga dapat menggunakan:
   title="Mixed commands (Compatible with Player and Entity)"
 />
 
-Perintah-perintah ini dapat digunakan dalam perintah terkait Player ATAU perintah terkait Entity.
+Perintah-perintah ini dapat digunakan pada perintah terkait Player ATAU perintah terkait Entity.
 
 ## Perintah kustom
 
@@ -45,9 +45,9 @@ _Diurutkan berdasarkan abjad_
 
 ### ANGRY\_AT
 
-* Info: Mengatur target entity ke UUID tertentu
+* Info: Mengatur target entitas ke UUID tertentu
 * Pengaturan perintah:
-  * `{entityUUID}`: UUID entity dari target
+  * `{entityUUID}`: UUID entitas dari target
 * Contoh:
 
 ```
@@ -58,10 +58,10 @@ _Diurutkan berdasarkan abjad_
 
 ### AWARENESS
 
-* Info: Mengatur apakah mob ini menyadari lingkungan sekitarnya. Mob yang tidak sadar tetap akan bergerak jika didorong, diserang, dan sebagainya, tetapi tidak akan bergerak atau melakukan tindakan apa pun dengan sendirinya. Mob yang tidak sadar juga dapat memiliki perilaku tak tertentu lainnya yang dinonaktifkan, seperti tenggelam.
+* Info: Mengatur apakah mob ini menyadari lingkungan sekitarnya. Mob yang tidak sadar tetap akan bergerak jika didorong, diserang, dan sebagainya, tetapi tidak akan bergerak atau melakukan tindakan apa pun dengan sendirinya. Mob yang tidak sadar juga dapat memiliki perilaku lain yang tidak ditentukan dinonaktifkan, seperti tenggelam.
 
 :::info
-Hanya berfungsi untuk 1.16.5+
+hanya berfungsi untuk 1.16.5+
 :::
 
 * Pengaturan perintah:
@@ -74,11 +74,11 @@ Hanya berfungsi untuk 1.16.5+
 
 ### CHANGE\_INTO\_ITEM
 
-* Info: Mengganti item yang dijatuhkan (entity item di tanah atau di udara) dengan item vanilla atau ExecutableItem. Entity-nya tetap sama, hanya item yang dibawanya yang berubah.
-* Dibuat untuk aktivator `PLAYER_FISH_FISH` dari ExecutableItems: di sana, entity yang ditargetkan oleh `entityCommands` adalah item yang tertangkap. Item itu diubah sebelum ditarik, sehingga pemain tetap mendapatkan animasi memancing yang normal dan menerima item Anda sebagai ganti ikan. Tidak perlu `/ei give`, `DELAYTICK`, maupun `data merge`.
-  * Di ExecutableEvents (setiap pancingan di server), tuliskan di `targetEntityCommands` dari `PLAYER_FISH_FISH`.
+* Info: Mengganti item yang dijatuhkan (entitas item di tanah atau di udara) dengan item vanilla atau ExecutableItem. Entitasnya tetap sama, hanya item yang dibawanya yang berubah.
+* Dibuat untuk aktivator `PLAYER_FISH_FISH` dari ExecutableItems: di sana, entitas yang ditargetkan oleh `entityCommands` adalah item yang tertangkap. Item tersebut diubah sebelum ditarik, sehingga pemain tetap mendapatkan animasi memancing yang normal dan menerima item Anda sebagai ganti ikan. Tidak perlu `/ei give`, `DELAYTICK`, maupun `data merge`.
+  * Di ExecutableEvents (setiap fishing rod di server), tulis di `targetEntityCommands` dari `PLAYER_FISH_FISH`.
 * Pengaturan perintah:
-  * `item`: Sebuah material (`DIAMOND`) atau id dari sebuah ExecutableItem (`my_custom_fish`).
+  * `item`: Sebuah material (`DIAMOND`) atau id sebuah ExecutableItem (`my_custom_fish`).
   * `amount`: (Opsional) Jumlah item baru. Default: 1
 * Contoh:
 
@@ -98,18 +98,18 @@ activators:
 :::info
 * Jika sebuah ExecutableItem dan sebuah material memiliki nama yang sama, ExecutableItem yang digunakan. Tulis `EI:my_id` untuk hanya menerima ExecutableItem.
 * ExecutableItem dibuat untuk pemain yang memicu aktivator (pemilik, placeholder dari item).
-* Perintah ini tidak melakukan apa pun jika entity target bukan item yang dijatuhkan (mob, pemain...), dan akan mencetak pesan di konsol jika `item` bukan material maupun ExecutableItem yang dimuat.
+* Perintah ini tidak melakukan apa pun jika entitas target bukan item yang dijatuhkan (mob, pemain, dan sebagainya), dan perintah ini mencetak pesan di konsol jika `item` bukan material maupun ExecutableItem yang dimuat.
 * Contoh lengkap dengan loot table acak: [Custom fishing loot](/executableitems/questions-or-guides/methods-or-template/custom-fishing-loot)
 :::
 
 ### CHANGE\_TO
 
-* Info: Mengganti mob dengan entity bertipe lain. Kecepatan (velocity) entity saat ini akan dipertahankan.
+* Info: Mengganti mob dengan entitas bertipe lain. Kecepatan (velocity) entitas saat ini akan tetap dipertahankan.
   * Anda dapat menentukan sebuah [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
-  * Atau contoh definisi entity: `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
+  * Atau contoh definisi entitas: `{HasVisualFire:1b,id:"minecraft:bee"}` (1.21.+)
   * Atau sebuah ID MythicMob
 * Pengaturan perintah:
-  * `{entity}`: Spesifikasi entity
+  * `{entity}`: Spesifikasi entitas
 * Contoh:
 
 ```
@@ -128,7 +128,7 @@ activators:
 
 ### DROPEXECUTABLEITEM
 
-* Info: Menjatuhkan sebuah Executable Item di lokasi entity
+* Info: Menjatuhkan sebuah Executable Item di lokasi entitas
 * Pengaturan perintah:
   * `{id}`: Id item dari ExecutableItem
   * `{quantity}`: Jumlah executable item yang akan dijatuhkan
@@ -146,7 +146,7 @@ activators:
 
 ### DROPEXECUTABLEBLOCK
 
-* Info: Menjatuhkan sebuah Executable Block di lokasi entity
+* Info: Menjatuhkan sebuah Executable Block di lokasi entitas
 * Pengaturan perintah:
   * `{id}`: Id item dari ExecutableBlock
   * `{quantity}`: Jumlah executable block yang akan dijatuhkan
@@ -158,7 +158,7 @@ activators:
 
 ### DROPITEM
 
-* Info: Menjatuhkan sebuah item di lokasi entity
+* Info: Menjatuhkan sebuah item di lokasi entitas
 * Pengaturan perintah:
   * `{material}`: Tipe item. [Referensi](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **(HARUS HURUF KAPITAL SEMUA)**
   * `{quantity}`: Jumlah item yang akan dijatuhkan
@@ -170,9 +170,9 @@ activators:
 
 ### HEAL
 
-* Info: Memulihkan entity dengan jumlah tertentu, jika tidak ditentukan maka entity akan dipulihkan sepenuhnya.
+* Info: Menyembuhkan entitas dengan jumlah tertentu, jika tidak ditentukan maka entitas akan disembuhkan sepenuhnya.
 * Pengaturan perintah:
-  * `{amount}`: Jumlah pemulihan
+  * `{amount}`: Jumlah penyembuhan
 * Contoh:
 
 ```
@@ -194,12 +194,12 @@ activators:
 - KILL
 ```
 
-### PLAYER\_RIDE\_ENTITY
+### PLAYER\_RIDE\_ON\_ENTITY
 
-* Info: Membuat pemain menunggangi entity yang ditargetkan.
+* Info: Membuat pemain menunggangi entitas yang ditargetkan.
 * Pengaturan perintah:
-  * `{control}`: true/false apakah Anda dapat mengendalikan entity secara manual atau tidak
-  * `{speed}`: seberapa cepat entity dapat bergerak saat Anda menungganginya
+  * `{control}`: true/false apakah Anda dapat mengendalikan entitas secara manual atau tidak
+  * `{speed}`: seberapa cepat entitas dapat bergerak saat Anda menungganginya
 * Contoh:
 
 ```yaml
@@ -208,9 +208,9 @@ activators:
 
 ### SET\_AI
 
-* Info: Mengatur status AI dari entity
+* Info: Mengatur status AI dari entitas
 * Pengaturan perintah:
-  * `{value}`: true untuk mengaktifkan AI entity dan false untuk menonaktifkannya.
+  * `{value}`: true untuk mengaktifkan AI entitas dan false untuk menonaktifkan.
 * Contoh:
 
 ```
@@ -219,7 +219,7 @@ activators:
 
 ### SET\_ADULT
 
-* Info: Mengatur entity ke status "dewasa"
+* Info: Mengatur entitas ke status "dewasa"
 * Tidak ada pengaturan perintah
 * Contoh:
 
@@ -232,7 +232,7 @@ activators:
 
 ### SET\_BABY
 
-* Info: Mengatur entity ke status "bayi"
+* Info: Mengatur entitas ke status "bayi"
 * Tidak ada pengaturan perintah
 * Contoh:
 
@@ -245,9 +245,9 @@ activators:
 
 ### SET\_ENTITY\_NAME
 
-* Info: Mengatur nama entity secara paksa
+* Info: Mengatur nama entitas secara paksa
 * Pengaturan perintah:
-  * `{name}`: nama baru dari entity
+  * `{name}`: nama baru dari entitas
 * Contoh:
 
 ```
@@ -256,7 +256,7 @@ activators:
 
 ### SHEAR
 
-* Info: Mencukur entity
+* Info: Mencukur entitas
 * Tidak ada pengaturan perintah
 * Contoh:
 
@@ -266,7 +266,7 @@ activators:
 
 ### TELEPORT\_ENTITY\_TO\_PLAYER
 
-* Info: Teleportasi entity ke pengguna item
+* Info: Teleportasi entitas ke pengguna item
 * Tidak ada pengaturan perintah
 * Contoh:
 
@@ -276,7 +276,7 @@ activators:
 
 ### TELEPORT\_PLAYER\_TO\_ENTITY
 
-* Info: Teleportasi pengguna item ke entity
+* Info: Teleportasi pengguna item ke entitas
 * Tidak ada pengaturan perintah
 * Contoh:
 
@@ -286,7 +286,7 @@ activators:
 
 ### TELEPORT\_POSITION
 
-* Info: Teleportasi entity ke lokasi tertentu
+* Info: Teleportasi entitas ke lokasi tertentu
 * Pengaturan perintah:
   * `{x}`: Koordinat X
   * `{y}`: Koordinat Y

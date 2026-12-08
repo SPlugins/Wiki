@@ -1,14 +1,16 @@
 ---
 description: >-
-  Descubre todas las opciones de configuración de los bloques de
-  ExecutableBlocks: activadores, drops, contenedores, hornos, displays y más.
-source_hash: 7bbe17ba1d336968
-translated_at: '2026-11-13T18:13:16.529Z'
+  Descubre todas las características de bloques de ExecutableBlocks:
+  activadores, ajustes básicos, contenedores, hornos, displays y más.
+source_hash: 38e8949ad82d8da7
+translated_at: '2026-12-04T21:17:25.655Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
 # Características de los bloques
+
+Las características premium están marcadas con la etiqueta: <CustomTag type="premium" />
 
 
 ## Activadores
@@ -17,7 +19,7 @@ import CustomTag from '@site/src/components/CustomTag';
 * Wiki dedicada a esta característica: [Lista de activadores de EB](/executableblocks/configurations/activator-configuration/list-of-the-activators.md) y [Características de los activadores de EB](/executableblocks/configurations/activator-configuration/activators-features.md)
 
 
-## Ajustes básicos
+## Configuración básica
 
 ### CreationType
 
@@ -31,7 +33,7 @@ import CustomTag from '@site/src/components/CustomTag';
 
 ### MATERIAL
 
-* Info: El ítem base de Minecraft del bloque ejecutable. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+* Info: El ítem base de Minecraft del Executable Block. [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
   * Info extra: El ítem tiene que ser un bloque colocable.
 
 ```yaml
@@ -39,7 +41,7 @@ material: DIRT
 ```
 
 :::info
-¡Es compatible con los spawners! Así que si quieres definir un tipo para tu spawner, añade:
+¡Soporta spawners! Si quieres definir un tipo para tu spawner, añade:
 
 `spawnerType: CHICKEN`
 
@@ -74,7 +76,7 @@ lore:
 
 ### DROP BLOCK IF IT IS BROKEN
 
-* Info: Define si quieres que tu Executable Block se pueda obtener al romperlo o no
+* Info: Indica si quieres que tu Executable Block se pueda obtener al romperlo o no
 * Ejemplo: 
 
 ```yaml
@@ -85,18 +87,18 @@ dropBlockIfItIsBroken: true
 
 ### DROP BLOCK IF IT IS BURNS
 
-* Info: Define si quieres que tu Executable Block se pueda obtener al romperlo o no
+* Info: Indica si quieres que tu Executable Block se pueda obtener al romperlo o no
 * Ejemplo: 
 
 ```yaml
-dropBlockIfItIsBurns: true
+dropBlockWhenItBurns: true
 ```
 
-* Requerido: NO (Por defecto: false)
+* Requerido: NO (Por defecto: true)
 
 ### DROP BLOCK WHEN IT EXPLODES
 
-* Info: Define si quieres que tu Executable Block se pueda obtener al ser destruido por cualquier explosión
+* Info: Indica si quieres que tu Executable Block se pueda obtener al ser destruido por cualquier explosión
 * Ejemplo:
 
 ```yaml
@@ -114,7 +116,7 @@ dropBlockWhenItExplodes: true
 
 ### ONLY BREAKABLE WITH EI
 
-* Info: Requisito de tener al menos el Executable Item necesario en la mano principal o en la mano secundaria para romper el bloque ejecutable
+* Info: Requisito de tener al menos el Executable Item requerido en la mano principal o en la mano secundaria para romper el Executable Block
 * Ejemplo:
 
 ```yaml
@@ -126,7 +128,7 @@ onlyBreakableWithEI:
 
 ### CANBEMOVED
 
-* Info: Define si el bloque se puede mover con un pistón o no.
+* Info: Indica si el bloque se puede mover con un pistón o no.
 * Ejemplo:
 
 ```yaml
@@ -135,8 +137,8 @@ canBeMoved: false
 
 ### EXECUTABLE ITEMS ID
 
-* Info: Es básicamente una opción que te permite sincronizar tu bloque ejecutable con un Executable Item.
-  * Info extra: El bloque ejecutable copia el nombre, el material y el lore del Executable Item, así que si intentas editar el nombre, el material o el lore del EB, no cambiará nada. Tienes que editar el nombre, el material y el lore del EI para que los cambios se apliquen en el EB
+* Info: Es básicamente una opción que te permite sincronizar tu Executable Block con un Executable Item.
+  * Info extra: El Executable Block copia el nombre, el material y el lore del Executable Item, así que si intentas editar el nombre, el material o el lore del EB, nada cambiará. Tienes que editar el nombre, el material y el lore del EI para que los cambios se apliquen en el EB
 * Ejemplo: 
 
 ```yaml
@@ -145,13 +147,13 @@ executableItem: hack
 
 * Requerido: NO
 
-## Características del título 
+## Características del título <CustomTag type="premium" />
 
-Es compatible con [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) y [CMI](https://www.spigotmc.org/resources/3742/)
+En Minecraft 1.20.4 y superiores el título es un text display del juego: no se necesita ningún plugin de hologramas. Para usar [DecentHolograms](https://www.spigotmc.org/resources/96927/), [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays) o [CMI](https://www.spigotmc.org/resources/3742/) en su lugar, define `hologramsPlugin` en la [config de SCore](/tools-for-all-plugins-score/score/general-config.md). En versiones anteriores se requiere uno de estos tres plugins.
 
 ### ACTIVE TITLE 
 
-* Info: Define si el holograma del título estará activado o no
+* Info: Indica si el holograma del título estará activado o no
 * Ejemplo:
 
 ```yaml
@@ -162,14 +164,14 @@ activeTitle: false
 
 ### TITLE NAME 
 
-* Info: El texto que muestra el holograma
+* Info: El texto mostrado del holograma
 * Ejemplo: 
 
 ```yaml
 title: '&7&oDefault title'
 ```
 
-* (Con HolographicDisplays) Puedes mostrar un ítem en el título con el formato ITEM::MATERIAL
+* (Con HolographicDisplay) Puedes mostrar un ítem en el título con ITEM::MATERIAL
 
 ```yaml
 title: 
@@ -189,7 +191,7 @@ titleAdjustment: 0.5
 ```
 
 * Requerido: NO
-  * Info extra: Un número positivo sube el holograma, un número negativo lo baja
+  * Info extra: Número positivo para subir, número negativo para bajar
 
 ```yaml
 titleFeatures:
@@ -203,18 +205,18 @@ titleFeatures:
   titleAdjustment: 0.5
 ```
 
-## Ajustes de uso personalizado
+## Configuración de uso personalizado
 
 #### USAGE
 
-* Info: El valor de cuántas veces se puede usar. Se utiliza sobre todo en la función de modificación de usos de los activadores.
+* Info: El valor de cuántas veces se puede usar. Se utiliza sobre todo para la función de modificación de usos de los activadores.
 * Ejemplo: 
 
 ```yaml
 usage: 0
 ```
 
-Para un bloque de uso infinito:
+Para un uso infinito del bloque:
 
 ```yaml
 usage: -1
@@ -226,10 +228,10 @@ usage: -1
 usage: 0 equivale a usage:1, pero no mostrará el texto "Remaining use:..." en el lore.
 :::
 
-## Características de contenedores
+## Características del contenedor
 
 :::info
-Los filtros de ítems son compatibles correctamente con la etiqueta `{CUSTOMODELDATA:X}`, así que puedes crear una tolva que solo recoja un ítem con una textura específica
+Los filtros de ítems soportan correctamente el tag `{CUSTOMODELDATA:X}`, así que puedes crear un hopper que solo recoja un ítem con una textura específica
 :::
 
 ### whitelistMaterials
@@ -253,16 +255,16 @@ containerFeatures:
 ```
 
 :::info
-En el caso de las TOLVAS (HOPPERS), la whitelist y la blacklist restringen los ítems que la tolva puede absorber.
+En el caso de los HOPPERS, la whitelist y la blacklist restringen los ítems que el hopper puede absorber.
 :::
 
 ### isLocked
 
-* Define si el contenedor está bloqueado o no
+* Indica si el contenedor está bloqueado o no
 
 ### lockedName
 
-* En caso de que esté bloqueado, tienes que indicar el nombre de la llave
+* En caso de que esté bloqueado, tienes que seleccionar el nombre de la llave
 
 ```
 containerFeatures:
@@ -279,7 +281,7 @@ containerFeatures:
   inventoryTitle: INVENTORY TITLE
 ```
 
-## Características de hornos
+## Características del horno <CustomTag type="premium" />
 
 ### furnaceSpeed
 
@@ -327,7 +329,7 @@ furnaceFeatures:
 ```
 
 :::info
-Puede ser negativo para quitar ítems del almacenamiento de resultados.
+Puede ser negativo para quitar ítems del almacenamiento del resultado.
 :::
 
 ### fortuneChance
@@ -343,7 +345,7 @@ furnaceFeatures:
 
 ### forceBlockFaceOnPlace
 
-* Fuerza que el bloque se coloque mirando en una dirección determinada
+* Fuerza al bloque a colocarse mirando en una determinada dirección
 * Ejemplo:
 
 ```
@@ -353,7 +355,7 @@ directionalFeatures:
 
 ### blockFaceOnPlace
 
-* Establece la cara del bloque al colocarlo
+* Define la cara del bloque cuando se coloca
 * Ejemplo:
 
 ```
@@ -363,14 +365,14 @@ directionalFeatures:
 ```
 
 :::info
-`blockFaceOnPlace` solo se aplica cuando `forceBlockFaceOnPlace` es `true`. Sin eso, el bloque conserva la dirección con la que se colocó. Estas opciones solo giran los bloques direccionales (los bloques que tienen un `facing`).
+`blockFaceOnPlace` solo se aplica cuando `forceBlockFaceOnPlace` es `true`. Sin ello, el bloque mantiene la dirección con la que se colocó. Estas opciones solo giran los bloques direccionales (los bloques con un `facing`).
 
 El comando [/eb place](/executableblocks/commands-and-permissions#place-an-eb-at-a-specific-position) también puede recibir una dirección, que tiene prioridad sobre estas opciones.
 :::
 
-## Características de colmena <CustomTag type="version" version="1.15" /> {#beehive-features}
+## Características de la colmena <CustomTag type="version" version="1.15" /> {#beehive-features}
 
-Rellena previamente una colmena o un nido de abejas cuando se coloca. Solo para los ExecutableBlocks cuyo material es `BEEHIVE` o `BEE_NEST` (creados con `BASIC_CREATION` o `IMPORT_FROM_EXECUTABLE_ITEMS`); las opciones no hacen nada en los demás bloques. En el editor dentro del juego, el botón solo aparece para estos dos materiales.
+Rellena previamente una colmena o un nido de abejas cuando se coloca. Solo para los ExecutableBlocks cuyo material es `BEEHIVE` o `BEE_NEST` (creados con `BASIC_CREATION` o `IMPORT_FROM_EXECUTABLE_ITEMS`); las opciones no hacen nada en los demás bloques. En el editor del juego, el botón solo aparece para estos dos materiales.
 
 Ambas opciones son opcionales: cuando no se define ninguna, el bloque no se modifica y no se escribe nada en la config.
 
@@ -380,7 +382,7 @@ Ambas opciones son opcionales: cuando no se define ninguna, el bloque no se modi
 
 ### bees
 
-* Info: Número de abejas que se introducen en el bloque colocado. Sin definir o `0`: ninguna abeja. Una colmena admite 3 abejas por defecto, las abejas adicionales no se añaden.
+* Info: Número de abejas que se introducen en el bloque colocado. Sin definir o `0`: ninguna abeja. Una colmena admite 3 abejas por defecto, las abejas extra no se añaden.
 
 * Ejemplo:
 
@@ -392,14 +394,14 @@ beehiveFeatures:
 ```
 
 :::tip
-Con un [activador LOOP y `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), un nido de abejas recolectado puede volver a colocarse (y por tanto volver a rellenarse) un tiempo fijo después de haberse colocado.
+Con un [activador LOOP y `loopTimerPerBlock: true`](/executableblocks/configurations/activator-configuration/list-of-the-activators#loop-), un nido de abejas cosechado puede volver a colocarse (y por tanto volver a llenarse) un tiempo fijo después de haberse colocado.
 :::
 
-## Características del soporte de pociones
+## Características del soporte de pociones <CustomTag type="premium" />
 
 ### brewingStandSpeed
 
-* Te permite personalizar la velocidad de tu brewingStand
+* Te permite personalizar la velocidad de tu soporte de pociones
 * Ejemplo:
 
 ```
@@ -415,12 +417,12 @@ Por defecto -> 1
 La mitad de la velocidad por defecto -> 0.5
 :::
 
-## Características de tolvas
+## Características del hopper <CustomTag type="premium" />
 
 ### amountItemsTransferred
 
-* Te permite personalizar la cantidad de ítems transferidos en cada transferencia de la tolva.
-* Se aplica tanto cuando la tolva empuja ítems al contenedor hacia el que mira como (desde 26.11) cuando extrae ítems del contenedor que tiene encima.
+* Te permite personalizar la cantidad de ítems transferidos en cada transferencia del hopper.
+* Se aplica tanto cuando el hopper empuja ítems hacia el contenedor al que mira como (desde 26.11) cuando extrae ítems del contenedor que tiene encima.
 * Ejemplo:
 
 ```yaml
@@ -504,7 +506,7 @@ DisplayFeatures:
 
 * Ancho del display
 * Alto del display
-* Con colisión o sin colisión
+* Colisionable o no
 * Ejemplo:
 
 ```
@@ -517,7 +519,7 @@ DisplayFeatures:
 
 ### Click to break
 
-* Cantidad de clics necesarios para romper la creación display
+* Cantidad de clics necesarios para romper la creación de display
 * Ejemplo:
 
 ```
@@ -542,7 +544,7 @@ chiseledBookshelfFeatures:
 
 ### cancelLiquidDestroy
 
-* Info: Cancelará la destrucción de semillas y cabezas de jugador por agua/lava
+* Info: Cancela la destrucción de semillas y cabezas de jugador por agua/lava
 * Ejemplo: 
 
 ```

@@ -1,41 +1,41 @@
 ---
 description: >-
   Découvrez toutes les commandes et permissions du plugin ExecutableItems :
-  création, give, drop, reload, modification d'items et leurs permissions.
-source_hash: 30fd8157fcb56ff1
-translated_at: '2026-11-13T17:11:13.150Z'
+  give, reload, editor, cooldowns, debug, recherche d'items et bien plus.
+source_hash: d4c9c98cad31be22
+translated_at: '2026-12-04T21:25:17.930Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
-# ⌨️ Commandes et permissions
+# ⌨️ Commandes & Permissions
 
 Sur cette page, vous allez découvrir les commandes et les permissions du plugin ExecutableItems.
 
-Les fonctionnalités premium sont signalées par le tag : <CustomTag type="premium" />
+Les fonctionnalités Premium sont signalées par le tag :  <CustomTag type="premium" />
 
 ## Permissions
 
-**Conseil pour les débutants :**
+**ASTUCE pour les débutants :**
 
 :::info
-Pour donner les permissions de tous les items, je vous conseille de télécharger un plugin de permissions comme [**LuckPerms**](https://www.spigotmc.org/resources/luckperms.28140/). Une fois que vous avez un plugin de permissions, il suffit de donner la permission **`ei.item.*`**. Pour LuckPerms, la commande est **`/lp group default permission set ei.item.* true`**
+Pour donner les permissions de tous les items, je vous conseille de télécharger un plugin de permissions comme [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/). Une fois que vous avez un plugin de permissions, il vous suffit de donner la permission **`ei.item.*`**. Pour Luckperms, la commande est **`/lp group default permission set ei.item.* true`**
 :::
 
 #### Permission d'item
 
-* Info : permission permettant à un joueur d'utiliser un ExecutableItems.
+* Info : permission permettant à un joueur d'utiliser un ExecutableItem.
   * Permission pour utiliser un ID d'ExecutableItem précis : `ei.item.{id}`
   * Permission pour utiliser tous les ExecutableItems : `ei.item.*` 
-  * Permission négative pour interdire un ID d'ExecutableItems précis : `-ei.item.{id}` <CustomTag type="premium" />
+  * Permission négative pour interdire un ID d'ExecutableItem précis : `-ei.item.{id}` <CustomTag type="premium" />
 * Exemple : `ei.item.test`
 
-#### Permission de bypass du cooldown
+#### Permission de contournement du cooldown
 
-* Info : permission permettant à un joueur de ne pas avoir de cooldown lorsqu'il utilise un ExecutableItems. 
+* Info : permission permettant à un joueur de ne pas avoir de cooldown lorsqu'il utilise un ExecutableItem. 
   * Pendant vos tests, vous devez tester sans être op/opérateur/admin.
-  * Permission pour ignorer le cooldown d'un ID d'ExecutableItems précis : `ei.nocd.{id}`
-  * Permission pour ignorer le cooldown de tous les ExecutableItems : `ei.nocd.*`
+  * Permission pour contourner le cooldown d'un ID d'ExecutableItem précis : `ei.nocd.{id}`
+  * Permission pour contourner le cooldown de tous les ExecutableItems : `ei.nocd.*`
 * Exemple : `ei.nocd.test`
 
 #### Toutes les permissions
@@ -43,27 +43,27 @@ Pour donner les permissions de tous les items, je vous conseille de télécharge
 * Info : permission qui accorde toutes les permissions d'ExecutableItems.
   * Attention ! Celle-ci accorde littéralement toutes les permissions, même celles d'administrateur.
   * Permission : `ei.*`
-* Si vous souhaitez donner une permission précise, continuez la lecture ci-dessous : chaque commande est détaillée avec sa permission.
+* Si vous souhaitez donner une permission précise, continuez à lire ci-dessous : chaque commande est détaillée avec sa permission.
 
 #### Toutes les permissions de commandes
 
 * Info : permission qui accorde toutes les permissions de commandes d'ExecutableItems.
   * Permission : `ei.cmds`
-* Si vous souhaitez donner une permission précise, continuez la lecture ci-dessous : chaque commande est détaillée avec sa permission.
+* Si vous souhaitez donner une permission précise, continuez à lire ci-dessous : chaque commande est détaillée avec sa permission.
 
 ## Commandes
 
-Ici, vous allez découvrir les commandes d'ExecutableItems. Certains mots reviendront tout au long des explications, les voici :
+Vous allez ici découvrir les commandes d'ExecutableItems. Certains mots reviendront tout au long de l'explication, les voici :
 
-* SsomarPluginsItem : c'est l'ID d'un ExecutableItem qui a été créé, par exemple « Excalibur », « SuperPickaxe », « turtle », « 12345 » : nous avons établi ce nom.
-* SsomarPluginsPlayer : c'est le nom d'un joueur, par exemple « Vayk\_ », « Ssomar », « Special70 », « Tidal\_Flame » : ce nom existe aussi.
+* SsomarPluginsItem : c'est l'ID d'un ExecutableItem qui a été créé, par exemple « Excalibur », « SuperPickaxe », « turtle », « 12345 » : nous avons défini ce nom.
+* SsomarPluginsPlayer : c'est le nom d'un joueur, par exemple « Vayk\_ », « Ssomar », « Special70 », « Tidal\_Flame ».
 
 Le format des commandes utilise différents symboles :
 
 * \{\} : si un argument est entouré de \{\}, il est nécessaire pour exécuter la commande.
 * \[] : si un argument est entouré de \[], il est optionnel pour exécuter la commande.
 
-Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) :
+Il y aura aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) :
 
 * Bleu : obligatoire
 * Orange : optionnel
@@ -80,16 +80,16 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 #### Créer un nouvel ExecutableItem à partir d'un bloc ciblé
 
-* Commande : /ei create-from\_block \{id\}
+* Commande : /ei create-from-block \{id\}
   * `id` : ID de l'ExecutableItem.
-* Exemple : `/ei create-from_block SsomarPluginsItem`
+* Exemple : `/ei create-from-block SsomarPluginsItem`
 * Permission : `ei.cmd.create-from-block`
 
 #### Ouvrir l'éditeur / le menu
 
 * Commande : **/ei editor** ou **/ei show**
 * Permission : `ei.cmd.editor` ou `ei.cmd.show`
-* Dans la liste, l'icône de chaque item affiche un aperçu de son nom d'affichage, de son lore, de ses enchantements et de ses attributs. Cela peut être désactivé avec [editorIconPreview](/tools-for-all-plugins-score/score/general-config#editoriconpreview) dans la config de SCore.
+* Dans la liste, l'icône de chaque item affiche un aperçu de son nom d'affichage, de son lore, de ses enchantements et de ses attributs. Il est possible de le désactiver avec [editorIconPreview](/tools-for-all-plugins-score/score/general-config#editoriconpreview) dans la config de SCore.
 
 #### Recharger le plugin
 
@@ -135,9 +135,9 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
     * Vous pouvez utiliser un UUID pour cibler une entité.
   * `optional_target`
     * ALL : réinitialise les commandes différées, les cooldowns et les actionbars du joueur.
-    * DELAYED\_COMMANDS : réinitialise toutes les commandes différées provoquées par DELAY et DELAYTICK.
+    * DELAYED\_COMMANDS : réinitialise toutes les commandes différées causées par DELAY et DELAYTICK.
     * COOLDOWNS : réinitialise tous les cooldowns du joueur sur l'ensemble des items.
-    * ACTIONBARS : réinitialise toutes les actionbars du joueur issues de la commande personnalisée ACTIONBAR.
+    * ACTIONBARS : réinitialise toutes les actionbars du joueur provenant de la commande personnalisée ACTIONBAR.
 * Exemple : `/ei clear SsomarPluginsPlayer COOLDOWNS`
 * Permission : `ei.cmd.clear`
 
@@ -151,19 +151,19 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 * Commande : **/ei inspect**
   * Pour utiliser cette commande, l'ExecutableItem doit avoir la fonctionnalité de stockage des infos de l'item activée. [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info)
-  * Résultat :
+  * Sortie :
     * Usage
-    * UUID du propriétaire
-    * Nom du propriétaire
-    * ID d'ExecutableItems
+    * Owner UUID
+    * Owner name
+    * ExecutableItems ID
     * Variables 
 * Permission : `ei.cmd.inspect`
 
 #### Retirer le propriétaire de l'EI qui se trouve dans votre main
 
 * Commande : **/ei unowned**
-  * Pour retirer le propriétaire d'un item, celui-ci doit d'abord en avoir un. Pour cela, la fonctionnalité [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info) doit être activée sur cet ExecutableItem
-  * Après avoir exécuté cette commande, le prochain joueur qui interagira avec cet item en deviendra le nouveau propriétaire. (Il ne doit pas être opérateur/op/admin)
+  * Pour retirer le propriétaire d'un item, celui-ci doit déjà en avoir un. Pour cela, la fonctionnalité [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info) doit être activée sur cet ExecutableItem.
+  * Après avoir exécuté cette commande, le prochain joueur qui interagira avec cet item en deviendra le nouveau propriétaire. (Il ne doit pas être opérateur/op/admin.)
 * Permission : `ei.cmd.unowned`
 
 #### Retirer un EI de l'inventaire d'un joueur
@@ -175,15 +175,15 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 * Exemple : `/ei take SsomarPluginsPlayer SsomarPluginsItem 1`
 * Permission : `ei.cmd.take`
 
-#### Actualiser le ou les ExecutableItems de vos joueurs avec leur dernière version de config
+#### Rafraîchir le ou les ExecutableItems de vos joueurs avec la dernière version de leur config
 
-* Info : cette commande actualise le ou les ExecutableItemID vers leur dernière version dans leur config. Autrement dit, si un joueur possède un ExecutableItem dans une ancienne version, par exemple avec un attribut GENERIC\_ARMOR à 10, et que vous changez ensuite la valeur de l'attribut dans la config de l'ExecutableItem, elle ne sera pas mise à jour côté joueur. Pour permettre cette mise à jour, vous pouvez utiliser cette commande : l'item sera actualisé et le joueur aura la nouvelle valeur au lieu de 10.
-  * Pour que cette actualisation fonctionne, le ou les ExecutableItems sélectionnés doivent se trouver dans l'inventaire du joueur, sinon ils ne seront pas actualisés
-  * Un conseil : une autre manière de réaliser cette actualisation est d'utiliser [Auto update item](/executableitems/configurations/activator-configuration/activators-features#auto-update-item)
+* Info : cette commande rafraîchit le ou les ExecutableItemID à leur dernière version dans leur config. Autrement dit, si un joueur possède un ExecutableItem dans une ancienne version, par exemple avec un attribut GENERIC\_ARMOR à 10, et que vous changez ensuite la valeur de l'attribut dans la config de l'ExecutableItem, celle-ci ne sera pas mise à jour côté joueur. Pour permettre cette mise à jour, vous pouvez utiliser cette commande : l'item sera rafraîchi et le joueur aura la nouvelle valeur à la place de 10.
+  * Pour que ce rafraîchissement fonctionne, le ou les ExecutableItems sélectionnés doivent se trouver dans l'inventaire du joueur, sinon ils ne seront pas rafraîchis.
+  * Petite astuce : une autre façon d'effectuer ce rafraîchissement est d'utiliser [Auto update item](/executableitems/configurations/activator-configuration/activators-features#auto-update-item)
 * Commande : **/ei refresh \{player\} \{ExecutableItemID\}** **\{resetUsage\} \{resetDurability\}**
   * `player` : nom d'un joueur précis ou « all » pour cibler tous les joueurs en ligne.
   * `ExecutableItemID` : nom d'un ExecutableItem précis ou « all » pour cibler tous les ExecutableItems créés.
-  * `option` : argument d'actualisation
+  * `option` : argument de rafraîchissement
     * Options :
       * MATERIAL
       * NAME
@@ -216,7 +216,7 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
       * WEAPON
       * BLOCK_ATTACKS
       * TOOLTIP_MODEL
-      * ALL_OPTIONS (effectue toutes les tâches citées ci-dessus)
+      * ALL_OPTIONS (effectue tous les traitements listés ci-dessus)
 * Permission : `ei.cmd.refresh`
 
 #### **Modifier le propriétaire de l'ExecutableItem qui se trouve dans votre main**
@@ -240,18 +240,18 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 #### Déclencher un activateur (pour tester un item)
 
-* Info : exécute un activateur d'un ExecutableItem que le joueur porte, sans effectuer le geste (clic, coup, saut...). Utile pour tester une config. Tout le reste fonctionne comme d'habitude : slots détaillés, conditions, cooldowns, usage et commandes. L'item est recherché dans le slot indiqué, sinon dans la main principale, la main secondaire, l'armure, puis dans tout l'inventaire.
+* Info : exécute un activateur d'un ExecutableItem que le joueur porte, sans effectuer le geste (clic, coup, saut...). Utile pour tester une config. Tout le reste fonctionne comme d'habitude : slots détaillés, conditions, cooldowns, usage et commandes. L'item est recherché dans le slot indiqué, sinon dans la main principale, la seconde main, l'armure, puis dans tout l'inventaire.
 * Commande : **/ei trigger \{player\} \{item id\} \{activator id\}** **[slot:N] [target:nearest|\{player\}|\{uuid\}] [block:x,y,z] [click:left|right] [input:JUMP_PRESS...]**
-  * `target` : l'entité ou le joueur des activateurs qui ont une cible (coup, clic sur une entité...). Par défaut, celle que le joueur regarde.
+  * `target` : l'entité ou le joueur des activateurs qui ont une cible (coup, clic sur une entité...). Par défaut, celui que le joueur regarde.
   * `block` : le bloc des activateurs qui ont un bloc cible. Par défaut, le bloc que le joueur regarde.
   * `click` : pour les activateurs avec un clic détaillé. Par défaut `right` (`left` pour `PLAYER_LEFT_CLICK`).
   * `input` : requis pour `PLAYER_INPUT`.
-* Conseil : si rien ne se passe, exécutez **/ei debug** pour voir quelle vérification bloque l'activateur.
+* Astuce : si rien ne se passe, exécutez **/ei debug** pour voir quelle vérification bloque l'activateur.
 * Permission : `ei.cmd.trigger`
 
 #### Faire conserver à tous les ExecutableItems les attributs par défaut de leur matériau
 
-* Info : active [Keep default attributes](/executableitems/configurations/item-configuration/item-features#keep-default-attributes) sur **chaque** ExecutableItem chargé (`keepDefaultAttributes: true`, `ignoreKeepDefaultAttributesFeature: false`) et enregistre leurs fichiers. En 1.21+, ExecutableItems liste dans la console, après chaque chargement, les items qui perdent les dégâts / l'armure de leur matériau sans cette option. Avec `false`, chaque item reçoit `keepDefaultAttributes: false`.
+* Info : applique [Keep default attributes](/executableitems/configurations/item-configuration/item-features#keep-default-attributes) à **chaque** ExecutableItem chargé (`keepDefaultAttributes: true`, `ignoreKeepDefaultAttributesFeature: false`) et sauvegarde leurs fichiers. En 1.21+, ExecutableItems liste dans la console, après chaque chargement, les items qui perdent les dégâts / l'armure de leur matériau sans cette option. Avec `false`, chaque item reçoit `keepDefaultAttributes: false`.
 * Commande : **/ei util-set-keepdefaultattributes-all-ei \{true or false\}**
 * Exemple : `/ei util-set-keepdefaultattributes-all-ei true`
 * Permission : `ei.cmd.util-set-keepdefaultattributes-all-ei`
@@ -264,32 +264,32 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 * Commande : **/ei give \{player\} \{id\} \{Variables:\{var\_id\:value\},Usage\:value\} \{quantity\} \[giveOfflinePlayer]**
   * `player` : nom du joueur qui sera la cible de cette commande
   * `id` : ID de l'ExecutableItem à donner.
-    * Valeurs optionnelles : pour ajouter cette configuration personnalisée, le format ne doit contenir aucun espace. 
-      * `Variables` : vous pouvez choisir une configuration de variables lors de la remise de l'item.
+    * Valeurs optionnelles : pour ajouter cette configuration personnalisée, il ne doit y avoir aucun espace dans le format. 
+      * `Variables` : vous pouvez choisir une configuration de variables à appliquer lors du give de l'item.
         * ✅`{Variables:{a:"1",b:"2",c:"3"}}` # Sans espaces
         * ❌`{Variables:{a : "1",b: "2",c :"3"}}` # Avec des espaces
-      * `Usage:` : vous pouvez choisir une valeur d'usage lors de la remise de l'item
+      * `Usage:` : vous pouvez choisir une valeur d'usage lors du give de l'item
         * ✅`{Usage:5}` # Sans espace
         * ❌`{Usage : 5}` # Avec des espaces
       * `Durability` : vous pouvez décider de la durabilité que l'item perd lorsqu'il est donné à l'utilisateur
         * ✅`{Durability:5}` # Sans espace
         * ❌`{Durability : 5}` # Avec des espaces
   * `quantity` : quantité d'items à donner
-  * `giveOfflinePlayer` : valeur booléenne qui indique si l'item sera donné à un joueur hors ligne ou non. Par défaut, cette valeur est à true.
-* Exemples : (dans tous ces exemples, la commande est exécutée à l'intérieur d'un ExecutableItems afin de résoudre des placeholders tels que %player%, %var\_name% et %usage%)
+  * `giveOfflinePlayer` : valeur booléenne qui définit si l'item sera donné à un joueur hors ligne ou non. Par défaut, cette valeur est à true.
+* Exemples : (dans tous ces exemples, la commande est exécutée depuis un ExecutableItem afin de résoudre des placeholders tels que %player%, %var\_name% et %usage%)
   * `/ei give %player% Genesis_Crystal{Variables:{vibraniun:10,proton:30},Usage:10} 3` 
   * `/ei give %player% SurgeBlade{Variables:{charge:%var_charge%+1},Usage:%usage%-1} 1`
   * `/ei give SsomarPluginsPlayer BoneBlade 1`
   * `/ei give edp445 cupcake{Durability:12} 1`
 * Permission : `ei.cmd.give`
 
-#### Commande give all
+#### Commande giveall
 
 * Commande : **/ei giveall \{id\} \{quantity\} \[world] \[giveOfflinePlayer]**
   * `id` : ID de l'ExecutableItem à donner.
   * `quantity` : quantité d'items à donner
   * `world` : argument optionnel indiquant le monde dans lequel exécuter la commande. Les joueurs qui ne se trouvent pas dans ce monde ne recevront pas l'ExecutableItem.
-  * `giveOfflinePlayer` : valeur booléenne qui indique si l'item sera donné à un joueur hors ligne ou non. Par défaut, cette valeur est à true.
+  * `giveOfflinePlayer` : valeur booléenne qui définit si l'item sera donné à un joueur hors ligne ou non. Par défaut, cette valeur est à true.
 * Permission : `ei.cmd.giveall`
 
 #### Donner un EI dans un slot précis d'un joueur <CustomTag type="premium" />
@@ -297,16 +297,16 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 * Commande : **/ei giveslot \{player\} \{id\} \{Variables:\{var\_id\:value\},Usage\:value\} \{quantity\} \{slot\} \[override true or false]**
   * `player` : nom du joueur qui sera la cible de cette commande
   * `id` : ID de l'ExecutableItem à donner.
-    * Valeurs optionnelles : pour ajouter cette configuration personnalisée, le format ne doit contenir aucun espace. 
-      * `Variables` : vous pouvez choisir une configuration de variables lors de la remise de l'item.
+    * Valeurs optionnelles : pour ajouter cette configuration personnalisée, il ne doit y avoir aucun espace dans le format. 
+      * `Variables` : vous pouvez choisir une configuration de variables à appliquer lors du give de l'item.
         * ✅\{Variables:\{a:"1",b:"2",c:"3"\\}\} # Sans espaces
         * ❌\{Variables:\{a : "1",b: "2",c :"3"\\}\} # Avec des espaces
-      * `Usage` : vous pouvez choisir une valeur d'usage lors de la remise de l'item
+      * `Usage` : vous pouvez choisir une valeur d'usage lors du give de l'item
         * ✅\{Usage:5\} # Sans espace
         * ❌\{Usage : 5\} # Avec des espaces
   * `quantity` : quantité d'items à donner
   * `slot` : slot du joueur dans lequel cet item sera donné.
-  * `override` : valeur booléenne pour écraser le slot s'il contient déjà un item. Dans ce cas, l'item sera déplacé, et si l'inventaire du joueur est plein, il sera jeté au sol.
+  * `override` : valeur booléenne pour remplacer le contenu du slot s'il contient déjà un item. Dans ce cas, l'item présent sera déplacé, et si l'inventaire du joueur est plein, il sera jeté au sol.
 * Exemples : 
   * **`/ei giveslot`**`SsomarPluginsPlayer`**`test{Variables:{x:"Hey",world:"Island"},Usage:50} 1 0`**  
   * **`/ei giveslot`**`SsomarPluginsPlayer`**`rum{Usage:69420,Variables:{tell_me:"why",aint_nothing:"BUT A HEARTBREAK"}} 1 %slot%`**
@@ -314,7 +314,7 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 **Donner à un joueur tous les EI d'un dossier précis**
 
-* Info : commande pour donner un dossier du plugin à un joueur.
+* Info : commande pour donner à un joueur un dossier du plugin.
 * Commande : **/ei givefolder \{player\} \{folder\} \{quantity\}**
   * `player` : nom du joueur qui sera la cible de cette commande
 * Permission : `ei.cmd.givefolder`
@@ -326,12 +326,12 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 * Commande : **/ei drop \{id\} \{quantity\} \{\[world] \[x] \[y] \[z]\}**
   * `id` : ID de l'ExecutableItem à donner.
   * `quantity` : quantité d'items à faire tomber. Par défaut, 1.
-  * location : l'emplacement entier est optionnel. Si vous souhaitez l'ajouter, vous devrez renseigner les arguments suivants :
+  * location : l'emplacement complet est optionnel. Si vous souhaitez l'ajouter, vous devrez renseigner les arguments suivants :
     * `world` : monde dans lequel l'item sera lâché.
     * `x` : coordonnée X où l'item sera lâché.
     * `y` : coordonnée Y où l'item sera lâché.
     * `z` : coordonnée Z où l'item sera lâché.
-* Exemples : (dans tous ces exemples, la commande est exécutée à l'intérieur d'un ExecutableItems afin de résoudre des placeholders tels que %player%, %var\_name% et %usage%)
+* Exemples : (dans tous ces exemples, la commande est exécutée depuis un ExecutableItem afin de résoudre des placeholders tels que %player%, %var\_name% et %usage%)
   * `/ei drop totemshatter 1 %world% %x% %y% %z%`
   * `ei drop nuclearWar{Usage:3,Variables:{niconico:"nii"}} 25 %block_world% %block_x% %block_y% %block_z%`
   * `ei drop cybert1_5{Variables:{eh:5},Usage:5} 1 world 535 74 1329`
@@ -372,7 +372,7 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 #### Rechercher un ExecutableItem sur le serveur
 
-* Info : cette commande vous indique où se trouvent les ExecutableItems ayant l'ID \{id\} sur votre serveur.
+* Info : cette commande vous indique où se trouvent les ExecutableItems d'ID \{id\} sur votre serveur.
 * Commande : **/ei search \{id\} \{searchMode\}**
   * `id` : ID de l'ExecutableItem que vous recherchez
   * `searchMode` : type de recherche
@@ -385,61 +385,61 @@ Il y a aussi différentes couleurs (mais c'est la même idée que \{\} et \[] ) 
 
 #### Obtenir le chemin du fichier d'un ExecutableItem
 
-* Info : cette commande affiche le chemin absolu dans le système de fichiers vers le fichier de configuration d'un ExecutableItem précis. Utile pour les développeurs ou les administrateurs de serveur qui doivent localiser et modifier directement les fichiers d'items.
+* Info : cette commande affiche le chemin absolu dans le système de fichiers du fichier de configuration d'un ExecutableItem précis. Utile pour les développeurs ou les administrateurs de serveur qui ont besoin de localiser et de modifier directement les fichiers des items.
 * Commande : **/ei path \{id\}**
   * `id` : ID de l'ExecutableItem dont vous voulez obtenir le chemin
 * Exemple :
   * `/ei path ExcaliburSword`
-  * Résultat : `[ExecutableItems] The path of ExcaliburSword is /path/to/plugins/ExecutableItems/Items/ExcaliburSword.yml.`
+  * Sortie : `[ExecutableItems] The path of ExcaliburSword is /path/to/plugins/ExecutableItems/Items/ExcaliburSword.yml.`
 * Permission : `ei.cmd.path`
 
-#### Vérifier les informations d'optimisation des events
+#### Vérifier les informations d'optimisation des événements
 
-* Info : cette commande affiche des informations détaillées sur l'optimisation des gestionnaires d'events d'ExecutableItems et des statistiques de performance. Elle indique quels events sont écoutés et fournit des informations sur les items utilisant la reconnaissance personnalisée (ce qui peut impacter les performances). Le résultat est envoyé dans la console du serveur.
+* Info : cette commande affiche des informations détaillées sur l'optimisation des gestionnaires d'événements d'ExecutableItems ainsi que des statistiques de performance. Elle indique quels événements sont écoutés et fournit des informations sur les items utilisant la reconnaissance personnalisée (ce qui peut avoir un impact sur les performances). La sortie est envoyée dans la console du serveur.
 * Commande : **/ei checkevents**
-* Le résultat comprend :
-  * La liste des events optimisés et l'état de leur listener
+* La sortie comprend :
+  * La liste des événements optimisés et l'état de leur listener
   * Le nombre d'ExecutableItems utilisant la reconnaissance personnalisée
   * Des avertissements sur l'impact sur les performances
   * Des recommandations pour de meilleures performances
 * Permission : `ei.cmd.checkevents`
 
 :::info
-Le résultat de cette commande est envoyé dans la **console**, et non au joueur en jeu. Consultez la console de votre serveur pour voir les informations détaillées.
+La sortie de cette commande est envoyée dans la **console**, et non au joueur en jeu. Consultez la console de votre serveur pour voir les informations détaillées.
 :::
 
 :::tip
-Les items avec reconnaissance personnalisée peuvent impacter les performances. La commande vous indiquera combien d'items utilisent cette fonctionnalité. Si vous rencontrez des problèmes de performances, envisagez de réduire le nombre d'items pour lesquels la reconnaissance personnalisée est activée.
+Les items avec reconnaissance personnalisée peuvent avoir un impact sur les performances. La commande vous indiquera combien d'items utilisent cette fonctionnalité. Si vous rencontrez des problèmes de performances, envisagez de réduire le nombre d'items pour lesquels la reconnaissance personnalisée est activée.
 :::
 
 ### Commandes du pack de textures
 
-#### Actualiser le pack de textures d'ExecutableItems
+#### Rafraîchir le pack de textures d'ExecutableItems
 
 * Commande : **/ei refresh-pack**
-* Info : actualise et recharge le pack de textures d'ExecutableItems pour tous les joueurs en ligne. Utile après avoir modifié des textures personnalisées.
+* Info : rafraîchit et recharge le pack de textures d'ExecutableItems pour tous les joueurs en ligne. Utile après avoir modifié des textures personnalisées.
 * Permission : `ei.cmd.refresh-pack`
 
-#### Télécharger le pack de textures d'ExecutableItems par défaut
+#### Télécharger le pack de textures par défaut d'ExecutableItems
 
 * Commande : **/ei download-default-pack**
-* Info : télécharge le pack de textures d'ExecutableItems par défaut depuis le dépôt officiel et le décompresse automatiquement. Si `selfHostPack` est activé dans config.yml, le pack sera automatiquement enregistré et hébergé sur votre serveur. C'est utile pour :
+* Info : télécharge le pack de textures par défaut d'ExecutableItems depuis le dépôt officiel et le décompresse automatiquement. Si `selfHostPack` est activé dans config.yml, le pack sera automatiquement enregistré et hébergé sur votre serveur. C'est utile pour :
   * Configurer le pack de textures pour la première fois
   * Restaurer le pack par défaut après des modifications
-  * Passer à la dernière version du pack par défaut
+  * Mettre à jour vers la dernière version du pack par défaut
 * Prérequis :
   * `selfHostPack: true` doit être défini dans config.yml pour l'hébergement automatique
-  * Le serveur doit avoir une connexion internet pour télécharger le pack
+  * Le serveur doit disposer d'une connexion internet pour télécharger le pack
 * Permission : `ei.cmd.download-default-pack`
 
 :::info
 **Options d'hébergement :**
 - **Auto-hébergement sur votre serveur** : définissez `selfHostPack: true` dans config.yml, le pack sera hébergé directement par le plugin
 - **Hébergement externe** : si vous voulez héberger le pack vous-même (sur un site web, un CDN, etc.), définissez l'URL de téléchargement dans `texturesPackUrl` dans config.yml
-- **Aucun hébergement** : si aucune des deux options n'est activée, le pack sera téléchargé et décompressé localement, mais pas distribué aux joueurs
+- **Aucun hébergement** : si aucune des deux options n'est activée, le pack sera téléchargé et décompressé en local mais ne sera pas distribué aux joueurs
 :::
 
-### Custom Triggers
+### Custom triggers
 
 * Info : ExecutableItems dispose de commandes pour exécuter des Custom Triggers. Si vous voulez savoir ce qu'ils sont et comment les utiliser, consultez les informations ici : [Custom triggers](/tools-for-all-plugins-score/custom-triggers) 
 

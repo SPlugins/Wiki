@@ -1,16 +1,16 @@
 ---
 description: >-
   Pelajari semua perintah dan izin plugin ExecutableItems: izin item, bypass
-  cooldown, perintah give, drop, modifikasi, dan paket tekstur.
-source_hash: 30fd8157fcb56ff1
-translated_at: '2026-11-13T17:48:20.774Z'
+  cooldown, perintah give, drop, modifikasi, reload, dan banyak lagi.
+source_hash: d4c9c98cad31be22
+translated_at: '2026-12-04T21:36:35.889Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import CustomTag from '@site/src/components/CustomTag';
 
 # ⌨️ Perintah & Izin
 
-Di halaman ini Anda akan mempelajari perintah dan izin dari plugin ExecutableItems.
+Di halaman ini Anda akan mempelajari perintah dan izin plugin ExecutableItems.
 
 Fitur premium ditandai dengan tag:  <CustomTag type="premium" />
 
@@ -19,7 +19,7 @@ Fitur premium ditandai dengan tag:  <CustomTag type="premium" />
 **TIP untuk pemula:**
 
 :::info
-Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin seperti [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/). Setelah Anda memiliki plugin izin, Anda hanya perlu memberikan izin **`ei.item.*`**. Untuk Luckperms, perintahnya adalah **`/lp group default permission set ei.item.* true`**
+Untuk memberikan izin semua item, saya sarankan Anda mengunduh plugin izin seperti [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/). Setelah Anda memiliki plugin izin, Anda hanya perlu memberikan izin **`ei.item.*`**. Untuk Luckperms, perintahnya adalah  **`/lp group default permission set ei.item.* true`**
 :::
 
 #### Izin item
@@ -33,7 +33,7 @@ Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin se
 #### Izin bypass cooldown
 
 * Info: Izin bagi pemain agar tidak terkena cooldown saat menggunakan sebuah ExecutableItems. 
-  * Saat melakukan pengujian, Anda harus menguji tanpa op/operator/admin.
+  * Saat menguji, Anda harus menguji tanpa op/operator/admin.
   * Izin untuk bypass ID ExecutableItems tertentu: `ei.nocd.{id}`
   * Izin untuk bypass semua ExecutableItems: `ei.nocd.*`
 * Contoh: `ei.nocd.test`
@@ -41,29 +41,29 @@ Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin se
 #### Semua izin
 
 * Info: Izin yang memberikan semua izin untuk ExecutableItems.
-  * Hati-hati! Izin ini memberikan benar-benar semua izin, termasuk izin administrator.
+  * Hati-hati! Izin ini memberikan secara harfiah setiap izin, termasuk izin administrator.
   * Izin: `ei.*`
 * Jika Anda ingin memberikan izin tertentu, teruslah membaca di bawah, setiap perintah akan dijelaskan beserta izinnya masing-masing.
 
-#### Izin semua perintah
+#### Semua izin perintah
 
-* Info: Izin yang memberikan izin semua perintah untuk ExecutableItems.
+* Info: Izin yang memberikan semua izin perintah untuk ExecutableItems.
   * Izin: `ei.cmds`
 * Jika Anda ingin memberikan izin tertentu, teruslah membaca di bawah, setiap perintah akan dijelaskan beserta izinnya masing-masing.
 
 ## Perintah
 
-Di sini Anda akan mempelajari perintah-perintah ExecutableItems. Ada beberapa kata yang akan diulang dalam penjelasan, yaitu:
+Di sini Anda akan mempelajari perintah ExecutableItems. Ada beberapa kata yang akan berulang dalam penjelasan, yaitu:
 
-* SsomarPluginsItem: Ini adalah ID sebuah ExecutableItem yang telah dibuat, misalnya bisa berupa "Excalibur", "SuperPickaxe", "turtle", "12345", yaitu nama yang kita tentukan.
-* SsomarPluginsPlayer: Ini adalah nama seorang pemain, misalnya "Vayk\_", "Ssomar", "Special70", "Tidal\_Flame", itu juga merupakan nama pemain.
+* SsomarPluginsItem: ID dari sebuah ExecutableItem yang telah dibuat, misalnya bisa berupa "Excalibur", "SuperPickaxe", "turtle", "12345", nama ini kita tentukan sendiri.
+* SsomarPluginsPlayer: Nama seorang pemain, misalnya "Vayk\_", "Ssomar", "Special70", "Tidal\_Flame", nama seperti ini juga ada.
 
-Format perintah akan memiliki simbol-simbol yang berbeda:
+Format perintah akan memiliki simbol yang berbeda:
 
-* \{\} : Jika sebuah argumen diapit oleh \{\}, berarti argumen tersebut wajib untuk menjalankan perintah.
-* \[] : Jika sebuah argumen diapit oleh \[], berarti argumen tersebut opsional untuk menjalankan perintah.
+* \{\} : Jika sebuah argumen diapit \{\}, berarti argumen tersebut wajib untuk menjalankan perintah.
+* \[] : Jika sebuah argumen diapit \[], berarti argumen tersebut opsional untuk menjalankan perintah.
 
-Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti \{\} dan \[] ):
+Juga akan ada warna yang berbeda (tetapi gagasannya sama dengan \{\} dan \[] ):
 
 * Biru: Wajib
 * Oranye: Opsional
@@ -78,18 +78,18 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 * Contoh: `/ei create SsomarPluginsItem`
 * Izin: `ei.cmd.create`
 
-#### Membuat ExecutableItem baru dari blok yang diarahkan
+#### Membuat ExecutableItem baru dari blok yang dibidik
 
-* Perintah: /ei create-from\_block \{id\}
+* Perintah: /ei create-from-block \{id\}
   * `id`: ID dari ExecutableItem.
-* Contoh: `/ei create-from_block SsomarPluginsItem`
+* Contoh: `/ei create-from-block SsomarPluginsItem`
 * Izin: `ei.cmd.create-from-block`
 
 #### Membuka editor / menu
 
 * Perintah: **/ei editor** atau **/ei show**
 * Izin: `ei.cmd.editor` atau `ei.cmd.show`
-* Dalam daftar, ikon setiap item menampilkan pratinjau display name, lore, enchantment, dan atribut item tersebut. Fitur ini dapat dinonaktifkan dengan [editorIconPreview](/tools-for-all-plugins-score/score/general-config#editoriconpreview) di config SCore.
+* Dalam daftar, ikon setiap item menampilkan pratinjau nama tampilan, lore, enchantment, dan atributnya. Fitur ini dapat dinonaktifkan dengan [editorIconPreview](/tools-for-all-plugins-score/score/general-config#editoriconpreview) di config SCore.
 
 #### Memuat ulang plugin
 
@@ -108,7 +108,7 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 * Perintah: **/ei reload folder\:Name\_Of\_My\_Folder**
 * Izin: `ei.cmd.reload`
 
-#### Membuat ulang config item default
+#### Membuat ulang config item bawaan
 
 * Perintah: **/ei default\_items**
 * Izin: `ei.cmd.default_items`
@@ -134,10 +134,10 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
     * Anda dapat menggunakan nama pemain untuk menargetkan seorang pemain
     * Anda dapat menggunakan UUID untuk menargetkan sebuah entitas.
   * `optional_target`
-    * ALL: Mereset perintah tertunda, cooldown, dan actionbar milik pemain.
+    * ALL: Mereset perintah tertunda, cooldown, dan actionbar pemain.
     * DELAYED\_COMMANDS: Mereset semua perintah tertunda yang disebabkan oleh DELAY dan DELAYTICK.
-    * COOLDOWNS: Mereset semua cooldown pemain pada semua item.
-    * ACTIONBARS: Mereset semua actionbar pemain dari perintah kustom ACTIONBAR.
+    * COOLDOWNS: Mereset semua cooldown pemain di seluruh item.
+    * ACTIONBARS - Mereset semua actionbar pemain dari perintah kustom ACTIONBAR.
 * Contoh: `/ei clear SsomarPluginsPlayer COOLDOWNS`
 * Izin: `ei.cmd.clear`
 
@@ -150,7 +150,7 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 #### Memeriksa ExecutableItem yang ada di tangan utama Anda
 
 * Perintah: **/ei inspect**
-  * Untuk menggunakan perintah ini, ExecutableItem harus mengaktifkan fitur penyimpanan info item. [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info)
+  * Agar dapat menggunakan perintah ini, ExecutableItem harus mengaktifkan fitur penyimpanan info item. [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info)
   * Output:
     * Usage
     * Owner UUID
@@ -162,24 +162,24 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 #### Menghapus pemilik dari EI yang ada di tangan Anda
 
 * Perintah: **/ei unowned**
-  * Agar kepemilikan sebuah item dapat dihapus, item tersebut harus sudah memiliki pemilik sebelumnya. Untuk itu, fitur [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info) harus diaktifkan pada ExecutableItem tersebut
-  * Setelah menjalankan perintah ini, pemain berikutnya yang berinteraksi dengan item ini akan menjadi pemilik baru. (Ia tidak boleh berstatus operator/op/admin)
+  * Agar sebuah item dapat dihapus kepemilikannya, item tersebut harus sudah memiliki pemilik sebelumnya. Untuk itu, fitur [Store item info](/executableitems/configurations/item-configuration/item-features#store-item-info) harus diaktifkan pada ExecutableItem tersebut.
+  * Setelah menjalankan perintah ini, pemain berikutnya yang berinteraksi dengan item ini akan menjadi pemilik berikutnya. (Ia tidak boleh berstatus operator/op/admin)
 * Izin: `ei.cmd.unowned`
 
 #### Mengambil EI dari inventaris pemain
 
 * Perintah: **/ei take \{player\} \{id\} \{quantity\}**
   * `player`: Nama pemain yang itemnya akan diambil
-  * `id`: Id dari ExecutableItems
+  * `id`: ID dari ExecutableItems
   * `quantity`: Nilai bilangan bulat dari jumlah yang akan dihapus
 * Contoh: `/ei take SsomarPluginsPlayer SsomarPluginsItem 1`
 * Izin: `ei.cmd.take`
 
-#### Menyegarkan ExecutableItem milik pemain Anda dengan versi config terakhirnya
+#### Menyegarkan ExecutableItem milik para pemain dengan versi config terakhirnya
 
-* Info: Perintah ini menyegarkan ExecutableItemID ke versi terakhirnya pada config-nya. Artinya, jika seorang pemain memiliki ExecutableItem dengan versi lama, misalnya dengan atribut GENERIC\_ARMOR bernilai 10, lalu Anda mengubah nilai atribut tersebut pada config ExecutableItem, perubahan itu tidak akan diperbarui di sisi pemain. Untuk memungkinkan pembaruan ini, Anda dapat menggunakan perintah ini agar item disegarkan dan pemain akan memiliki nilai baru yang sudah diperbarui, bukan 10.
+* Info: Perintah ini menyegarkan ExecutableItemID ke versi terakhir pada config-nya. Artinya, jika seorang pemain memiliki ExecutableItem versi lama, misalnya dengan atribut GENERIC\_ARMOR bernilai 10, lalu Anda mengubah nilai atribut tersebut pada config ExecutableItem, nilai itu tidak akan diperbarui di sisi pemain. Untuk memungkinkan pembaruan ini, Anda dapat menggunakan perintah ini sehingga item disegarkan dan pemain akan memiliki nilai baru yang telah diperbarui sebagai ganti 10.
   * Agar proses penyegaran ini berjalan, ExecutableItem yang dipilih harus berada di inventaris pemain, jika tidak maka tidak akan disegarkan
-  * Sebagai tip, cara lain untuk melakukan penyegaran ini adalah dengan menggunakan [Auto update item](/executableitems/configurations/activator-configuration/activators-features#auto-update-item)
+  * Sebagai tips, cara lain untuk melakukan penyegaran ini adalah menggunakan [Auto update item](/executableitems/configurations/activator-configuration/activators-features#auto-update-item)
 * Perintah: **/ei refresh \{player\} \{ExecutableItemID\}** **\{resetUsage\} \{resetDurability\}**
   * `player`: Nama pemain tertentu atau "all" untuk menargetkan semua pemain yang online.
   * `ExecutableItemID`: Nama ExecutableItem tertentu atau "all" untuk menargetkan semua ExecutableItems yang telah dibuat.
@@ -222,36 +222,36 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 #### **Mengubah pemilik ExecutableItem yang ada di tangan Anda**
 
 * Perintah: **/ei set\_owner** **\{player\}**
-  * `player`: Nama pemain yang ditetapkan sebagai target perintah ini
-    * Perintah ini berfungsi dengan pemain offline.
+  * `player`: Nama pemain yang akan ditetapkan sebagai target perintah ini
+    * Perintah ini berfungsi untuk pemain offline.
 * Izin: `ei.cmd.set_owner`
 
 #### Mengaktifkan mode debug
 
-* Info: Mode di mana setiap aktivator mencetak berbagai pesan kepada pengguna untuk mengetahui status aktivator dan mengapa aktivator tidak berfungsi atau bagaimana ia diaktifkan.
+* Info: Mode di mana setiap aktivator mencetak berbagai pesan kepada pengguna untuk mengetahui status aktivator dan alasan mengapa aktivator tidak berfungsi atau bagaimana ia diaktifkan.
 * Perintah: **/ei debug**
 * Izin: `ei.cmd.debug`
 
-#### Menampilkan daftar set dan apa yang dikenakan pemain <CustomTag type="premium" />
+#### Menampilkan daftar set dan apa yang dikenakan seorang pemain <CustomTag type="premium" />
 
-* Info: Menampilkan daftar [sets](/executableitems/configurations/sets-configuration) yang dimuat (`plugins/ExecutableItems/sets`). Dengan menyebutkan pemain: bagian set yang dikenakan dan tier aktif untuk setiap set.
+* Info: Menampilkan daftar [sets](/executableitems/configurations/sets-configuration) yang dimuat (`plugins/ExecutableItems/sets`). Dengan menyertakan pemain: bagian yang dikenakan dan tier aktif untuk setiap set.
 * Perintah: **/ei sets** **[player]**
 * Izin: `ei.cmd.sets`
 
 #### Memicu satu aktivator (untuk menguji sebuah item)
 
-* Info: Menjalankan satu aktivator dari sebuah ExecutableItem yang dibawa pemain, tanpa melakukan gerakannya (klik, pukul, lompat...). Berguna untuk menguji sebuah config. Hal lainnya berfungsi seperti biasa: slot terperinci, kondisi, cooldown, usage, dan perintah. Item dicari di slot yang diberikan, jika tidak ada maka di tangan utama, tangan kedua, armor, lalu seluruh inventaris.
+* Info: Menjalankan satu aktivator dari sebuah ExecutableItem yang dibawa pemain, tanpa melakukan gerakan (klik, pukul, lompat...). Berguna untuk menguji sebuah config. Hal lainnya berfungsi seperti biasa: slot terperinci, kondisi, cooldown, usage, dan perintah. Item dicari di slot yang diberikan, jika tidak ada maka di tangan utama, tangan kedua, armor, lalu seluruh inventaris.
 * Perintah: **/ei trigger \{player\} \{item id\} \{activator id\}** **[slot:N] [target:nearest|\{player\}|\{uuid\}] [block:x,y,z] [click:left|right] [input:JUMP_PRESS...]**
-  * `target`: entitas atau pemain bagi aktivator yang memiliki target (pukul, klik pada entitas...). Secara default, yang sedang dilihat pemain.
-  * `block`: blok bagi aktivator yang memiliki blok target. Secara default, blok yang sedang dilihat pemain.
+  * `target`: entitas atau pemain untuk aktivator yang memiliki target (pukul, klik pada entitas...). Secara default, yang dilihat oleh pemain.
+  * `block`: blok untuk aktivator yang memiliki blok target. Secara default, blok yang dilihat oleh pemain.
   * `click`: untuk aktivator dengan klik terperinci. Secara default `right` (`left` untuk `PLAYER_LEFT_CLICK`).
   * `input`: wajib untuk `PLAYER_INPUT`.
-* Tip: jika tidak terjadi apa-apa, jalankan **/ei debug** untuk melihat pemeriksaan mana yang menghentikan aktivator.
+* Tips: jika tidak terjadi apa-apa, jalankan **/ei debug** untuk melihat pemeriksaan mana yang menghentikan aktivator.
 * Izin: `ei.cmd.trigger`
 
-#### Membuat semua ExecutableItems mempertahankan atribut default dari material-nya
+#### Membuat semua ExecutableItems mempertahankan atribut bawaan dari materialnya
 
-* Info: Menetapkan [Keep default attributes](/executableitems/configurations/item-configuration/item-features#keep-default-attributes) pada **setiap** ExecutableItem yang dimuat (`keepDefaultAttributes: true`, `ignoreKeepDefaultAttributesFeature: false`) dan menyimpan file-nya. Pada 1.21+, setelah setiap pemuatan, ExecutableItems menampilkan di konsol daftar item yang kehilangan damage / armor dari material-nya tanpa pengaturan ini. Dengan `false`, setiap item mendapatkan `keepDefaultAttributes: false`.
+* Info: Menetapkan [Keep default attributes](/executableitems/configurations/item-configuration/item-features#keep-default-attributes) pada **setiap** ExecutableItem yang dimuat (`keepDefaultAttributes: true`, `ignoreKeepDefaultAttributesFeature: false`) dan menyimpan file-nya. Pada 1.21+, ExecutableItems mencantumkan di konsol setelah setiap pemuatan item yang kehilangan damage / armor dari materialnya tanpa pengaturan ini. Dengan `false`, setiap item mendapatkan `keepDefaultAttributes: false`.
 * Perintah: **/ei util-set-keepdefaultattributes-all-ei \{true or false\}**
 * Contoh: `/ei util-set-keepdefaultattributes-all-ei true`
 * Izin: `ei.cmd.util-set-keepdefaultattributes-all-ei`
@@ -260,18 +260,18 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 
 #### Perintah give
 
-* Info: Perintah untuk memberikan ExecutableItem kepada pemain di slot pertama yang tersedia.
+* Info: Perintah untuk memberikan sebuah ExecutableItem kepada pemain di slot pertama yang tersedia.
 * Perintah: **/ei give \{player\} \{id\} \{Variables:\{var\_id\:value\},Usage\:value\} \{quantity\} \[giveOfflinePlayer]**
   * `player`: Nama pemain yang akan menjadi target perintah ini
-  * `id`: Id dari ExecutableItem yang akan diberikan.
-    * Nilai opsional: Agar pengaturan kustom ini dapat ditambahkan, tidak boleh ada spasi/white space pada formatnya. 
-      * `Variables`: Anda dapat memilih pengaturan variabel saat memberikan item.
+  * `id`: ID dari ExecutableItem yang akan diberikan.
+    * Nilai opsional: Untuk menambahkan pengaturan kustom ini, tidak boleh ada spasi/spasi kosong dalam formatnya. 
+      * `Variables`: Anda dapat memilih sekumpulan variabel saat memberikan item.
         * ✅`{Variables:{a:"1",b:"2",c:"3"}}` # Tanpa spasi
         * ❌`{Variables:{a : "1",b: "2",c :"3"}}` # Menggunakan spasi
-      * `Usage:` Anda dapat memilih nilai usage saat memberikan item
+      * `Usage:` Anda dapat memilih nilai untuk usage saat memberikan item
         * ✅`{Usage:5}` # Tanpa spasi
         * ❌`{Usage : 5}` # Menggunakan spasi
-      * `Durability`: Anda dapat menentukan seberapa besar durability yang hilang dari item saat item diberikan kepada pengguna
+      * `Durability`: Anda dapat menentukan berapa banyak durability yang hilang dari item saat item diberikan kepada pengguna
         * ✅`{Durability:5}` # Tanpa spasi
         * ❌`{Durability : 5}` # Menggunakan spasi
   * `quantity`: Jumlah item yang akan diberikan
@@ -283,25 +283,25 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
   * `/ei give edp445 cupcake{Durability:12} 1`
 * Izin: `ei.cmd.give`
 
-#### Perintah Give All
+#### Perintah give all
 
 * Perintah: **/ei giveall \{id\} \{quantity\} \[world] \[giveOfflinePlayer]**
-  * `id`: Id dari ExecutableItem yang akan diberikan.
+  * `id`: ID dari ExecutableItem yang akan diberikan.
   * `quantity`: Jumlah item yang akan diberikan
-  * `world`: Argumen opsional berupa world untuk menjalankan perintah. Dengan ini, pemain yang tidak berada di world tersebut tidak akan diberi ExecutableItem.
+  * `world`: Argumen opsional berupa dunia tempat perintah dijalankan. Dengan ini, pemain yang tidak berada di dunia tersebut tidak akan diberi ExecutableItem.
   * `giveOfflinePlayer`: Nilai boolean untuk menentukan apakah item akan diberikan kepada pemain offline atau tidak. Secara default nilai ini adalah true.
 * Izin: `ei.cmd.giveall`
 
-#### Memberikan sebuah EI di slot tertentu milik pemain <CustomTag type="premium" />
+#### Memberikan sebuah EI di slot tertentu milik seorang pemain <CustomTag type="premium" />
 
 * Perintah: **/ei giveslot \{player\} \{id\} \{Variables:\{var\_id\:value\},Usage\:value\} \{quantity\} \{slot\} \[override true or false]**
   * `player`: Nama pemain yang akan menjadi target perintah ini
-  * `id`: Id dari ExecutableItem yang akan diberikan.
-    * Nilai opsional: Agar pengaturan kustom ini dapat ditambahkan, tidak boleh ada spasi/white space pada formatnya. 
-      * `Variables`: Anda dapat memilih pengaturan variabel saat memberikan item.
+  * `id`: ID dari ExecutableItem yang akan diberikan.
+    * Nilai opsional: Untuk menambahkan pengaturan kustom ini, tidak boleh ada spasi/spasi kosong dalam formatnya. 
+      * `Variables`: Anda dapat memilih sekumpulan variabel saat memberikan item.
         * ✅\{Variables:\{a:"1",b:"2",c:"3"\\}\} # Tanpa spasi
         * ❌\{Variables:\{a : "1",b: "2",c :"3"\\}\} # Menggunakan spasi
-      * `Usage`: Anda dapat memilih nilai usage saat memberikan item
+      * `Usage`: Anda dapat memilih nilai untuk usage saat memberikan item
         * ✅\{Usage:5\} # Tanpa spasi
         * ❌\{Usage : 5\} # Menggunakan spasi
   * `quantity`: Jumlah item yang akan diberikan
@@ -312,22 +312,22 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
   * **`/ei giveslot`**`SsomarPluginsPlayer`**`rum{Usage:69420,Variables:{tell_me:"why",aint_nothing:"BUT A HEARTBREAK"}} 1 %slot%`**
 * Izin: `ei.cmd.giveslot`
 
-**Memberikan setiap EI dalam folder tertentu kepada pemain**
+**Memberikan setiap EI dalam folder tertentu kepada seorang pemain**
 
-* Info: Perintah untuk memberikan sebuah folder dari plugin kepada pemain.
+* Info: Perintah untuk memberikan sebuah folder plugin kepada seorang pemain.
 * Perintah: **/ei givefolder \{player\} \{folder\} \{quantity\}**
   * `player`: Nama pemain yang akan menjadi target perintah ini
 * Izin: `ei.cmd.givefolder`
 
 ### Perintah drop
 
-#### Menjatuhkan sebuah EI di lokasi / posisi tertentu 
+#### Menjatuhkan sebuah EI pada lokasi / posisi tertentu 
 
 * Perintah: **/ei drop \{id\} \{quantity\} \{\[world] \[x] \[y] \[z]\}**
-  * `id`: Id dari ExecutableItem yang akan diberikan.
-  * `quantity`: Jumlah item yang akan dijatuhkan. Secara default adalah 1.
-  * location: Seluruh lokasi bersifat opsional. Jika Anda ingin menambahkannya, Anda perlu mengisi argumen berikut:
-    * `world`: World tempat item akan dijatuhkan.
+  * `id`: ID dari ExecutableItem yang akan diberikan.
+  * `quantity`: Jumlah item yang akan dijatuhkan. Secara default 1.
+  * location: Seluruh lokasi bersifat opsional, jika Anda ingin menambahkannya maka Anda perlu mengisi argumen berikut:
+    * `world`: Dunia tempat item akan dijatuhkan.
     * `x`: Koordinat X tempat item akan dijatuhkan.
     * `y`: Koordinat Y tempat item akan dijatuhkan.
     * `z`: Koordinat Z tempat item akan dijatuhkan.
@@ -346,7 +346,7 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
   * Di konsol: **/ei console-modification \{set or modification\} usage \{player\} \{slot\} \{value\}**
   * Parameter:
     * `set or modification`
-      * set: Menetapkan \{value\} yang baru dan menggantikan yang lama
+      * set: Menetapkan \{value\} baru dan menggantikan nilai lama
       * modification: Berguna untuk menambahkan modifikasi, menaikkan atau menurunkan nilai asli sebesar \{value\}
     * `player`: Nama pemain yang akan menjadi target perintah ini
     * `slot`: Slot pemain tempat item ini akan diberikan.
@@ -361,7 +361,7 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
   * Di konsol: **/ei console-modification \{set or modification\} variable \{player\} \{slot\} \{variableName\} \{value\}**
   * Parameter:
     * `set or modification`
-      * set: Menetapkan \{value\} yang baru dan menggantikan yang lama
+      * set: Menetapkan \{value\} baru dan menggantikan nilai lama
       * modification: Berguna untuk menambahkan modifikasi, menaikkan atau menurunkan nilai asli sebesar \{value\}
     * `player`: Nama pemain yang akan menjadi target perintah ini
     * `slot`: Slot pemain tempat item ini akan diberikan.
@@ -372,13 +372,13 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 
 #### Mencari sebuah ExecutableItem di server
 
-* Info: Perintah ini memberi Anda informasi tentang di mana saja ExecutableItems dengan id \{id\} berada di server Anda.
+* Info: Perintah ini memberi Anda informasi tentang di mana ExecutableItems dengan id \{id\} berada di server Anda.
 * Perintah: **/ei search \{id\} \{searchMode\}**
-  * `id`: Id dari ExecutableItem yang Anda cari
+  * `id`: ID dari ExecutableItem yang Anda cari
   * `searchMode`: Jenis pencarian
     * players: Mencari ExecutableItem di semua inventaris pemain yang **online**.
     * containers: Mencari ExecutableItem di semua container yang **dimuat**.
-    * all: Mencari menggunakan kedua metode.
+    * all: Mencari dengan kedua metode.
 * Contoh:
   * `/ei search EternalSword all`
 * Izin: `ei.cmd.search`
@@ -387,7 +387,7 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 
 * Info: Perintah ini menampilkan path absolut sistem file menuju file konfigurasi dari sebuah ExecutableItem tertentu. Berguna bagi developer atau administrator server yang perlu menemukan dan mengedit file item secara langsung.
 * Perintah: **/ei path \{id\}**
-  * `id`: Id dari ExecutableItem yang ingin Anda ketahui path-nya
+  * `id`: ID dari ExecutableItem yang path-nya ingin Anda dapatkan
 * Contoh:
   * `/ei path ExcaliburSword`
   * Output: `[ExecutableItems] The path of ExcaliburSword is /path/to/plugins/ExecutableItems/Items/ExcaliburSword.yml.`
@@ -395,11 +395,11 @@ Selain itu juga akan ada warna yang berbeda (tetapi dengan ide yang sama seperti
 
 #### Memeriksa informasi optimasi event
 
-* Info: Perintah ini menampilkan informasi terperinci tentang optimasi event handler ExecutableItems dan statistik performanya. Perintah ini menunjukkan event mana yang sedang didengarkan dan memberikan informasi tentang item yang menggunakan custom recognition (yang dapat memengaruhi performa). Outputnya dikirim ke konsol server.
+* Info: Perintah ini menampilkan informasi terperinci tentang optimasi event handler ExecutableItems dan statistik performanya. Perintah ini menunjukkan event mana yang sedang didengarkan dan memberikan informasi tentang item yang menggunakan pengenalan kustom (yang dapat memengaruhi performa). Output dikirim ke konsol server.
 * Perintah: **/ei checkevents**
 * Output mencakup:
-  * Daftar event yang dioptimalkan beserta status listener-nya
-  * Jumlah ExecutableItems yang menggunakan custom recognition
+  * Daftar event yang dioptimalkan dan status listener-nya
+  * Jumlah ExecutableItems yang menggunakan pengenalan kustom
   * Peringatan dampak performa
   * Rekomendasi untuk performa yang lebih baik
 * Izin: `ei.cmd.checkevents`
@@ -409,49 +409,49 @@ Output perintah ini dikirim ke **konsol**, bukan ke pemain di dalam game. Periks
 :::
 
 :::tip
-Item dengan custom recognition dapat memengaruhi performa. Perintah ini akan menunjukkan berapa banyak item yang menggunakan fitur ini. Jika Anda mengalami masalah performa, pertimbangkan untuk mengurangi jumlah item yang mengaktifkan custom recognition.
+Item dengan pengenalan kustom dapat memengaruhi performa. Perintah ini akan menunjukkan berapa banyak item yang menggunakan fitur ini. Jika Anda mengalami masalah performa, pertimbangkan untuk mengurangi jumlah item yang mengaktifkan pengenalan kustom.
 :::
 
 ### Perintah Paket Tekstur
 
-#### Menyegarkan Paket Tekstur ExecutableItems
+#### Refresh Paket Tekstur ExecutableItems
 
 * Perintah: **/ei refresh-pack**
 * Info: Menyegarkan dan memuat ulang paket tekstur ExecutableItems untuk semua pemain yang online. Berguna setelah melakukan perubahan pada tekstur kustom.
 * Izin: `ei.cmd.refresh-pack`
 
-#### Mengunduh Paket Tekstur ExecutableItems Default
+#### Mengunduh Paket Tekstur ExecutableItems Bawaan
 
 * Perintah: **/ei download-default-pack**
-* Info: Mengunduh paket tekstur ExecutableItems default dari repositori resmi dan mengekstraknya secara otomatis. Jika `selfHostPack` diaktifkan di config.yml, pack akan didaftarkan dan di-host secara otomatis di server Anda. Ini berguna untuk:
-  * Menyiapkan paket tekstur untuk pertama kalinya
-  * Memulihkan pack default setelah dimodifikasi
-  * Memperbarui ke versi pack default terbaru
+* Info: Mengunduh paket tekstur ExecutableItems bawaan dari repositori resmi dan secara otomatis mengekstraknya. Jika `selfHostPack` diaktifkan di config.yml, pack akan didaftarkan dan di-host secara otomatis di server Anda. Ini berguna untuk:
+  * Menyiapkan paket tekstur untuk pertama kali
+  * Memulihkan pack bawaan setelah modifikasi
+  * Memperbarui ke versi pack bawaan terbaru
 * Persyaratan:
-  * `selfHostPack: true` harus ditetapkan di config.yml untuk hosting otomatis
+  * `selfHostPack: true` harus diatur di config.yml untuk hosting otomatis
   * Server harus memiliki koneksi internet untuk mengunduh pack
 * Izin: `ei.cmd.download-default-pack`
 
 :::info
 **Opsi Hosting:**
-- **Self-hosting di server Anda**: Tetapkan `selfHostPack: true` di config.yml, pack akan di-host langsung oleh plugin
-- **Hosting eksternal**: Jika Anda ingin meng-host pack sendiri (di situs web, CDN, dll.), tetapkan URL unduhan di `texturesPackUrl` pada config.yml
-- **Tanpa hosting**: Jika tidak ada opsi yang diaktifkan, pack akan diunduh dan diekstrak secara lokal tetapi tidak didistribusikan kepada pemain
+- **Self-hosting di server Anda**: Atur `selfHostPack: true` di config.yml - pack akan di-host langsung oleh plugin
+- **Hosting eksternal**: Jika Anda ingin meng-host pack sendiri (di situs web, CDN, dll.), atur URL unduhan di `texturesPackUrl` pada config.yml
+- **Tanpa hosting**: Jika kedua opsi tidak diaktifkan, pack akan diunduh dan diekstrak secara lokal tetapi tidak didistribusikan ke pemain
 :::
 
 ### Custom triggers
 
-* Info: ExecutableItems memiliki perintah untuk menjalankan custom triggers. Jika ingin tahu apa itu dan cara menggunakannya, lihat info di sini [Custom triggers](/tools-for-all-plugins-score/custom-triggers) 
+* Info: ExecutableItems memiliki perintah untuk menjalankan custom triggers. Jika Anda ingin tahu apa itu dan cara menggunakannya, lihat info di sini [Custom triggers](/tools-for-all-plugins-score/custom-triggers) 
 
 ### WorldGuard
 
-* Anda dapat menggunakan flag worldguard untuk mengaktifkan/menonaktifkan semua aktivator ei
+* Anda dapat menggunakan flag worldguard untuk mengaktifkan/menonaktifkan semua aktivator EI
 ```
 /rg flag <region> ei-activators deny # disables ALL EI activators in the region
 /rg flag <region> ei-activators allow # re-enables them (this is the default)
 ```
 
-* Pesan error dapat dikonfigurasi di /ExecutableItems/locale/locale_EN.yml, contohnya
+* Pesan error dapat dikonfigurasi di /ExecutableItems/locale/locale_EN.yml, misalnya
 ```yml
 disableRegion: '&8[&4Executable&7Items&8] &cYou cant use &e%item%&c in this region!'
 ```

@@ -1,9 +1,9 @@
 ---
 description: >-
-  Alle Befehle und Berechtigungen von ExecutableBlocks im Überblick: Blöcke
-  erstellen, platzieren, geben, neu laden und per Berechtigung steuern.
-source_hash: 653dceef09a76278
-translated_at: '2026-11-13T17:22:59.715Z'
+  Befehle und Berechtigungen von ExecutableBlocks: Platzieren, Entfernen,
+  Neuladen, WorldEdit-Befehle und Custom Trigger für platzierte Blöcke.
+source_hash: 7d1dcd9970642cdc
+translated_at: '2026-12-04T21:31:37.840Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 # ⌨️ Befehle & Berechtigungen
@@ -13,7 +13,7 @@ translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 **TIPP für Anfänger:**
 
 :::info
-Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berechtigungs-Plugin wie [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/) herunterzuladen. Sobald du ein Berechtigungs-Plugin hast, musst du nur die Berechtigung **`eb.block.*`** vergeben. Bei Luckperms lautet der Befehl **`/lp group default permission set eb.block.* true`**
+Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berechtigungs-Plugin wie [**LuckPerms**](https://www.spigotmc.org/resources/luckperms.28140/) herunterzuladen. Sobald du ein Berechtigungs-Plugin hast, musst du nur die Berechtigung **`eb.block.*`** vergeben, bei LuckPerms lautet der Befehl **`/lp group default permission set eb.block.* true`**
 :::
 
 #### Block-Berechtigung
@@ -21,7 +21,7 @@ Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berecht
 * Berechtigung: `eb.block.{id}`
 * Negative Berechtigung: `-eb.block.{id}` 
 * Beispiel: `eb.block.Test`
-* Berechtigung für alle Items: `eb.block.*` 
+* Berechtigung für alle Items vergeben: `eb.block.*` 
 
 #### Alle Berechtigungen von EB vergeben
 
@@ -30,12 +30,13 @@ Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berecht
 #### Alle Befehlsberechtigungen von EB vergeben
 
 * Berechtigung: `eb.cmds`
+* Ein einzelner Befehl: `eb.cmd.{command}`, mit dem Unterbefehl so, wie er eingegeben wird (zum Beispiel `eb.cmd.show-placed` oder `eb.cmd.delete`).
 
 #### Berechtigung zum Umgehen des Cooldowns
 
 * Berechtigung: `eb.nocd.{id}` `eb.nocd.*`
-* Beschreibung: Vergib diese benutzerdefinierte Berechtigung, um den Cooldown für deine VIP-Spieler zu deaktivieren
-* (Teste unbedingt ohne OP-Status)
+* Beschreibung: Vergib diese Custom-Berechtigung, um den Cooldown für deine VIP-Spieler zu deaktivieren
+* (Teste unbedingt, ohne OP zu sein)
 
 **Limit für EB**
 
@@ -53,14 +54,18 @@ Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berecht
 
 * Befehl: **/eb create \{id\}**
 * Tipp: 
-  * Wenn du **das Item/den Block eines anderen Plugins** oder einen benutzerdefinierten Vanilla-Block (Banner, Custom Block, ...) kopieren möchtest, musst du mein anderes Plugin ExecutableItems installieren, **/ei create \{id\}** eingeben und dann dein ExecutableItem in ExecutableBlocks importieren.
+  * Wenn du **das Item/den Block eines anderen Plugins kopieren** möchtest oder einen benutzerdefinierten Vanilla-Block (Banner, Custom-Block, ...), musst du mein anderes Plugin ExecutableItems installieren, **/ei create \{id\}** eingeben und anschließend dein ExecutableItem in ExecutableBlocks importieren.
 * Berechtigung: `eb.cmd.create`
 
 ####
 
-#### Eine GUI mit den platzierten EB(s) öffnen
+#### Das GUI der platzierten EB(s) öffnen
 
-* Befehl: /eb show-placed filter/sort:
+* Befehl: **/eb show-placed** \[sort:\{sort\}] \[filter:\{filter\}:\{value\}]
+* Sortierungen: `EB_ID`, `LOCATION`, `OWNER_NAME`
+* Filter: `EB_ID`, `WORLD`, `OWNER_NAME`, `FOLDER`
+* Beispiel: `/eb show-placed sort:OWNER_NAME filter:WORLD:world`
+* Berechtigung: `eb.cmd.show-placed`
 
 #### Den Editor / das Menü öffnen
 
@@ -89,21 +94,39 @@ Um die Berechtigungen für alle Items zu vergeben, empfehle ich dir, ein Berecht
 
 #### Einen ExecutableBlock löschen
 
-* Befehl: **/eb delete \{id\}**
-* Berechtigung: `eb.cmd.create`
+* Befehl: **/eb delete \{id\} confirm**
+* Die platzierten Blöcke dieses EB werden ebenfalls entfernt. Ohne `confirm` fordert dich der Befehl nur zur Bestätigung auf.
+* Berechtigung: `eb.cmd.delete`
 
-#### Die Standardblöcke von ExecutableBlocks neu laden
+#### Die Datei eines ExecutableBlock anzeigen
+
+* Befehl: **/eb path \{id\}**
+* Berechtigung: `eb.cmd.path`
+
+#### Die Informationen des EB anzeigen, das du in der Hand hältst
+
+* Befehl: **/eb inspect**
+* Er zeigt die ID, die Usage, den Besitzer und die Variablen des Block-Items in deiner Haupthand an.
+* Berechtigung: `eb.cmd.inspect`
+
+#### Die Events auflisten, auf die ExecutableBlocks lauscht
+
+* Befehl: **/eb checkevents**
+* Die Liste wird an die Konsole gesendet: Das Plugin lauscht nur auf die Events, die deine Blöcke verwenden.
+* Berechtigung: `eb.cmd.checkevents`
+
+#### Die Standardblöcke von ExecutableBlock neu laden
 
 * Befehl: **/eb default\_blocks**
 * Berechtigung: `eb.cmd.default_blocks`
 
-#### Alle Cooldowns und verzögerten Befehle von EB löschen
+#### Alle Cooldowns und verzögerten Befehle von EB zurücksetzen
 
 * Befehl: **/eb clear** **\[playerName]**
 * Berechtigung: `eb.cmd.clear`
 
 :::info
-Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des Spielernamens
+Der Befehl unterstützt auch Entitäten, verwende dafür einfach die UUID der Entität statt des Spielernamens
 :::
 
 #### Actionbar von EB aktivieren / deaktivieren
@@ -115,9 +138,9 @@ Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des
 
 * Befehl: **/eb place \{id\} \{x\} \{y\} \{z\} \{world\}** \[direction]
 * Berechtigung: `eb.cmd.place`
-* `[direction]`: (Optional) `NORTH`, `SOUTH`, `EAST`, `WEST`, `UP` oder `DOWN` (beliebige Groß-/Kleinschreibung, mit Tab-Vervollständigung). Der platzierte Block wird in diese Richtung gedreht.
+* `[direction]`: (Optional) `NORTH`, `SOUTH`, `EAST`, `WEST`, `UP` oder `DOWN` (Groß- und Kleinschreibung egal, mit Tab-Vervollständigung). Der platzierte Block wird in diese Richtung gedreht.
   * Sie hat Vorrang vor den [Richtungsfunktionen](/executableblocks/configurations/block-configuration/block-features#directional-features) des Blocks (`blockFaceOnPlace` mit `forceBlockFaceOnPlace: true`).
-  * Sie funktioniert bei Blöcken, die gedreht werden können: Blöcke mit Ausrichtung (Öfen, Observer, Bienennester ...), drehbare Blöcke (Schilder, Köpfe, Banner: nicht `UP` / `DOWN`) und Blöcke mit einer Achse (Baumstämme, Säulen: `UP` / `DOWN` = vertikal). Eine Richtung, die der Block nicht akzeptiert, wird ignoriert.
+  * Sie funktioniert bei Blöcken, die sich drehen lassen: Blöcke mit Ausrichtung (Öfen, Observer, Bienennester ...), drehbare Blöcke (Schilder, Köpfe, Banner: nicht `UP` / `DOWN`) und Blöcke mit einer Achse (Baumstämme, Säulen: `UP` / `DOWN` = vertikal). Eine Richtung, die der Block nicht akzeptiert, wird ignoriert.
   * Nur für ExecutableBlocks, die mit `BASIC_CREATION` oder `IMPORT_FROM_EXECUTABLE_ITEMS` erstellt wurden, auf Servern ab 1.13.
   * Ohne das Argument ändert sich nichts: Der Block wird wie bisher platziert.
 * Beispiel: `/eb place my_furnace 100 64 -20 world EAST`
@@ -127,25 +150,37 @@ Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des
 * Befehl: **/eb remove \{x\} \{y\} \{z\} \{world\}** \[replaceWithAir default true]
 * Berechtigung: `eb.cmd.remove`
 
+#### Alle platzierten EB entfernen
+
+* Befehl: **/eb remove-all** \[replaceWithAir default true] \[world]
+* Beide Argumente sind optional und können in beliebiger Reihenfolge stehen: `true` / `false` ist `replaceWithAir`, alles andere ist ein Weltname.
+* Berechtigung: `eb.cmd.remove-all`
+
 #### Eine Regionsauswahl mit einem EB füllen
 
-* Voraussetzung: Für diesen Befehl wird das Plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit) benötigt
+* Voraussetzung: Dieser Befehl erfordert das Plugin [**WorldEdit**](https://dev.bukkit.org/projects/worldedit)
 * Befehl: **/eb we-place \{id\}**
 * Berechtigung: `eb.cmd.we-place`
 
 #### Eine WorldGuard-Region mit einem EB füllen
 
-* Voraussetzung: Für diesen Befehl wird das Plugin WorldGuard benötigt
+* Voraussetzung: Dieser Befehl erfordert das Plugin WorldGuard
 * Befehl: **/eb wg-fill-region \{world\} \{region\_name\} stone:70,MyEb:30**
 * Berechtigung: `eb.cmd.wg-fill-region`
 
+#### Blöcke einer Auswahl durch ein EB ersetzen
+
+* Voraussetzung: Dieser Befehl erfordert das Plugin [**WorldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Befehl: **/eb we-replace \{material or id of the EB to replace\} \{id of the new EB\}**
+* Berechtigung: `eb.cmd.we-replace`
+
 #### Alle EB in einer Blockauswahl entfernen
 
-* Voraussetzung: Für diesen Befehl wird das Plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit) benötigt
+* Voraussetzung: Dieser Befehl erfordert das Plugin [**WorldEdit**](https://dev.bukkit.org/projects/worldedit)
 * Befehl: **/eb we-remove \{replaceTheEBByAir true or false\}**
 * Berechtigung: `eb.cmd.we-remove`
 
-#### EB-Variablen ändern
+#### EB-Variable ändern
 
 * Befehl: /eb modification \{set/modification\} variable \{world\} \{x\} \{y\} \{z\} \{variableName\} \{value\} 
 
@@ -157,7 +192,7 @@ Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des
 
 #### Give-Befehl
 
-* (Funktioniert bei Offline-Spielern)
+* (Funktioniert auch für Offline-Spieler)
 * Befehl: 
   * **/eb give \{playername\} \{id\}**\{Variables:\{var\_id\:val\},Usage\:val\}** **\{quantity\}** \[giveOfflinePlayer default true]
 * Berechtigung: `eb.cmd.give`
@@ -188,10 +223,10 @@ Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des
     * **/eb giveslot Special70 rum\{Usage:69420,Variables:\{tell\_me:"why",aint\_nothing:"BUT A HEARTBREAK"\\}\} 1 %slot%**
     * **/eb giveslot Ssomar xyz\{Variables:\{test:"Hello boss!"\},Usage:5\} 1 5**
   * _Standard-Usage: Die Usage, die in der Config deines EB steht_
-  * _Override erlaubt dem EB, diesen Slot zu belegen. Falls dort ein Item lag, wird es in einen anderen Slot verschoben oder auf den Boden fallen gelassen._
+  * _Override erlaubt es dem EB, diesen Slot zu belegen. Befand sich dort bereits ein Item, wird es in einen anderen Slot verschoben oder auf den Boden fallen gelassen._
 * Berechtigung: `eb.cmd.giveslot`
 
-**Jedes EB in einem bestimmten Ordner an einen Spieler geben**
+**Jedes EB eines bestimmten Ordners an einen Spieler geben**
 
 * Befehl:
   * **/eb givefolder \{playername\} \{folder\} \{quantity\}**
@@ -210,5 +245,5 @@ Es unterstützt auch Entities, verwende einfach die UUID der Entity anstelle des
 
 Befehle:
 
-* /eb run-custom-trigger trigger:\{activatorId\} // Er führt den/die Aktivator(en) für alle platzierten EB aus, die einen Aktivator mit der angegebenen ID haben.
-* /eb run-custom-trigger trigger:\{activatorId\} block:\{world,x,y,z\} // Er führt den/die Aktivator(en) nur für das EB aus, das an der angegebenen Position platziert ist und einen Aktivator mit der angegebenen ID hat.
+* /eb run-custom-trigger trigger:\{activatorId\} // Er führt die Aktivatoren für alle platzierten EB aus, die einen Aktivator mit der angegebenen ID haben.
+* /eb run-custom-trigger trigger:\{activatorId\} block:\{world,x,y,z\} // Er führt die Aktivatoren nur für das EB an der angegebenen Position aus, und nur wenn es einen Aktivator mit der angegebenen ID hat.

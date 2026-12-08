@@ -1,14 +1,14 @@
 ---
 description: >-
-  Lista de comandos de bloco do ExecutableBlocks e ExecutableItems: AROUND,
-  MINEINCUBE, VEIN_BREAKER, SETBLOCK e outros, com configurações e exemplos.
-source_hash: b9677d85e164ca24
-translated_at: '2026-11-13T18:16:08.229Z'
+  Referência dos comandos de bloco do ExecutableItems e ExecutableBlocks:
+  AROUND, MINEINCUBE, VEIN_BREAKER e mais, com configurações e exemplos.
+source_hash: 40b874a98f7a89ac
+translated_at: '2026-12-04T21:20:08.008Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
 
-# Comandos de bloco
+# Comandos de Bloco
 
 :::tip
 Compatibilidade "multi-world" para os comandos vanilla.
@@ -38,7 +38,7 @@ _Em ordem alfabética_
 
 ### &lt;+&gt; (Around Command Connector)
 
-* Info: Permite adicionar mais comandos em uma única linha de comando. Só funcionará bem com `AROUND` e `MOB_AROUND`.
+* Info: Permite adicionar mais comandos em uma única linha de comando. Só funciona bem com `AROUND` e `MOB_AROUND`.
 * Exemplo: 
 
 ```text
@@ -54,15 +54,15 @@ _Em ordem alfabética_
 * Info: Seleciona jogadores em um raio específico e faz com que executem comandos
 * Configurações do comando
     * `{distance}`: Até que distância, em raio, o comando selecionará jogadores
-    * `{affectThePlayerThatActivatesTheActivator}`: true/false. Se true, não afetará quem lançou o comando.
-      * Exemplo de situação: quando você executa o ativador de um ExecutableItem e esse ativador suporta comandos de bloco,
-      ele ignorará a pessoa que acionou o ativador. No entanto, se esta opção for false, ele afetará você também.
+    * `{affectThePlayerThatActivesTheActivator}`: true/false (padrão true). Se true, o jogador que ativou o ativador também é afetado.
+      * Situação de exemplo: quando você executa o ativador de um ExecutableItem e esse ativador suporta comandos de bloco,
+      com `affectThePlayerThatActivesTheActivator:false` ele ignora a pessoa que ativou o ativador. Com `true` (o padrão), ele afeta você também.
     * `{throughBlocks}`: afeta ou não os mobs que estão atrás de blocos
     * `{limit}`: A quantidade de alvos que podem ser afetados
     * `{sort}`: Útil para a opção limit.
     * NEAREST : Seleciona as entidades mais próximas da origem.
     * RANDOM : Seleciona aleatoriamente qualquer entidade dentro do alcance do comando.
-    * `{regionCheck}`: true/false. Se true, o comando AROUND verificará se o alvo está na região selvagem ou no claim de quem lançou o comando (contexto do plugin GriefPrevention) (será atualizado em breve para verificar também com outros plugins de claim)
+    * `{regionCheck}`: true/false. Se true, o comando AROUND verificará se o alvo está em área selvagem ou no claim do conjurador (contexto do plugin GriefPrevention) (será atualizado em breve para verificar também com outros plugins de claim)
     * `{command}`: O comando que os jogadores selecionados executarão
 * Exemplo:
 
@@ -73,7 +73,7 @@ _Em ordem alfabética_
 * Isso invoca um raio nos jogadores em um raio de 20 blocos ao redor do bloco clicado.
 
 :::info
-**Número de alvos:** `%around_target_count%` fornece o número de jogadores selecionados pelo comando. É o mesmo para todos os alvos e conta os alvos mantidos após `distance`, `affectThePlayerThatActivatesTheActivator`, `throughBlocks`, `regionCheck` e `limit`. Os `CONDITIONS(...)` verificados em cada alvo não são levados em conta. Aceita o atalho `+N` / `-N`: `%around_target_count%-1`.
+**Número de alvos:** `%around_target_count%` fornece o número de jogadores selecionados pelo comando. É o mesmo para todos os alvos, e conta os alvos mantidos após `distance`, `affectThePlayerThatActivesTheActivator`, `throughBlocks`, `regionCheck` e `limit`. Os `CONDITIONS(...)` verificados em cada alvo não são levados em conta. Aceita o atalho `+N` / `-N`: `%around_target_count%-1`.
 
 Exemplo: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the block`
 :::
@@ -81,8 +81,8 @@ Exemplo: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the 
 #### Você pode adicionar condições ao comando AROUND
 
 * A condição tem esta forma: AROUND \<distance> CONDITIONS(\<conditions>) \<command>
-* As condições funcionam com placeholders, mas precisam ser escritas como %::\_::% em vez de %\_%
-  * Por exemplo, %::player\_health::%
+* As condições funcionam com placeholders, mas é preciso usar %::\_::% em vez de %\_%
+  * Por exemplo %::player\_health::%
 * Para adicionar MAIS de 1 condição, use "&&" entre as condições
 * Exemplo:
 
@@ -91,13 +91,13 @@ Exemplo: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the 
 ```
 
 :::info
-Tenha em mente que a parte CONDITIONS() processa os placeholders nela com o jogador selecionado pelo comando AROUND. Portanto, o que realmente aconteceu nos placeholders acima é que ele verifica se a vida do alvo é maior que 10 e se o jogador selecionado pelo comando AROUND se chama "2Ssomar"
+Lembre-se de que a parte CONDITIONS() processa os placeholders nela com o jogador selecionado pelo comando AROUND. Portanto, o que realmente aconteceu nos placeholders acima é que ele verifica se a vida do alvo é maior que 10 e se o jogador selecionado pelo comando AROUND se chama "2Ssomar"
 :::
 
 ### APPLY\_BONEMEAL
 
 * Info: Aplica o mesmo efeito que acontece quando um jogador usa farinha de osso em um bloco (plantação)
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```yaml
@@ -107,7 +107,7 @@ Tenha em mente que a parte CONDITIONS() processa os placeholders nela com o joga
 ### BREAK
 
 * Info: Quebra o bloco alvo
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -131,7 +131,7 @@ Tenha em mente que a parte CONDITIONS() processa os placeholders nela com o joga
 ### CONTENT\_CLEAR
 
 * Info: Esvazia um contêiner
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -151,7 +151,7 @@ Tenha em mente que a parte CONDITIONS() processa os placeholders nela com o joga
 ```
 
 :::info
-Ele não removerá ExecutableItems se o material corresponder. A única forma seria especificando com EXECUTABLEITEMS:`{id}`
+Ele não removerá ExecutableItems se o material coincidir. A única forma seria especificando com EXECUTABLEITEMS:`{id}`
 :::
 
 ### CONSOLEMESSAGE
@@ -199,9 +199,9 @@ Funciona com ItemsAdder
 * Configurações do comando
   * `{id}`: ID do item do ExecutableItem
   * `{quantity}`: A quantidade do executable item que será solta
-  * `[owner]`: (Opcional) O dono do item solto (nome do jogador ou UUID)
+  * `[owner]`: (Opcional) O dono do item solto (IGN ou UUID do jogador)
   * `[itemdata]`: (Opcional) Configurações de dados do item contendo:
-    * `Usage`: Define o valor de usos
+    * `Usage`: Define o valor de uso
     * `Variables`: Define variáveis personalizadas (formato: `{key:value}`)
     * `Durability`: Define o valor de durabilidade
 * Exemplo:
@@ -225,11 +225,11 @@ Funciona com ItemsAdder
 
 ### DRAIN IN CUBE
 
-* Info: Drena, em um cubo de raio "r", a fonte de lava e/ou água
+* Info: drena, em um cubo de raio "r", as fontes de lava e/ou água
 * Configurações do comando
   * `{radius}`: O raio em blocos (9 é o limite). Você pode contornar o limite adicionando um * antes do seu raio (por sua conta e risco).
   * `{drainType}`: LAVA ou WATER (não é necessário se você quiser ambos)
-  * `[waterlogged]`: (Opcional) (padrão = false) Se true e a água for drenada (`WATER` ou sem `{drainType}`), também seca os blocos com água (waterlogged) do cubo (lajes, escadas, cercas...) e remove os blocos `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` e `BUBBLE_COLUMN` sem soltar nada, como uma esponja faz. Apenas para servidores 1.13+.
+  * `[waterlogged]`: (Opcional) (padrão = false) Se true e a água for drenada (`WATER` ou sem `{drainType}`), ele também seca os blocos com água (waterlogged) do cubo (lajes, escadas, cercas...) e remove os blocos `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` e `BUBBLE_COLUMN` sem soltar nada, como faz uma esponja. Apenas para servidores 1.13+.
 * Exemplo:
 
 ```
@@ -262,8 +262,8 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
 
 ### EXPLODE
 
-* Informação: Quebra o bloco que você selecionou e faz surgir um TNT aceso nessa localização
-* Nenhuma configuração de comando
+* Informação: Quebra o bloco que você selecionou e invoca um TNT ativado nessa localização
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -272,14 +272,14 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
 
 ### FARMINCUBE
 
-* Informação: Quebra todas as plantações em um determinado raio
+* Informação: Quebra todas as plantações em um raio determinado
 * Configurações do comando
-  * `{radius}`: Raio da área das plantações que você quer quebrar. **(O LIMITE É 9)**
+  * `{radius}`: Raio do tamanho da área das plantações que você quer quebrar. **(O LIMITE É 9)**
   * `{drop}`: (padrão = true) Se o bloco solta loot ou não
-  * `{onlyMaxAge}`: (padrão = true) Só quebrará plantações com a idade máxima
+  * `{onlyMaxAge}`: (padrão = true) Quebra apenas plantações com a idade máxima
   * `{replant}`: (padrão = false) Se a plantação será replantada ou não
   * `{event}`: (padrão = false, true com `runActivatorOnBlocks:true`) Se a plantação gerará o evento de quebra de bloco ou não.
-  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, as plantações quebradas pelo comando também executam o ativador que o lançou, veja [runActivatorOnBlocks](#runactivatoronblocks). Pode ser escrito em qualquer lugar do comando e ativa `{event}`, a menos que `{event}` seja escrito como false.
+  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, as plantações quebradas pelo comando também executam o ativador que o iniciou, veja [runActivatorOnBlocks](#runactivatoronblocks). Pode ser escrito em qualquer lugar do comando e ativa `{event}`, a menos que `{event}` seja escrito como false.
 * Exemplo:
 
 ```
@@ -291,7 +291,7 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
 
 * Info: Fertiliza as plantações próximas em 1 estágio de idade. É como aplicar farinha de osso, mas faz a planta crescer 100% das vezes.
 * Configuração do comando
-  * `{radius}`: Raio da área das plantações que você quer fertilizar **(O LIMITE É 9)**
+  * `{radius}`: Raio do tamanho da área das plantações que você quer fertilizar **(O LIMITE É 9)**
 * Exemplo:
 
 ```
@@ -300,7 +300,7 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
 
 ### INLINE\_MINEINCUBE
 
-* Info: Destrói blocos em um raio em formato retangular. Cada bloco quebrado por este comando conta como um evento de quebra de bloco de jogador.
+* Info: Destrói blocos em um raio, em formato retangular. Cada bloco quebrado por este comando é contado como um evento de quebra de bloco do jogador.
 * Configurações do comando
   * `{radius}`: Raio do tamanho do cubo
   * `{depth}`: Qual será a profundidade do retângulo.
@@ -315,7 +315,7 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
       * `up` : Cima
       * `down` : Baixo
       * `auto` : Usa a lógica de %player_direction_xz% da Player Expansion do PlaceholderAPI para decidir as direções `N/W/S/E`. Para a lógica de Cima/Baixo, direção `UP` se o pitch for `<=` -45; direção `DOWN` se o pitch for `>=` 45. 
-  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, solta a versão fundida em vez disso. Caso contrário, solta o bloco quebrado normalmente.
+  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, ele solta a versão fundida. Caso contrário, solta o bloco quebrado normalmente.
 * Exemplo:
 
 ```
@@ -324,7 +324,7 @@ Sem `waterlogged:true`, os blocos com água (waterlogged) mantêm a água e ela 
 ```
 
 :::info
-Suporta %player\_direction\_xz% da Player expansion do PlaceholderAPI\
+Suporta %player\_direction\_xz% da expansão Player do PlaceholderAPI\
 Exemplo: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 :::
 
@@ -334,7 +334,7 @@ Exemplo: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 * Configurações do comando
   * `{projectile}`: o tipo de projétil
   * `{speed}`: a velocidade do projétil
-  * `{despawnDelay}`: o atraso de despawn em segundos (padrão 10)
+  * `{despawnDelay}`: o atraso para o despawn, em segundos (padrão 10)
 * Exemplo:
 
 ```
@@ -342,21 +342,21 @@ Exemplo: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 ```
 
 :::info
-O bloco precisa ser direcional para que o LAUNCH dispare o projétil corretamente.
+O bloco precisa ser direcional para fazer o LAUNCH do projétil corretamente.
 
 Exemplo: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedSculkSensor, Campfire, Chest, ChiseledBookshelf, Cocoa, CommandBlock, Comparator, CoralWallFan, DecoratedPot, Dispenser, Door, Dripleaf, EnderChest, EndPortalFrame, Furnace, Gate, Grindstone, Hopper, Ladder, Lectern, LightningRod, Observer, PinkPetals, Piston, PistonHead, RedstoneWallTorch, Repeater, SmallDripleaf, Stairs, Switch, TechnicalPiston, TrapDoor, TripwireHook, Vault, WallHangingSign, WallSign, WallSkull
 :::
 
 ### MINEINCUBE
 
-* Info: Destrói blocos em um raio em formato de paralelepípedo. Cada bloco quebrado por este comando conta como um evento de quebra de bloco de jogador.
+* Info: Destrói blocos em um raio, em formato de paralelepípedo. Cada bloco quebrado por este comando é contado como um evento de quebra de bloco do jogador.
 * Configurações do comando
   * `{radius}`: Raio do cubo de blocos que você quer quebrar **(O LIMITE É 9)**
   * `{droploot}`: Se o bloco solta loot ou não
   * `{createEvent}`: se o plugin gerará um blockBreakEvent para cada bloco quebrado pelo MINEINCUBE (padrão true)
-  * `{offsetBreak}`: Se a área de blocos começa a quebrar a partir do bloco quebrado ou a partir do "centro", para que a área funcione realmente com o "raio" selecionado. (padrão false)
-  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, solta a versão fundida em vez disso. Caso contrário, solta o bloco quebrado normalmente.
-  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, os blocos quebrados pelo comando também executam o ativador que o lançou, veja [runActivatorOnBlocks](#runactivatoronblocks). Mantenha `{createEvent}` como true.
+  * `{offsetBreak}`: Se a área de blocos começa a quebrar a partir do bloco quebrado ou a partir do "centro", para fazer a área funcionar de fato com o "radius" selecionado. (padrão false)
+  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, ele solta a versão fundida. Caso contrário, solta o bloco quebrado normalmente.
+  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, os blocos quebrados pelo comando também executam o ativador que o iniciou, veja [runActivatorOnBlocks](#runactivatoronblocks). Mantenha `{createEvent}` como true.
 * Exemplo:
 
 ```
@@ -367,12 +367,12 @@ Exemplo: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScu
 
 ### MINEINSPHERE
 
-* Info: Destrói blocos em um raio em formato esférico. Cada bloco quebrado por este comando conta como um evento de quebra de bloco de jogador.
+* Info: Destrói blocos em um raio, em formato esférico. Cada bloco quebrado por este comando é contado como um evento de quebra de bloco do jogador.
 * Configurações do comando
   * `{radius}`: Raio da esfera
   * `{drop}`: Se o bloco solta loot ou não
   * `{create blockBreakEvent}`: se o plugin gerará um blockBreakEvent para cada bloco quebrado pelo comando
-  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, solta a versão fundida em vez disso. Caso contrário, solta o bloco quebrado normalmente.
+  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, ele solta a versão fundida. Caso contrário, solta o bloco quebrado normalmente.
 * Exemplo:
 
 ```
@@ -384,20 +384,20 @@ Exemplo: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScu
 * Info: Seleciona entidades em um raio específico e faz com que executem comandos
 * Configurações do comando
   * `{distance}`: Até que distância, em raio, o comando selecionará entidades
-  * `{displayMsgIfNoEntity}`: (true ou false) Para notificar o usuário do item caso não tenha conseguido selecionar nenhum mob.
+  * `{displayMsgIfNoEntity}`: (true ou false) Para notificar o usuário do item caso ele não tenha conseguido selecionar nenhum mob.
     * **Defina como false para ocultar a mensagem**
   * `{throughBlocks}`: afeta ou não os mobs que estão atrás de blocos
-  * `{safeDistance}`: Se a distância entre o alvo e quem lançou for menor ou igual ao valor de safeDistance, o alvo não será afetado.
-  * `{offsetYaw}`: A direção de yaw que você quer para o seu offset (independente do valor de yaw da origem)
-  * `{offsetPitch}`: A direção de pitch que você quer para o seu offset (independente do valor de yaw da origem)
+  * `{safeDistance}`: Se a distância entre o alvo e o lançador for menor ou igual ao valor de safeDistance, o alvo não será afetado.
+  * `{offsetYaw}`: A direção yaw que você quer para o seu offset (independente do valor de yaw da origem)
+  * `{offsetPitch}`: A direção pitch que você quer para o seu offset (independente do valor de yaw da origem)
   * `{offsetDistance}`: Depois de calcular offsetYaw e offsetPitch, usando o valor deste parâmetro, ele moverá a posição/ponto central do comando AROUND a partir da localização xyz da origem.
   * `{limit}`: A quantidade de alvos que podem ser afetados
   * `{sort}`: Útil para a opção limit.
     * NEAREST : Seleciona as entidades mais próximas da origem.
     * RANDOM : Seleciona aleatoriamente qualquer entidade dentro do alcance do comando.
-  * `{regionCheck}`: true/false. Se true, o comando AROUND verificará se o alvo está na região selvagem ou no claim de quem lançou o comando (contexto do plugin GriefPrevention) (será atualizado em breve para verificar também com outros plugins de claim)
-  * `{nonliving}`: true/false. Se true, ele selecionará outras entidades, como Arrows e Armor Stands. Quaisquer bugs que ocorram ao executar comandos de entidade com este argumento ativado provavelmente serão ignorados devido ao scope creep.
-  * Você pode usar BLACKLIST ou WHITELIST para entidades adicionando um destes em qualquer lugar do comando:
+  * `{regionCheck}`: true/false. Se true, o comando AROUND verificará se o alvo está em área selvagem ou no claim do conjurador (contexto do plugin GriefPrevention) (será atualizado em breve para verificar também com outros plugins de claim)
+  * `{nonliving}`: true/false. Se true, ele seleciona outras entidades, como Arrows e Armor Stands. Quaisquer bugs que ocorram ao executar comandos de entidade com este argumento ativado provavelmente serão ignorados devido ao scope creep.
+  * Você pode usar BLACKLIST ou WHITELIST de entidades adicionando uma destas em qualquer lugar do comando:
     * BLACKLIST(ZOMBIE,ARMOR\_STAND)
     * WHITELIST(CHICKEN)
 * Exemplo:
@@ -416,7 +416,7 @@ Para usar NBT de entidade no campo WHITELIST/BLACKLIST, você precisa instalar o
   title="NBTAPI Plugin"
 />
 
-Suporta NBT Tags, então você pode adicionar, por exemplo, algo como: `ZOMBIE{IsBaby:1}`
+Ele suporta NBT Tags, então você pode adicionar, por exemplo, algo como: `ZOMBIE{IsBaby:1}`
 
 <LinkPreview
   url="https://minecraft.fandom.com/wiki/Tutorials/Command_NBT_tags#Entities"
@@ -433,7 +433,7 @@ Suporta NBT Tags, então você pode adicionar, por exemplo, algo como: `ZOMBIE{I
 ### MOVE
 
 * Info: Move todas as entidades acima do bloco na direção do bloco (para entender melhor, é como o que uma esteira faz)
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -475,7 +475,7 @@ Causa dano ao jogador mais próximo
 ### OPENDOOR
 
 * Abre ou fecha um bloco que pode ser aberto.
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -495,7 +495,7 @@ Causa dano ao jogador mais próximo
 
 ### PARTICLE
 
-* Info: Faz surgir partículas na localização do bloco
+* Info: Gera partículas na localização do bloco
 * Configurações do comando
   * `{type}`: O tipo de partícula.
 
@@ -504,9 +504,9 @@ Causa dano ao jogador mais próximo
   title="Particles"
 />
 
-* `{quantity}`: A quantidade de partículas que surgirão
-* `{offset}`: O raio da área onde as partículas podem surgir na localização do bloco
-* `{speed}`: Quão rápidas ou quão grandes serão as partículas
+* `{quantity}`: A quantidade de partículas que serão geradas
+* `{offset}`: O raio da área onde as partículas podem aparecer na localização do bloco
+* `{speed}`: Define a velocidade ou o tamanho das partículas
 * Exemplo:
 
 ```
@@ -514,7 +514,7 @@ Causa dano ao jogador mais próximo
 ```
 
 ### PLACELIQUID
-* Info: Coloca líquido em uma localização. Se houver um caldeirão nessa localização, enche-o. Se houver um bloco que pode ficar com água (waterloggable), ele ficará com água. Caso contrário, não faz nada
+* Info: Coloca líquido em uma localização. Se houver um caldeirão nessa localização, ele o enche. Se houver um bloco que aceita água (waterloggable), ele o encharca. Caso contrário, não faz nada
 * Configurações do comando
   * `{type}`: Tipo de líquido (padrão: WATER). Opções: WATER/LAVA
 * Exemplo:
@@ -526,11 +526,11 @@ Causa dano ao jogador mais próximo
 
 ### PLANT\_IN\_SQUARE
 
-* Info: Planta em um quadrado respeitando o bloco selecionado.
+* Info: Planta em quadrado respeitando o bloco selecionado.
 * Configurações do comando
   * `{radius}`: Raio do quadrado
-  * `{takeFromInv}`: O padrão é true, pega as sementes do inventário do jogador; caso contrário, gera as sementes
-  * `{acceptEI}`: O padrão é false, aceita EI para as sementes
+  * `{takeFromInv}`: Padrão true, pega as sementes do inventário do jogador; caso contrário, gera as sementes
+  * `{acceptEI}`: Padrão false, aceita EI para as sementes
   * `{cropType}`: por padrão todas as sementes são aceitas (pega as sementes de acordo com a ordem delas no inventário)
     * FARMLAND - WHEAT, CARROTS, BEETROOTS, POTATOES, SWEET\_BERRY\_BUSH, MELON\_STEM, PUMPKIN\_STEM, TORCHFLOWER\_CROP
     * SOUL SAND - NETHER\_WART
@@ -545,7 +545,7 @@ Causa dano ao jogador mais próximo
 ### REMOVEBLOCK
 
 * Info: Remove o bloco, sem drops, apenas remove
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -557,7 +557,7 @@ Causa dano ao jogador mais próximo
 * Info: Vende todo o conteúdo de um baú / fornalha / todos os blocos que têm um inventário.
 * Configurações do comando
   * `{price_boost}`: Multiplicador float para os itens vendidos. Por exemplo, se o valor aqui for 2, os itens vendidos darão o dobro do preço de venda.
-  * `{deleteUnsellable}`: Valor booleano para definir se os itens não vendáveis devem ser excluídos
+  * `{deleteUnsellable}`: Valor booleano para definir se os itens que não podem ser vendidos devem ser excluídos
 * Exemplo:
 
 ```
@@ -565,7 +565,7 @@ Causa dano ao jogador mais próximo
 ```
 
 :::info
-Requer ShopGUIPlus (prioridade) e Vault e preços do CMI
+Requer ShopGUIPlus (prioridade) & Vault & preços do CMI
 :::
 
 ### SETBLOCK
@@ -592,7 +592,7 @@ Requer ShopGUIPlus (prioridade) e Vault e preços do CMI
 ```
 
 :::warning
-Ele não substitui blocos que têm dados extras (inventário, rotação etc.)
+Ele não substitui blocos que têm dados extras (inventário, rotação, etc.)
 :::
 
 ### SET\_TEMP\_BLOCK\_POS
@@ -606,17 +606,17 @@ Ele não substitui blocos que têm dados extras (inventário, rotação etc.)
 ```
 
 :::warning
-Ele não substitui blocos que têm dados extras (inventário, rotação etc.)
+Ele não substitui blocos que têm dados extras (inventário, rotação, etc.)
 :::
 
 ### SETBLOCKPOS
 
-* Info: Define blocos em uma determinada posição
+* Info: Coloca blocos (setblock) em uma posição determinada
 * Configurações do comando
   * `{x}`: A posição X do bloco
   * `{y}`: A posição Y do bloco
   * `{z}`: A posição Z do bloco
-  * `{material}`: O tipo de bloco
+  * `{material}`: O tipo do bloco
   * `{bypassWG}`: Se o WorldGuard interferirá ou não na colocação do bloco
 * Exemplo:
 
@@ -633,9 +633,9 @@ Ele não substitui blocos que têm dados extras (inventário, rotação etc.)
   * `{y}`: Coordenada Y
   * `{z}`: Coordenada Z
   * `{world}`: O mundo em que você quer que o Executable Block fique
-  * `{replace}`: Se você quer substituir ou não um bloco que exista nessa localização
+  * `{replace}`: Se você quer substituir ou não um bloco que já existe nessa localização
   * `{bypassProtection}`: (padrão false) Se você quer substituir o bloco mesmo que haja uma proteção de terreno de um plugin ali. 
-  * `[ownerUUID]`: (Opcional) (padrão = sem dono) O uuid do jogador que seria o dono do eb
+  * `[ownerUUID]`: (Opcional) (padrão = sem dono) O uuid do jogador que será o dono do eb
 * Exemplo:
 
 ```
@@ -645,7 +645,7 @@ Ele não substitui blocos que têm dados extras (inventário, rotação etc.)
 ### SILK\_SPAWNER
 
 * Info: Coleta o spawner envolvido no evento
-* Nenhuma configuração de comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -663,9 +663,9 @@ E, claro, com os spawners vanilla.
 
 ### SMELT
 
-* Info: Funde o bloco alvo soltando o item fundido, por exemplo iron\_ore -> iron\_ingot. Suporta fortune; se não puder ser fundido, nada acontecerá. O loot do bloco não mudará.
+* Info: Funde o bloco alvo soltando o item fundido, por exemplo iron\_ore -> iron\_ingot. Suporta fortune; se não puder ser fundido, nada acontece. O loot do bloco não muda.
 * Configuração do comando
-  * `[generateEvent]`: (Opcional) (padrão = true) Se gera ou não um evento de quebra de bloco
+  * `[generateEvent]`: (Opcional) (padrão = true) Quando ou não gera um evento de quebra de bloco
 * Exemplo:
 
 ```
@@ -675,8 +675,8 @@ E, claro, com os spawners vanilla.
 
 ### STRIKELIGHTNING
 
-* Info: Lança um raio sem dano no bloco que executa o comando
-* Nenhuma configuração de comando
+* Info: Atinge com um raio, sem dano, o bloco que executa o comando
+* Sem configurações do comando
 * Exemplo:
 
 ```
@@ -689,8 +689,8 @@ E, claro, com os spawners vanilla.
 * Configurações do comando
   * `{maxVeinSize}`: (padrão = 10) Quantidade máxima de blocos que o comando pode quebrar
   * `[createBBEvent]`: (Opcional) (padrão = true) Se gera ou não um evento de quebra de bloco
-  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, solta a versão fundida em vez disso. Caso contrário, solta o bloco quebrado normalmente.
-  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, os blocos do veio também executam o ativador que lançou o comando, veja [runActivatorOnBlocks](#runactivatoronblocks). Mantenha `createBBEvent` como true.
+  * `[smelt]`: (Opcional) (padrão = false) Usa a lógica do comando SMELT. Se o bloco puder ser fundido, ele solta a versão fundida. Caso contrário, solta o bloco quebrado normalmente.
+  * `[runActivatorOnBlocks]`: (Opcional) (padrão = false) Apenas ExecutableItems. Se true, os blocos do veio também executam o ativador que iniciou o comando, veja [runActivatorOnBlocks](#runactivatoronblocks). Mantenha `createBBEvent` como true.
 * Exemplo:
 
 ```
@@ -700,21 +700,21 @@ E, claro, com os spawners vanilla.
 ```
 
 :::info
-`triggerEvent` não é uma configuração do VEIN\_BREAKER. O antigo modelo do editor in-game escrevia `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: a parte `triggerEvent:true` não tem efeito, você pode removê-la. Para escolher se o comando gera eventos de quebra de bloco, use `createBBEvent`.
+`triggerEvent` não é uma configuração do VEIN\_BREAKER. O modelo antigo do editor dentro do jogo escrevia `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: a parte `triggerEvent:true` não tem efeito, você pode removê-la. Para escolher se o comando gera eventos de quebra de bloco, use `createBBEvent`.
 :::
 
 #### runActivatorOnBlocks
 
-`runActivatorOnBlocks` é uma configuração do VEIN\_BREAKER, do [MINEINCUBE](#mineincube) e do [FARMINCUBE](#farmincube). É lida apenas pelo ExecutableItems.
+`runActivatorOnBlocks` é uma configuração do VEIN\_BREAKER, do [MINEINCUBE](#mineincube) e do [FARMINCUBE](#farmincube). Ela é lida apenas pelo ExecutableItems.
 
 * Sem ela (padrão `false`), os blocos quebrados pelo comando não executam o ativador que contém o comando: é isso que evita um loop de quebras de bloco. Os outros ativadores dos seus itens (os que não têm um comando de quebra) continuam sendo executados para esses blocos.
-* Com `runActivatorOnBlocks:true`, cada bloco quebrado pelo comando também executa o ativador que o lançou, como se o jogador o tivesse quebrado: suas condições, `desactiveDrops` (sem drops vanilla), seus outros comandos (por exemplo `DROPITEM`), seu `usageModification` e suas modificações de variáveis se aplicam a cada bloco. `cancelEvent: true` também se aplica: esses blocos então não são quebrados.
+* Com `runActivatorOnBlocks:true`, cada bloco quebrado pelo comando também executa o ativador que o iniciou, como se o jogador o tivesse quebrado: suas condições, `desactiveDrops` (sem drops vanilla), seus outros comandos (por exemplo `DROPITEM`), seu `usageModification` e suas modificações de variáveis se aplicam a cada bloco. `cancelEvent: true` também se aplica: nesse caso, esses blocos não são quebrados.
 * O comando de quebra não é executado novamente para esses blocos, portanto não há loop.
-* Os cooldowns, os usos por dia e os recursos exigidos (`requiredItems`, `requiredExecutableItems`, `requiredMoney`...) não são verificados para esses blocos: são verificados e consumidos uma única vez, para o bloco que executou o ativador. Caso contrário, um cooldown interromperia o veio após o primeiro bloco.
-* O ativador recebe esses blocos por meio dos seus eventos de quebra de bloco: mantenha `createBBEvent` (VEIN\_BREAKER) ou `{createEvent}` (MINEINCUBE) em `true`, que é o padrão deles. O FARMINCUBE gera os eventos por conta própria com `runActivatorOnBlocks:true`, a menos que seu argumento `{event}` seja `false`.
+* Os cooldowns, os usos por dia e os recursos exigidos (`requiredItems`, `requiredExecutableItems`, `requiredMoney`...) não são verificados para esses blocos: eles são verificados e consumidos uma única vez, para o bloco que executou o ativador. Caso contrário, um cooldown interromperia o veio depois do primeiro bloco.
+* O ativador recebe esses blocos por meio dos seus eventos de quebra de bloco: mantenha `createBBEvent` (VEIN\_BREAKER) ou `{createEvent}` (MINEINCUBE) em `true`, que é o padrão. O FARMINCUBE gera os eventos por conta própria com `runActivatorOnBlocks:true`, a menos que o argumento `{event}` seja `false`.
 * Esses eventos são quebras de bloco, portanto só funciona quando o comando está em um ativador PLAYER\_BLOCK\_BREAK.
 
-Exemplo: cada bloco do veio solta 1 diamante em vez dos seus drops vanilla e custa 1 uso.
+Exemplo: cada bloco do veio solta 1 diamante em vez dos seus drops vanilla, e custa 1 uso.
 
 ```yaml
 activators:

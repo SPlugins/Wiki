@@ -1,19 +1,19 @@
 ---
 description: >-
-  Daftar lengkap perintah dan izin ExecutableBlocks: buat, tempatkan, hapus,
-  berikan, dan muat ulang blok kustom dengan izin yang sesuai.
-source_hash: 653dceef09a76278
-translated_at: '2026-11-13T17:47:28.033Z'
+  Daftar perintah dan izin ExecutableBlocks: buat, tempatkan, hapus, berikan,
+  dan muat ulang EB, plus izin bypass cooldown dan batas penempatan.
+source_hash: 7d1dcd9970642cdc
+translated_at: '2026-12-04T21:38:47.824Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 # ⌨️ Perintah & Izin
 
 ## Izin
 
-**TIPS untuk pemula:**
+**TIP untuk pemula:**
 
 :::info
-Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin seperti [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/). Setelah Anda memiliki plugin izin, Anda hanya perlu memberikan izin **`eb.block.*`**, untuk Luckperms perintahnya adalah **`/lp group default permission set eb.block.* true`**
+Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin seperti [**Luckperms**](https://www.spigotmc.org/resources/luckperms.28140/). Setelah Anda memiliki plugin izin, Anda tinggal memberikan izin **`eb.block.*`**; untuk Luckperm perintahnya adalah **`/lp group default permission set eb.block.* true`**
 :::
 
 #### Izin blok
@@ -21,46 +21,51 @@ Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin se
 * Izin: `eb.block.{id}`
 * Izin negatif: `-eb.block.{id}` 
 * Contoh: `eb.block.Test`
-* Berikan izin semua item: `eb.block.*` 
+* Izin untuk memberikan semua item: `eb.block.*` 
 
 #### Berikan semua izin EB
 
 * Izin: `eb.*`
 
-#### Berikan izin semua perintah EB
+#### Berikan semua izin perintah EB
 
 * Izin: `eb.cmds`
+* Satu perintah: `eb.cmd.{command}`, dengan sub-perintah seperti yang diketik (misalnya `eb.cmd.show-placed` atau `eb.cmd.delete`).
 
 #### Izin bypass cooldown
 
 * Izin: `eb.nocd.{id}` `eb.nocd.*`
-* Deskripsi: Berikan izin kustom ini untuk menonaktifkan cooldown bagi pemain VIP Anda
+* Deskripsi: Berikan izin kustom ini untuk menonaktifkan cooldown bagi pemain vip Anda
 * (Pastikan untuk menguji tanpa menjadi op)
 
 **Batas EB**
 
 * Izin: `eb.limit.{amount}`
-* Deskripsi: Menetapkan nilai maksimum EB yang dapat ditempatkan oleh seorang pemain.
+* Deskripsi: Menetapkan nilai maksimum EB yang dapat ditempatkan seorang pemain.
 
 #### Batasi EB tertentu
 
 * Izin: `eb.block.ID.limit.{amount}`
-* Deskripsi: Membatasi jumlah EB dengan ID tertentu yang dapat ditempatkan oleh seorang pemain
+* Deskripsi: Membatasi jumlah ID EB tertentu yang dapat ditempatkan seorang pemain
 
 ## Perintah
 
 #### Buat ExecutableBlock baru
 
 * Perintah: **/eb create \{id\}**
-* Tips: 
-  * Jika Anda ingin **menyalin item/blok dari plugin lain**, atau blok vanilla kustom (Banner, blok kustom, ...), Anda perlu memasang plugin saya yang lain, ExecutableItems, ketik **/ei create \{id\}** lalu impor ExecutableItem Anda ke ExecutableBlocks.
+* Tip: 
+  * Jika Anda ingin **menyalin item/blok dari plugin lain**, atau blok vanilla kustom (Banner, Custom block, ...), Anda perlu memasang plugin saya yang lain, ExecutableItems, ketik **/ei create \{id\}** lalu impor ExecutableItem Anda ke ExecutableBlocks.
 * Izin: `eb.cmd.create`
 
 ####
 
-#### Buka GUI berisi EB yang telah ditempatkan
+#### Buka GUI dari EB yang ditempatkan
 
-* perintah: /eb show-placed filter/sort:
+* Perintah: **/eb show-placed** \[sort:\{sort\}] \[filter:\{filter\}:\{value\}]
+* Pengurutan: `EB_ID`, `LOCATION`, `OWNER_NAME`
+* Filter: `EB_ID`, `WORLD`, `OWNER_NAME`, `FOLDER`
+* Contoh: `/eb show-placed sort:OWNER_NAME filter:WORLD:world`
+* Izin: `eb.cmd.show-placed`
 
 #### Buka editor / menu
 
@@ -82,17 +87,35 @@ Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin se
 * Perintah: **/eb reload \{block\_id\}**
 * Izin: `eb.cmd.reload`
 
-**Muat ulang sebuah folder**
+**Muat ulang folder**
 
 * Perintah: **/eb reload folder\:Name\_Of\_My\_Folder**
 * Izin: `eb.cmd.reload`
 
 #### Hapus ExecutableBlock
 
-* Perintah: **/eb delete \{id\}**
-* Izin: `eb.cmd.create`
+* Perintah: **/eb delete \{id\} confirm**
+* Blok yang ditempatkan dari EB ini juga ikut dihapus. Tanpa `confirm`, perintah hanya meminta Anda untuk mengonfirmasi.
+* Izin: `eb.cmd.delete`
 
-#### Muat ulang blok default ExecutableBlock
+#### Tampilkan file dari ExecutableBlock
+
+* Perintah: **/eb path \{id\}**
+* Izin: `eb.cmd.path`
+
+#### Tampilkan informasi EB yang Anda pegang
+
+* Perintah: **/eb inspect**
+* Menampilkan id, usage, pemilik, dan variabel dari item blok di tangan utama Anda.
+* Izin: `eb.cmd.inspect`
+
+#### Daftar event yang didengarkan ExecutableBlocks
+
+* Perintah: **/eb checkevents**
+* Daftar dikirim ke konsol: plugin hanya mendengarkan event yang digunakan oleh blok Anda.
+* Izin: `eb.cmd.checkevents`
+
+#### Muat ulang blok default dari ExecutableBlock
 
 * Perintah: **/eb default\_blocks**
 * Izin: `eb.cmd.default_blocks`
@@ -103,7 +126,7 @@ Untuk memberikan izin semua item, saya menyarankan Anda mengunduh plugin izin se
 * Izin: `eb.cmd.clear`
 
 :::info
-Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
+Entitas juga didukung, cukup gunakan UUID entitas sebagai ganti nama pemain
 :::
 
 #### Aktifkan / Nonaktifkan actionbar EB
@@ -115,9 +138,9 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
 
 * Perintah: **/eb place \{id\} \{x\} \{y\} \{z\} \{world\}** \[direction]
 * Izin: `eb.cmd.place`
-* `[direction]`: (Opsional) `NORTH`, `SOUTH`, `EAST`, `WEST`, `UP` atau `DOWN` (huruf besar atau kecil, dengan pelengkapan Tab). Blok yang ditempatkan akan menghadap ke arah ini.
-  * Ini lebih diutamakan daripada [fitur arah](/executableblocks/configurations/block-configuration/block-features#directional-features) milik blok (`blockFaceOnPlace` dengan `forceBlockFaceOnPlace: true`).
-  * Ini berfungsi pada blok yang dapat diputar: blok berarah (tungku, observer, sarang lebah...), blok yang dapat dirotasi (papan tanda, kepala, banner: bukan `UP` / `DOWN`) dan blok dengan sumbu (batang kayu, pilar: `UP` / `DOWN` = vertikal). Arah yang tidak diterima oleh blok akan diabaikan.
+* `[direction]`: (Opsional) `NORTH`, `SOUTH`, `EAST`, `WEST`, `UP` atau `DOWN` (huruf besar atau kecil, dengan pelengkapan Tab). Blok yang ditempatkan diputar menghadap arah ini.
+  * Ini lebih diutamakan daripada [fitur arah](/executableblocks/configurations/block-configuration/block-features#directional-features) dari blok (`blockFaceOnPlace` dengan `forceBlockFaceOnPlace: true`).
+  * Berfungsi pada blok yang dapat diputar: blok berarah (tungku, observer, sarang lebah...), blok yang dapat dirotasi (papan tanda, kepala, banner: bukan `UP` / `DOWN`) dan blok dengan sumbu (batang kayu, pilar: `UP` / `DOWN` = vertikal). Arah yang tidak diterima oleh blok akan diabaikan.
   * Hanya untuk ExecutableBlocks yang dibuat dengan `BASIC_CREATION` atau `IMPORT_FROM_EXECUTABLE_ITEMS`, pada server 1.13+.
   * Tanpa argumen ini, tidak ada yang berubah: blok ditempatkan seperti sebelumnya.
 * Contoh: `/eb place my_furnace 100 64 -20 world EAST`
@@ -127,21 +150,33 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
 * Perintah: **/eb remove \{x\} \{y\} \{z\} \{world\}** \[replaceWithAir default true]
 * Izin: `eb.cmd.remove`
 
-#### Isi seleksi area dengan EB
+#### Hapus semua EB yang ditempatkan
 
-* Persyaratan: Perintah ini membutuhkan plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Perintah: **/eb remove-all** \[replaceWithAir default true] \[world]
+* Kedua argumen bersifat opsional, dalam urutan apa pun: `true` / `false` adalah `replaceWithAir`, selain itu adalah nama dunia.
+* Izin: `eb.cmd.remove-all`
+
+#### Isi seleksi region dengan EB
+
+* Persyaratan: Perintah ini memerlukan plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
 * Perintah: **/eb we-place \{id\}**
 * Izin: `eb.cmd.we-place`
 
 #### Isi region WorldGuard dengan EB
 
-* Persyaratan: Perintah ini membutuhkan plugin WorldGuard
+* Persyaratan: Perintah ini memerlukan plugin WorldGuard
 * Perintah: **/eb wg-fill-region \{world\} \{region\_name\} stone:70,MyEb:30**
 * Izin: `eb.cmd.wg-fill-region`
 
-#### Hapus semua EB yang ada dalam seleksi blok
+#### Ganti blok dalam seleksi dengan EB
 
-* Persyaratan: Perintah ini membutuhkan plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Persyaratan: Perintah ini memerlukan plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
+* Perintah: **/eb we-replace \{material or id of the EB to replace\} \{id of the new EB\}**
+* Izin: `eb.cmd.we-replace`
+
+#### Hapus semua EB dalam seleksi blok
+
+* Persyaratan: Perintah ini memerlukan plugin [**worldEdit**](https://dev.bukkit.org/projects/worldedit)
 * Perintah: **/eb we-remove \{replaceTheEBByAir true or false\}**
 * Izin: `eb.cmd.we-remove`
 
@@ -155,7 +190,7 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
 
 ### Perintah Give & Take
 
-#### Perintah give
+#### Perintah Give
 
 * (Berfungsi untuk pemain offline)
 * Perintah: 
@@ -167,19 +202,19 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
     * **/eb give %player% SurgeBlade\{Variables:\{charge:%var\_charge%+1\},Usage:%usage%-1\} 1**
     * **/eb give %player% BoneBlade 1**
 
-#### Perintah take
+#### Perintah Take
 
 * Perintah: 
   * **/eb take \{playername\} \{id\} \{quantity\}**
 * Izin: `eb.cmd.take`
 
-#### Perintah giveall
+#### Perintah GiveAll
 
 * Perintah: 
   * **/eb giveall \{id\} \{quantity\}** **\[world]**
 * Izin: `eb.cmd.giveall`
 
-#### Berikan EB pada slot tertentu milik seorang pemain 
+#### Berikan EB di slot tertentu milik pemain 
 
 * Perintah: 
   * **/eb giveslot \{playername\} \{id\}**\{Variables:\{var\_id\:val\},Usage\:val\}** **\{quantity\} \{slot\}**  **\[override true or false]**
@@ -187,11 +222,11 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
     * **/eb giveslot Ssomar test\{Variables:\{x:"Hey",world:"Island"\},Usage:50\} 1 0**  
     * **/eb giveslot Special70 rum\{Usage:69420,Variables:\{tell\_me:"why",aint\_nothing:"BUT A HEARTBREAK"\\}\} 1 %slot%**
     * **/eb giveslot Ssomar xyz\{Variables:\{test:"Hello boss!"\},Usage:5\} 1 5**
-  * _Usage default: Usage yang ada di config EB Anda_
+  * _Usage default : Usage yang ada di config EB Anda_
   * _Override memungkinkan EB mengambil slot tersebut, dan jika sebelumnya ada item di sana, item itu akan dipindahkan ke slot lain atau dijatuhkan ke tanah._
 * Izin: `eb.cmd.giveslot`
 
-**Berikan semua EB dalam folder tertentu kepada seorang pemain**
+**Berikan setiap EB dalam folder tertentu kepada pemain**
 
 * Perintah:
   * **/eb givefolder \{playername\} \{folder\} \{quantity\}**
@@ -206,9 +241,9 @@ Ini juga mendukung entitas, cukup gunakan UUID entitas sebagai ganti nama pemain
   * _Lokasi default : Lokasi pemain yang menjalankan perintah ini_
 * Izin: `eb.cmd.drop`
 
-### Custom Trigger
+### Custom trigger
 
 Perintah:
 
 * /eb run-custom-trigger trigger:\{activatorId\} // Ini akan mengeksekusi aktivator untuk semua EB yang ditempatkan yang memiliki aktivator dengan ID yang ditentukan.
-* /eb run-custom-trigger trigger:\{activatorId\} block:\{world,x,y,z\} // Ini akan mengeksekusi aktivator hanya untuk EB yang ditempatkan pada lokasi yang ditentukan dan jika EB tersebut memiliki aktivator dengan ID yang ditentukan.
+* /eb run-custom-trigger trigger:\{activatorId\} block:\{world,x,y,z\} // Ini akan mengeksekusi aktivator hanya untuk EB yang ditempatkan pada lokasi yang ditentukan dan jika memiliki aktivator dengan ID yang ditentukan.

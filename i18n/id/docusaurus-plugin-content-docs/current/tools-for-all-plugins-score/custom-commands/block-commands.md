@@ -1,10 +1,10 @@
 ---
 description: >-
-  Daftar perintah blok kustom untuk ExecutableItems dan ExecutableBlocks:
-  AROUND, MINEINCUBE, VEIN_BREAKER, SETBLOCK, dan lainnya, beserta pengaturan
-  dan contohnya.
-source_hash: b9677d85e164ca24
-translated_at: '2026-11-13T17:52:48.099Z'
+  Daftar perintah blok kustom di ExecutableBlocks beserta pengaturan dan
+  contohnya: AROUND, MINEINCUBE, VEIN_BREAKER, FARMINCUBE, SETBLOCK, dan
+  lainnya.
+source_hash: 40b874a98f7a89ac
+translated_at: '2026-12-04T21:38:22.830Z'
 translator: claude sonnet (SPluginsWebsite/scripts/i18n/translate-docs.mjs)
 ---
 import LinkPreview from '@site/src/components/LinkPreview';
@@ -16,7 +16,7 @@ Kompatibilitas "multi-world" untuk perintah vanilla.
 
 `execute in <<NAME_OF_YOUR_WORLD>> run ...`
 
-Contoh, Anda ingin memunculkan Zombie di dunia SsomarWorld:
+Contoh, Anda ingin memunculkan Zombie di world SsomarWorld:
 
 `execute in <<SsomarWorld>> run summon zombie 100 50 100`
 
@@ -30,7 +30,7 @@ Contoh dengan placeholder:
 :::
 
 :::info
-Aktifkan **HIDE USAGE** saat menggunakan angka besar pada **MINEINCUBE**, karena dapat mengurangi lag yang biasanya sering terjadi saat Anda menggunakan `MINEINCUBE 8`, misalnya
+Aktifkan **HIDE USAGE** saat menggunakan angka besar pada **MINEINCUBE** karena dapat memperpendek lag yang biasanya sering terjadi saat Anda menggunakan `MINEINCUBE 8`, misalnya
 :::
 
 ## Perintah kustom
@@ -55,15 +55,15 @@ _Diurutkan berdasarkan abjad_
 * Info: Menargetkan pemain dalam radius tertentu dan membuat mereka menjalankan perintah
 * Pengaturan perintah
     * `{distance}`: Seberapa jauh radius yang akan digunakan perintah untuk memilih pemain
-    * `{affectThePlayerThatActivatesTheActivator}`: true/false. Jika true, perintah tidak akan memengaruhi pelaku (caster).
-      * Contoh situasi: Saat Anda menjalankan aktivator milik sebuah ExecutableItem dan aktivator tersebut mendukung perintah blok,
-      perintah akan mengabaikan orang yang mengaktifkan aktivator tersebut. Namun, jika opsi ini false, Anda juga akan terpengaruh.
-    * `{throughBlocks}`: menentukan apakah mob yang berada di balik blok ikut terpengaruh atau tidak
+    * `{affectThePlayerThatActivesTheActivator}`: true/false (default true). Jika true, pemain yang mengaktifkan aktivator juga ikut terpengaruh.
+      * Contoh situasi: Saat Anda menjalankan aktivator milik ExecutableItem dan aktivator tersebut mendukung perintah blok,
+      dengan `affectThePlayerThatActivesTheActivator:false` orang yang mengaktifkan aktivator akan diabaikan. Dengan `true` (default), Anda juga ikut terpengaruh.
+    * `{throughBlocks}`: menentukan apakah mob yang berada di balik blok akan terpengaruh atau tidak
     * `{limit}`: Jumlah target yang dapat terpengaruh
     * `{sort}`: Berguna untuk opsi limit.
     * NEAREST : Memilih entitas yang paling dekat dengan titik asal.
     * RANDOM : Memilih entitas mana pun secara acak dalam jangkauan perintah.
-    * `{regionCheck}`: true/false. Jika true, perintah AROUND akan memeriksa apakah target berada di wilderness atau di dalam claim milik caster (dalam konteks plugin GriefPrevention) (Akan segera diperbarui agar dapat diperiksa dengan plugin claim lainnya)
+    * `{regionCheck}`: true/false. Jika true, perintah AROUND akan memeriksa apakah target berada di wilderness atau di dalam claim milik caster (konteks plugin GriefPrevention) (Akan segera diperbarui agar diperiksa juga dengan plugin claim lainnya)
     * `{command}`: Perintah yang akan dijalankan oleh pemain yang ditargetkan
 * Contoh:
 
@@ -71,20 +71,20 @@ _Diurutkan berdasarkan abjad_
 - AROUND 20 execute at %around_target% run summon lightning_bolt
 ```
 
-* Perintah ini memunculkan petir pada pemain dalam radius 20 blok di sekitar blok yang diklik.
+* Ini memunculkan petir pada pemain dalam radius 20 blok di sekitar blok yang diklik.
 
 :::info
-**Jumlah target:** `%around_target_count%` memberikan jumlah pemain yang dipilih oleh perintah. Nilainya sama untuk setiap target, dan menghitung target yang dipertahankan setelah `distance`, `affectThePlayerThatActivatesTheActivator`, `throughBlocks`, `regionCheck` dan `limit`. `CONDITIONS(...)` yang diperiksa pada setiap target tidak diperhitungkan. Perintah ini menerima singkatan `+N` / `-N`: `%around_target_count%-1`.
+**Jumlah target:** `%around_target_count%` memberikan jumlah pemain yang dipilih oleh perintah. Nilainya sama untuk setiap target, dan menghitung target yang tersisa setelah `distance`, `affectThePlayerThatActivesTheActivator`, `throughBlocks`, `regionCheck` dan `limit`. `CONDITIONS(...)` yang diperiksa pada setiap target tidak diperhitungkan. Perintah ini menerima singkatan `+N` / `-N`: `%around_target_count%-1`.
 
 Contoh: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the block`
 :::
 
 #### Anda dapat menambahkan kondisi pada perintah AROUND
 
-* Kondisi tersebut berbentuk AROUND \<distance> CONDITIONS(\<conditions>) \<command>
-* Kondisi berfungsi dengan placeholder, tetapi harus ditulis %::\_::% dan bukan %\_%
+* Kondisinya berbentuk AROUND \<distance> CONDITIONS(\<conditions>) \<command>
+* Kondisi berfungsi dengan placeholder, tetapi harus ditulis %::\_::% sebagai ganti %\_%
   * Misalnya %::player\_health::%
-* Untuk menambahkan LEBIH dari 1 kondisi, gunakan "&&" di antara kondisi-kondisi tersebut
+* Untuk menambahkan LEBIH dari 1 kondisi, gunakan "&&" di antara kondisi
 * Contoh:
 
 ```
@@ -92,13 +92,13 @@ Contoh: `AROUND 10 SEND_MESSAGE &e%around_target_count% players are around the b
 ```
 
 :::info
-Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan pemain yang dipilih oleh perintah AROUND. Jadi, yang sebenarnya terjadi pada placeholder di atas adalah perintah memeriksa apakah health target lebih besar dari 10 dan apakah pemain yang dipilih oleh perintah AROUND bernama "2Ssomar"
+Ingatlah bahwa bagian CONDITIONS() mengurai placeholder di dalamnya dengan pemain yang dipilih oleh perintah AROUND. Jadi yang sebenarnya terjadi pada placeholder di atas adalah pemeriksaan apakah health target lebih besar dari 10 dan apakah pemain yang dipilih oleh perintah AROUND bernama "2Ssomar"
 :::
 
 ### APPLY\_BONEMEAL
 
 * Info: Menerapkan efek yang sama seperti saat pemain menggunakan bone meal pada sebuah blok (tanaman)
-* Tanpa pengaturan perintah
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```yaml
@@ -108,7 +108,7 @@ Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan
 ### BREAK
 
 * Info: Menghancurkan blok target
-* Tanpa pengaturan perintah
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -117,7 +117,7 @@ Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan
 
 ### CONTENT\_ADD
 
-* Info: Menambahkan item ke dalam sebuah container
+* Info: Menambahkan item ke dalam container
 * Pengaturan perintah
   * \{Item\}: Item yang akan ditambahkan
   * \[Amount]: Jumlah yang akan ditambahkan (default 1)
@@ -131,8 +131,8 @@ Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan
 
 ### CONTENT\_CLEAR
 
-* Info: Mengosongkan sebuah container
-* Tanpa pengaturan perintah
+* Info: Mengosongkan container
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -141,7 +141,7 @@ Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan
 
 ### CONTENT\_REMOVE
 
-* Info: Menghapus item dari sebuah container
+* Info: Menghapus item dari container
 * Pengaturan perintah
   * \{Item\}: Item yang akan dihapus
   * \[Amount]: Jumlah yang akan dihapus (default 1)
@@ -152,7 +152,7 @@ Perlu diingat bahwa bagian CONDITIONS() mem-parse placeholder di dalamnya dengan
 ```
 
 :::info
-Perintah ini tidak akan menghapus ExecutableItems meskipun materialnya cocok. Satu-satunya cara adalah dengan menentukannya menggunakan EXECUTABLEITEMS:`{id}`
+Perintah ini tidak akan menghapus ExecutableItems jika materialnya cocok. Satu-satunya cara adalah dengan menentukan EXECUTABLEITEMS:`{id}`
 :::
 
 ### CONSOLEMESSAGE
@@ -196,11 +196,11 @@ Berfungsi dengan ItemsAdder
 
 ### DROPEXECUTABLEITEM
 
-* Info: Menjatuhkan sebuah Executable Item di lokasi blok
+* Info: Menjatuhkan Executable Item di lokasi blok
 * Pengaturan perintah
-  * `{id}`: ID item dari ExecutableItem
+  * `{id}`: Item id dari ExecutableItem
   * `{quantity}`: Jumlah executable item yang akan dijatuhkan
-  * `[owner]`: (Opsional) Pemilik item yang dijatuhkan (IGN pemain atau UUID)
+  * `[owner]`: (Opsional) Pemilik item yang dijatuhkan (IGN atau UUID pemain)
   * `[itemdata]`: (Opsional) Pengaturan data item yang berisi:
     * `Usage`: Mengatur nilai usage
     * `Variables`: Mengatur variabel kustom (format: `{key:value}`)
@@ -214,9 +214,9 @@ Berfungsi dengan ItemsAdder
 
 ### DROPEXECUTABLEBLOCK
 
-* Info: Menjatuhkan sebuah Executable Block di lokasi blok
+* Info: Menjatuhkan Executable Block di lokasi blok
 * Pengaturan perintah
-  * `{id}`: ID item dari ExecutableBlock
+  * `{id}`: Item id dari ExecutableBlock
   * `{quantity}`: Jumlah executable block yang akan dijatuhkan
 * Contoh:
 
@@ -226,11 +226,11 @@ Berfungsi dengan ItemsAdder
 
 ### DRAIN IN CUBE
 
-* Info: menguras sumber lava dan/atau air dalam sebuah kubus dengan radius "r"
+* Info: menguras sumber lava dan/atau air dalam kubus dengan radius "r"
 * Pengaturan perintah
-  * `{radius}`: Radius dalam blok (batasnya 9), Anda dapat melewati batas tersebut dengan menambahkan * sebelum radius (risiko ditanggung sendiri).
+  * `{radius}`: Radius dalam blok (batasnya 9), Anda dapat melewati batas dengan menambahkan * sebelum radius (risiko ditanggung sendiri).
   * `{drainType}`: LAVA atau WATER (tidak perlu diisi jika Anda ingin keduanya)
-  * `[waterlogged]`: (Opsional) (default = false) Jika true dan air dikuras (`WATER` atau tanpa `{drainType}`), perintah ini juga mengeringkan blok waterlogged di dalam kubus (slab, tangga, pagar...) dan menghapus blok `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` dan `BUBBLE_COLUMN` tanpa menjatuhkan apa pun, seperti yang dilakukan sponge. Hanya untuk server 1.13+.
+  * `[waterlogged]`: (Opsional) (default = false) Jika true dan air terkuras (`WATER` atau tanpa `{drainType}`), perintah ini juga mengeringkan blok waterlogged di dalam kubus (slab, tangga, pagar...) dan menghapus blok `KELP`, `KELP_PLANT`, `SEAGRASS`, `TALL_SEAGRASS` dan `BUBBLE_COLUMN` tanpa menjatuhkan apa pun, seperti yang dilakukan sponge. Hanya untuk server 1.13+.
 * Contoh:
 
 ```
@@ -240,12 +240,12 @@ DRAININCUBE 4 WATER waterlogged:true
 ```
 
 :::info
-Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air tersebut dapat mengalir kembali ke area yang telah dikuras.
+Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air dapat mengalir kembali ke area yang telah dikuras.
 :::
 
 ### DROPITEM
 
-* Info: Menjatuhkan sebuah item di lokasi blok
+* Info: Menjatuhkan item di lokasi blok
 * Pengaturan perintah
   * `{material}`: Tipe item.
     
@@ -263,8 +263,8 @@ Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air terseb
 
 ### EXPLODE
 
-* Informasi: Menghancurkan blok yang Anda targetkan dan memunculkan TNT yang telah menyala (primed) di lokasi tersebut
-* Tanpa pengaturan perintah
+* Informasi: Menghancurkan blok yang Anda targetkan dan memunculkan TNT yang sudah menyala di lokasi tersebut
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -275,12 +275,12 @@ Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air terseb
 
 * Informasi: Menghancurkan semua tanaman dalam radius tertentu
 * Pengaturan perintah
-  * `{radius}`: Radius area tanaman yang ingin Anda hancurkan. **(BATASNYA 9)**
+  * `{radius}`: Radius seberapa besar area tanaman yang ingin Anda hancurkan. **(BATASNYA 9)**
   * `{drop}`: (default = true) Apakah blok menjatuhkan loot atau tidak
-  * `{onlyMaxAge}`: (default = true) Hanya akan menghancurkan tanaman yang telah mencapai umur maksimal
+  * `{onlyMaxAge}`: (default = true) Hanya akan menghancurkan tanaman dengan umur maksimal
   * `{replant}`: (default = false) Apakah tanaman akan ditanam kembali atau tidak
-  * `{event}`: (default = false, true dengan `runActivatorOnBlocks:true`) Apakah tanaman akan menghasilkan event penghancuran blok atau tidak.
-  * `[runActivatorOnBlocks]`: (Opsional) (default = false) Hanya untuk ExecutableItems. Jika true, tanaman yang dihancurkan oleh perintah ini juga menjalankan aktivator yang meluncurkannya, lihat [runActivatorOnBlocks](#runactivatoronblocks). Argumen ini dapat ditulis di mana saja dalam perintah, dan akan mengaktifkan `{event}` kecuali `{event}` ditulis false.
+  * `{event}`: (default = false, true dengan `runActivatorOnBlocks:true`) Apakah tanaman akan menghasilkan event block break atau tidak.
+  * `[runActivatorOnBlocks]`: (Opsional) (default = false) Hanya untuk ExecutableItems. Jika true, tanaman yang dihancurkan oleh perintah ini juga menjalankan aktivator yang meluncurkannya, lihat [runActivatorOnBlocks](#runactivatoronblocks). Dapat ditulis di mana saja dalam perintah, dan mengaktifkan `{event}` kecuali `{event}` ditulis false.
 * Contoh:
 
 ```
@@ -290,9 +290,9 @@ Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air terseb
 
 ### FERTILIZEINCUBE
 
-* Info: Memupuk tanaman di sekitar sebanyak 1 tingkat umur, seperti menggunakan bone meal tetapi tanaman tumbuh 100% setiap saat.
+* Info: Memupuk tanaman di sekitar sebanyak 1 umur, seperti menerapkan bone meal tetapi membuat tanaman tumbuh 100% setiap saat.
 * Pengaturan perintah
-  * `{radius}`: Radius area tanaman yang ingin Anda pupuk **(BATASNYA 9)**
+  * `{radius}`: Radius seberapa besar area tanaman yang ingin Anda pupuk **(BATASNYA 9)**
 * Contoh:
 
 ```
@@ -301,13 +301,13 @@ Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air terseb
 
 ### INLINE\_MINEINCUBE
 
-* Info: Menghancurkan blok dalam sebuah radius berbentuk persegi panjang. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event penghancuran blok oleh pemain.
+* Info: Menghancurkan blok dalam radius berbentuk persegi panjang. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event block break pemain.
 * Pengaturan perintah
-  * `{radius}`: Seberapa besar radius kubus
-  * `{depth}`: Seberapa dalam persegi panjang tersebut.
+  * `{radius}`: Radius seberapa besar kubusnya
+  * `{depth}`: Seberapa dalam persegi panjangnya.
   * `{drop}`: Apakah blok menjatuhkan loot atau tidak
   * `{createBBEvent}`: apakah plugin akan menghasilkan blockBreakEvent untuk setiap blok yang dihancurkan oleh MINEINCUBE (default true)
-  * `[direction]`: (Opsional) (default = arah pemain) Jika Anda ingin memaksa suatu arah. 
+  * `[direction]`: (Opsional) (default = arah pemain) Jika Anda ingin memaksa arah tertentu. 
     * Opsi:
       * `north/n/-z` : Utara
       * `south/s/+z` : Selatan
@@ -316,7 +316,7 @@ Tanpa `waterlogged:true`, blok waterlogged tetap menyimpan airnya dan air terseb
       * `up` : Atas
       * `down` : Bawah
       * `auto` : Menggunakan logika %player_direction_xz% dari Player Expansion milik PlaceholderAPI untuk menentukan arah `N/W/S/E`. Untuk logika Atas/Bawah, arah `UP` jika pitch `<=` -45; arah `DOWN` jika pitch `>=` 45. 
-  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil lebur. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
+  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil leburnya. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
 * Contoh:
 
 ```
@@ -343,20 +343,20 @@ Contoh: INLINE\_MINEINCUBE 1 1 true true %player\_direction\_xz%
 ```
 
 :::info
-Blok harus bersifat directional agar dapat MELUNCURKAN (LAUNCH) proyektil dengan benar.
+Blok harus bersifat directional agar dapat MELUNCURKAN proyektil dengan benar.
 
 Contoh: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedSculkSensor, Campfire, Chest, ChiseledBookshelf, Cocoa, CommandBlock, Comparator, CoralWallFan, DecoratedPot, Dispenser, Door, Dripleaf, EnderChest, EndPortalFrame, Furnace, Gate, Grindstone, Hopper, Ladder, Lectern, LightningRod, Observer, PinkPetals, Piston, PistonHead, RedstoneWallTorch, Repeater, SmallDripleaf, Stairs, Switch, TechnicalPiston, TrapDoor, TripwireHook, Vault, WallHangingSign, WallSign, WallSkull
 :::
 
 ### MINEINCUBE
 
-* Info: Menghancurkan blok dalam sebuah radius berbentuk kuboid. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event penghancuran blok oleh pemain.
+* Info: Menghancurkan blok dalam radius berbentuk kuboid. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event block break pemain.
 * Pengaturan perintah
   * `{radius}`: Radius kubus blok yang ingin Anda hancurkan **(BATASNYA 9)**
   * `{droploot}`: Apakah blok menjatuhkan loot atau tidak
   * `{createEvent}`: apakah plugin akan menghasilkan blockBreakEvent untuk setiap blok yang dihancurkan oleh MINEINCUBE (default true)
-  * `{offsetBreak}`: Apakah area blok mulai hancur dari blok yang dihancurkan, atau dari "pusat" agar area benar-benar sesuai dengan "radius" yang dipilih. (default false)
-  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil lebur. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
+  * `{offsetBreak}`: Apakah area blok mulai hancur dari blok yang dihancurkan, atau dari "pusat" agar area benar-benar mengikuti "radius" yang dipilih. (default false)
+  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil leburnya. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
   * `[runActivatorOnBlocks]`: (Opsional) (default = false) Hanya untuk ExecutableItems. Jika true, blok yang dihancurkan oleh perintah ini juga menjalankan aktivator yang meluncurkannya, lihat [runActivatorOnBlocks](#runactivatoronblocks). Biarkan `{createEvent}` tetap true.
 * Contoh:
 
@@ -368,12 +368,12 @@ Contoh: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScul
 
 ### MINEINSPHERE
 
-* Info: Menghancurkan blok dalam sebuah radius berbentuk bola. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event penghancuran blok oleh pemain.
+* Info: Menghancurkan blok dalam radius berbentuk bola. Setiap blok yang dihancurkan oleh perintah ini dihitung sebagai event block break pemain.
 * Pengaturan perintah
   * `{radius}`: Radius bola
   * `{drop}`: Apakah blok menjatuhkan loot atau tidak
   * `{create blockBreakEvent}`: apakah plugin akan menghasilkan blockBreakEvent untuk setiap blok yang dihancurkan oleh perintah
-  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil lebur. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
+  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil leburnya. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
 * Contoh:
 
 ```
@@ -386,17 +386,17 @@ Contoh: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScul
 * Pengaturan perintah
   * `{distance}`: Seberapa jauh radius yang akan digunakan perintah untuk memilih entitas
   * `{displayMsgIfNoEntity}`: (true atau false) Untuk memberi tahu pengguna item jika perintah gagal menargetkan mob mana pun.
-    * **Atur ke false untuk menyembunyikan pesan**
-  * `{throughBlocks}`: menentukan apakah mob yang berada di balik blok ikut terpengaruh atau tidak
-  * `{safeDistance}`: Jika jarak antara target dan peluncur lebih kecil dari atau sama dengan nilai safeDistance, maka target tidak akan terpengaruh.
-  * `{offsetYaw}`: Arah yaw yang Anda inginkan untuk offset (Independen dari nilai yaw titik asal)
-  * `{offsetPitch}`: Arah pitch yang Anda inginkan untuk offset (Independen dari nilai yaw titik asal)
-  * `{offsetDistance}`: Setelah menghitung offsetYaw dan offsetPitch, dengan menggunakan nilai ini, posisi/titik pusat perintah AROUND akan digeser dari lokasi xyz titik asal.
+    * **Setel ke false untuk menyembunyikan pesan**
+  * `{throughBlocks}`: menentukan apakah mob yang berada di balik blok akan terpengaruh atau tidak
+  * `{safeDistance}`: Jika jarak antara target dan peluncur kurang dari atau sama dengan nilai safeDistance, maka target tidak akan terpengaruh.
+  * `{offsetYaw}`: Arah yaw yang Anda inginkan untuk offset (Tidak bergantung pada nilai yaw dari titik asal)
+  * `{offsetPitch}`: Arah pitch yang Anda inginkan untuk offset (Tidak bergantung pada nilai yaw dari titik asal)
+  * `{offsetDistance}`: Setelah menghitung offsetYaw dan offsetPitch, dengan menggunakan nilai ini, posisi/titik pusat perintah AROUND akan dipindahkan dari lokasi xyz titik asal.
   * `{limit}`: Jumlah target yang dapat terpengaruh
   * `{sort}`: Berguna untuk opsi limit.
     * NEAREST : Memilih entitas yang paling dekat dengan titik asal.
     * RANDOM : Memilih entitas mana pun secara acak dalam jangkauan perintah.
-  * `{regionCheck}`: true/false. Jika true, perintah AROUND akan memeriksa apakah target berada di wilderness atau di dalam claim milik caster (dalam konteks plugin GriefPrevention) (Akan segera diperbarui agar dapat diperiksa dengan plugin claim lainnya)
+  * `{regionCheck}`: true/false. Jika true, perintah AROUND akan memeriksa apakah target berada di wilderness atau di dalam claim milik caster (konteks plugin GriefPrevention) (Akan segera diperbarui agar diperiksa juga dengan plugin claim lainnya)
   * `{nonliving}`: true/false. Jika true, perintah akan menargetkan entitas lain seperti Arrow dan Armor Stand. Bug apa pun yang terjadi saat menjalankan perintah entitas dengan argumen ini aktif kemungkinan besar akan diabaikan karena scope creep.
   * Anda dapat membuat BLACKLIST atau WHITELIST entitas dengan menambahkan salah satu dari berikut di bagian mana pun dalam perintah:
     * BLACKLIST(ZOMBIE,ARMOR\_STAND)
@@ -410,14 +410,14 @@ Contoh: AmethystCluster, Barrel, Bed, Beehive, Bell, BigDripleaf, CalibratedScul
 - MOB_AROUND 5 effect give %around_target_uuid% poison 10 10
 ```
 
-Untuk menggunakan NBT entitas pada kolom WHITELIST/BLACKLIST, Anda perlu memasang plugin NBT API
+Untuk menggunakan NBT entitas pada kolom WHITELIST/BLACKLIST, Anda perlu menginstal plugin NBT API
 
 <LinkPreview
   url="https://www.spigotmc.org/resources/nbt-api.7939/"
   title="NBTAPI Plugin"
 />
 
-Perintah ini mendukung NBT Tags sehingga Anda dapat menambahkan, misalnya, sesuatu seperti: `ZOMBIE{IsBaby:1}`
+Mendukung NBT Tags sehingga Anda dapat menambahkan, misalnya, sesuatu seperti: `ZOMBIE{IsBaby:1}`
 
 <LinkPreview
   url="https://minecraft.fandom.com/wiki/Tutorials/Command_NBT_tags#Entities"
@@ -433,8 +433,8 @@ Perintah ini mendukung NBT Tags sehingga Anda dapat menambahkan, misalnya, sesua
 
 ### MOVE
 
-* Info: Memindahkan semua entitas di atas blok ke arah blok tersebut (agar lebih mudah dipahami, ini seperti cara kerja conveyor)
-* Tanpa pengaturan perintah
+* Info: Memindahkan semua entitas di atas blok ke arah blok tersebut (agar lebih mudah dipahami, seperti cara kerja conveyor)
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -449,7 +449,7 @@ Perintah ini mendukung NBT Tags sehingga Anda dapat menambahkan, misalnya, sesua
 
 * Info: Menargetkan mob terdekat dari pemain/target.
 * Pengaturan perintah
-    * `{max accepted distance}`:  Jarak maksimum yang diterima agar "entitas" dapat ditargetkan.
+    * `{max accepted distance}`:  Jarak maksimum yang diterima untuk "entitas".
     * `{command(s)}`: Perintah yang akan dijalankan
 * Contoh:
 
@@ -463,7 +463,7 @@ Memberi damage pada pemain terdekat
 
 * Info: Menargetkan pemain terdekat dari pemain/target.
 * Pengaturan perintah
-    * `{max accepted distance}`: Jarak maksimum yang diterima agar "target" dapat ditargetkan.
+    * `{max accepted distance}`: Jarak maksimum yang diterima untuk "target".
     * `{command}`: Perintah yang akan dijalankan
 * Contoh:
 
@@ -476,7 +476,7 @@ Memberi damage pada pemain terdekat
 ### OPENDOOR
 
 * Membuka atau menutup blok yang dapat dibuka.
-* Tanpa pengaturan perintah
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -485,7 +485,7 @@ Memberi damage pada pemain terdekat
 
 ### OPMESSAGE
 
-* Info: Mengirim pesan ke pemain OP yang sedang online dan ke konsol
+* Info: Mengirim pesan ke pemain OP yang online dan ke konsol
 * Pengaturan perintah
   * `{text}`: Teks yang akan dikirim
 * Contoh:
@@ -507,7 +507,7 @@ Memberi damage pada pemain terdekat
 
 * `{quantity}`: Jumlah partikel yang akan muncul
 * `{offset}`: Radius area tempat partikel dapat muncul di lokasi blok
-* `{speed}`: Seberapa cepat atau seberapa besar partikel tersebut
+* `{speed}`: Seberapa cepat atau seberapa besar partikelnya
 * Contoh:
 
 ```
@@ -515,7 +515,7 @@ Memberi damage pada pemain terdekat
 ```
 
 ### PLACELIQUID
-* Info: Menempatkan cairan di sebuah lokasi. Jika ada cauldron di lokasi tersebut, cauldron akan diisi. Jika ada blok yang dapat di-waterlog, blok tersebut akan di-waterlog. Jika tidak, tidak terjadi apa-apa
+* Info: Menempatkan cairan di sebuah lokasi. Jika ada cauldron di lokasi tersebut, cauldron akan diisi. Jika ada blok yang dapat waterlogged, blok tersebut akan di-waterlog. Jika tidak, tidak ada yang terjadi
 * Pengaturan perintah
   * `{type}`: Tipe cairan (Default: WATER). Pilihan: WATER/LAVA
 * Contoh:
@@ -527,16 +527,16 @@ Memberi damage pada pemain terdekat
 
 ### PLANT\_IN\_SQUARE
 
-* Info: Menanam dalam area persegi dengan blok yang dipilih sebagai acuan.
+* Info: Menanam dalam bentuk persegi sesuai blok yang dipilih.
 * Pengaturan perintah
   * `{radius}`: Radius persegi
-  * `{takeFromInv}`: Default true, perintah mengambil benih dari inventaris pemain, jika tidak maka benih akan dihasilkan
-  * `{acceptEI}`: Default false, menerima EI sebagai benih
-  * `{cropType}`: secara default semua benih diterima (perintah mengambil benih sesuai urutannya di inventaris)
+  * `{takeFromInv}`: Default true, mengambil bibit dari inventaris pemain, jika tidak maka bibit dihasilkan otomatis
+  * `{acceptEI}`: Default false, menerima EI sebagai bibit
+  * `{cropType}`: secara default semua bibit diterima (bibit diambil sesuai urutannya di inventaris)
     * FARMLAND - WHEAT, CARROTS, BEETROOTS, POTATOES, SWEET\_BERRY\_BUSH, MELON\_STEM, PUMPKIN\_STEM, TORCHFLOWER\_CROP
     * SOUL SAND - NETHER\_WART
     * JUNGLE WOOD/LOG - COCOA
-  * `{isCube}`: Mengubah area penanaman dari persegi menjadi kubus. Berguna untuk penanaman cocoa dalam area
+  * `{isCube}`: Mengubah area penanaman dari persegi menjadi kubus. Berguna untuk penanaman cocoa di suatu area
 * Contoh:
 
 ```
@@ -545,8 +545,8 @@ Memberi damage pada pemain terdekat
 
 ### REMOVEBLOCK
 
-* Info: Menghapus blok, tanpa drop, hanya dihapus
-* Tanpa pengaturan perintah
+* Info: Menghapus blok, tanpa drop, hanya menghapus
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -555,9 +555,9 @@ Memberi damage pada pemain terdekat
 
 ### SELL\_CONTENT
 
-* Info: Menjual seluruh isi sebuah chest / furnace / semua blok yang memiliki inventaris.
+* Info: Menjual seluruh isi chest / furnace / semua blok yang memiliki inventaris.
 * Pengaturan perintah
-  * `{price_boost}`: Pengali float untuk item yang dijual. Misalnya, nilainya 2 sehingga item yang dijual akan memberi Anda dua kali lipat harga jual.
+  * `{price_boost}`: Pengali float untuk item yang dijual. Misalnya, nilainya di sini adalah 2 sehingga item yang dijual akan memberi Anda dua kali lipat harga jual.
   * `{deleteUnsellable}`: Nilai boolean untuk menentukan apakah item yang tidak dapat dijual harus dihapus
 * Contoh:
 
@@ -633,10 +633,10 @@ Perintah ini tidak mengganti blok yang memiliki data tambahan (inventaris, rotas
   * `{x}`: Koordinat X
   * `{y}`: Koordinat Y
   * `{z}`: Koordinat Z
-  * `{world}`: Dunia tempat Executable Block akan ditempatkan
+  * `{world}`: World tempat Executable Block akan berada
   * `{replace}`: Apakah Anda ingin mengganti blok yang sudah ada di lokasi tersebut atau tidak
-  * `{bypassProtection}`: (Default false) Apakah Anda ingin mengganti blok meskipun ada proteksi terrain dari sebuah plugin di sana. 
-  * `[ownerUUID]`: (Opsional) (default = tanpa pemilik) UUID pemain yang akan menjadi pemilik EB
+  * `{bypassProtection}`: (Default false) Apakah Anda ingin mengganti blok meskipun ada proteksi wilayah dari plugin di sana. 
+  * `[ownerUUID]`: (Opsional) (default = tanpa pemilik) UUID pemain yang akan menjadi pemilik eb
 * Contoh:
 
 ```
@@ -646,7 +646,7 @@ Perintah ini tidak mengganti blok yang memiliki data tambahan (inventaris, rotas
 ### SILK\_SPAWNER
 
 * Info: Mengambil spawner yang terlibat dalam event
-* Tanpa pengaturan perintah
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -664,9 +664,9 @@ Dan tentu saja spawner vanilla.
 
 ### SMELT
 
-* Info: Melebur blok target dan menjatuhkan item hasil lebur, misalnya iron\_ore -> iron\_ingot, mendukung fortune, jika tidak dapat dilebur maka tidak akan terjadi apa-apa. Loot blok tidak akan berubah.
+* Info: Melebur blok target dan menjatuhkan item hasil leburnya, misalnya iron\_ore -> iron\_ingot, mendukung fortune, jika tidak dapat dilebur maka tidak terjadi apa-apa. Loot blok tidak akan berubah.
 * Pengaturan perintah
-  * `[generateEvent]`: (Opsional) (default = true) Apakah perintah menghasilkan event penghancuran blok atau tidak
+  * `[generateEvent]`: (Opsional) (default = true) Apakah perintah menghasilkan event block break atau tidak
 * Contoh:
 
 ```
@@ -676,8 +676,8 @@ Dan tentu saja spawner vanilla.
 
 ### STRIKELIGHTNING
 
-* Info: Menyambarkan petir tanpa damage di blok yang menjalankan perintah
-* Tanpa pengaturan perintah
+* Info: Menyambarkan petir tanpa damage pada blok yang menjalankan perintah
+* Tidak ada pengaturan perintah
 * Contoh:
 
 ```
@@ -686,11 +686,11 @@ Dan tentu saja spawner vanilla.
 
 ### VEIN\_BREAKER
 
-* Info: Menghancurkan blok dalam bentuk vein hanya dengan satu penghancuran blok
+* Info: Menghancurkan blok dalam satu urat (vein) dengan satu kali penghancuran blok
 * Pengaturan perintah
   * `{maxVeinSize}`: (default = 10) Jumlah maksimum blok yang dapat dihancurkan oleh perintah
-  * `[createBBEvent]`: (Opsional) (default = true) Apakah perintah menghasilkan event penghancuran blok atau tidak
-  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil lebur. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
+  * `[createBBEvent]`: (Opsional) (default = true) Apakah perintah menghasilkan event block break atau tidak
+  * `[smelt]`: (Opsional) (default = false) Menggunakan logika perintah SMELT. Jika blok dapat dilebur, perintah menjatuhkan versi hasil leburnya. Jika tidak, blok yang dihancurkan akan dijatuhkan seperti biasa.
   * `[runActivatorOnBlocks]`: (Opsional) (default = false) Hanya untuk ExecutableItems. Jika true, blok-blok dalam vein juga menjalankan aktivator yang meluncurkan perintah, lihat [runActivatorOnBlocks](#runactivatoronblocks). Biarkan `createBBEvent` tetap true.
 * Contoh:
 
@@ -701,21 +701,21 @@ Dan tentu saja spawner vanilla.
 ```
 
 :::info
-`triggerEvent` bukan pengaturan dari VEIN\_BREAKER. Template lama pada editor in-game menuliskan `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: bagian `triggerEvent:true` tidak berpengaruh, Anda dapat menghapusnya. Untuk memilih apakah perintah menghasilkan event penghancuran blok, gunakan `createBBEvent`.
+`triggerEvent` bukan pengaturan VEIN\_BREAKER. Template lama editor in-game menulis `VEIN_BREAKER maxVeinSize:10 triggerEvent:true`: bagian `triggerEvent:true` tidak berpengaruh, Anda dapat menghapusnya. Untuk memilih apakah perintah menghasilkan event block break, gunakan `createBBEvent`.
 :::
 
 #### runActivatorOnBlocks
 
 `runActivatorOnBlocks` adalah pengaturan dari VEIN\_BREAKER, [MINEINCUBE](#mineincube) dan [FARMINCUBE](#farmincube). Pengaturan ini hanya dibaca oleh ExecutableItems.
 
-* Tanpanya (default `false`), blok yang dihancurkan oleh perintah tidak menjalankan aktivator yang berisi perintah tersebut: inilah yang mencegah terjadinya loop penghancuran blok. Aktivator lain dari item Anda (yang tidak memiliki perintah penghancuran) tetap berjalan untuk blok-blok ini.
-* Dengan `runActivatorOnBlocks:true`, setiap blok yang dihancurkan oleh perintah juga menjalankan aktivator yang meluncurkannya, seolah-olah pemain yang menghancurkannya: kondisi, `desactiveDrops` (tanpa drop vanilla), perintah lainnya (misalnya `DROPITEM`), `usageModification` dan modifikasi variabelnya berlaku pada setiap blok. `cancelEvent: true` juga berlaku: blok-blok tersebut kemudian tidak dihancurkan.
-* Perintah penghancuran tidak dijalankan lagi untuk blok-blok ini, sehingga tidak ada loop.
-* Cooldown, penggunaan per hari, dan fitur yang diperlukan (`requiredItems`, `requiredExecutableItems`, `requiredMoney`...) tidak diperiksa untuk blok-blok ini: semuanya diperiksa dan dikenakan satu kali, untuk blok yang menjalankan aktivator. Jika tidak, sebuah cooldown akan menghentikan vein setelah blok pertama.
-* Aktivator menerima blok-blok ini melalui event penghancuran blok masing-masing: biarkan `createBBEvent` (VEIN\_BREAKER) atau `{createEvent}` (MINEINCUBE) tetap `true`, yang merupakan default-nya. FARMINCUBE menghasilkan event-nya sendiri dengan `runActivatorOnBlocks:true`, kecuali argumen `{event}` miliknya bernilai `false`.
-* Event ini merupakan penghancuran blok, sehingga hanya berfungsi jika perintah berada di dalam aktivator PLAYER_BLOCK_BREAK.
+* Tanpa pengaturan ini (default `false`), blok yang dihancurkan oleh perintah tidak menjalankan aktivator yang berisi perintah tersebut: inilah yang mencegah terjadinya loop penghancuran blok. Aktivator lain milik item Anda (yang tanpa perintah break) tetap berjalan untuk blok-blok ini.
+* Dengan `runActivatorOnBlocks:true`, setiap blok yang dihancurkan oleh perintah juga menjalankan aktivator yang meluncurkannya, seolah-olah pemain yang menghancurkannya: kondisinya, `desactiveDrops` (tanpa drop vanilla), perintah lainnya (misalnya `DROPITEM`), `usageModification` dan modifikasi variabelnya berlaku untuk setiap blok. `cancelEvent: true` juga berlaku: blok-blok tersebut kemudian tidak dihancurkan.
+* Perintah break tidak dijalankan lagi untuk blok-blok ini, sehingga tidak ada loop.
+* Cooldown, penggunaan per hari, dan fitur yang diwajibkan (`requiredItems`, `requiredExecutableItems`, `requiredMoney`...) tidak diperiksa untuk blok-blok ini: semuanya diperiksa dan dikurangi satu kali, untuk blok yang menjalankan aktivator. Jika tidak, cooldown akan menghentikan vein setelah blok pertama.
+* Aktivator menerima blok-blok ini melalui event block break-nya: biarkan `createBBEvent` (VEIN\_BREAKER) atau `{createEvent}` (MINEINCUBE) pada `true`, yang merupakan default-nya. FARMINCUBE menghasilkan event sendiri dengan `runActivatorOnBlocks:true`, kecuali argumen `{event}` miliknya bernilai `false`.
+* Event ini adalah penghancuran blok, jadi hanya berfungsi bila perintah berada dalam aktivator PLAYER\_BLOCK\_BREAK.
 
-Contoh: setiap blok dalam vein menjatuhkan 1 diamond sebagai pengganti drop vanilla-nya, dan mengurangi 1 usage.
+Contoh: setiap blok dalam vein menjatuhkan 1 diamond sebagai ganti drop vanilla-nya, dan memakan 1 usage.
 
 ```yaml
 activators:
