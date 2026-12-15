@@ -2,6 +2,65 @@
 
 The utility commands can be places in all type of commands, so in entity , player, block commands ...
 
+### CUSTOM_TRIGGER
+* Info: Allows ease of use in using EI, EB and EE custom trigger activators. Executed `CUSTOM_TRIGGER` activators can still use `%all_args%`, `%arg0%`, `%arg1%` and so on.
+* Command settings:
+  * `{trigger}`: Name of the target activator ID(s). Required to work.
+    * Ex: `trigger:activator0`, `trigger:war,famine`
+  * `{plugin}`: Target plugin for triggering `CUSTOM_TRIGGER` activators. Required to work.
+    * `EI`: ExecutableItems
+    * `EB`: ExecutableBlocks
+    * `EE`: ExecutableEvents
+  * `{player}`: Target player for EI `CUSTOM_TRIGGER` activator.
+    * If provided a name, it has to be valid or else nothing will happen.
+    * If the `player` argument isn't used, it will try to use the player who executed `CUSTOM_TRIGGER` as reference. If executed in an EB, it will use the block's owner as reference.
+    * If `<all>` is used, it will attempt to run the `CUSTOM_TRIGGER` activator in the target slots of all online players.
+  * `{slot}`: Target slot for EI `CUSTOM_TRIGGER` activator. 
+    * If provided a slot, it will use that slot to attempt to trigger an ExecutableItem's `CUSTOM_TRIGGER` activator.
+    * If `<all>` is used, it will check every slot used in the detailed slots of CUSTOM_TRIGGER activators.
+    * If no slot is provided:
+      * If the custom command is executed by an ExecutableItem's activator, it will return its current slot.
+      * Otherwise, it will attempt to get the player's currently selected slot.
+  * `{block}`: Target block for EB `CUSTOM_TRIGGER` activator.
+    * Format: `world,x,y,z`
+    * If no value is provided, it uses the block the command runs on in block commands. 
+      Otherwise it uses the activator's block: the EB itself, or the block an EI or EE activator interacted with.
+    * If `<all>` is used, it will target every placed EB in loaded chunks that has a CUSTOM_TRIGGER activator.
+  * `{event}`: Target EE Event by ID. Required for `EE`.
+    * If `<all>` is used, it will target all enabled event files. Will not disregard the values in the `trigger` arg.
+* Example:
+
+```yml
+# Assuming the ExecutableItem has 2 activators; One with PLAYER_ALL_CLICK and CUSTOM_TRIGGER
+# with the id of "activator1" and has detailed slots at -1, Running this on the PLAYER_ALL_CLICK
+# activator will run the CUSTOM_TRIGGER activator in it too. 
+- CUSTOM_TRIGGER plugin:EI trigger:activator1
+
+# Other examples
+- CUSTOM_TRIGGER plugin:EI trigger:lawn_mower player:HumbarkMoccasins slot:-1
+- CUSTOM_TRIGGER plugin:EI trigger:lawn_mower player:HumbarkMoccasins slot:36
+- CUSTOM_TRIGGER plugin:EI trigger:lawn_mower player:<all> slot:<all>
+```
+
+```yml
+# Assuming the ExecutableItem runs this custom command in it's activator's block
+# command list against an EB's CUSTOM_TRIGGER activator
+- CUSTOM_TRIGGER plugin:EB trigger:activator0
+
+# Other examples
+- CUSTOM_TRIGGER plugin:EB trigger:activator1 block:world,12,42,-156
+- CUSTOM_TRIGGER plugin:EB trigger:activator1 block:<all>
+```
+
+```yml
+# Assuming the ExecutableItem has PLAYER_LEFT_CLICK and the server has an enabled event file
+# named "test" and has a CUSTOM_TRIGGER activator with the id activator0
+- CUSTOM_TRIGGER plugin:EE event:test trigger:activator0
+
+# Other examples
+- CUSTOM_TRIGGER plugin:EE event:<all> trigger:venus_flytrap
+```
+
 ### DELAY
 
 * Info: Delays a command line for seconds
