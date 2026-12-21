@@ -10,11 +10,9 @@ keywords:
   - gem abilities minecraft plugin
 ---
 
-import CustomTag from '@site/src/components/CustomTag';
-
 # How to make SMP power gems with ExecutableItems (offhand gems, abilities, tiers)
 
-Premium features are labeled with the tag: <CustomTag type="premium" />
+Premium features are labeled with **(Premium)**.
 
 ## What is an SMP gem system
 
@@ -139,7 +137,7 @@ restrictions:
 * **The placeholders** `%var_tier_int%` are replaced by the tier of the gem that runs the activator, in the lore and in the commands.
 
 :::tip
-When the gem leaves the offhand, the loop stops and the last Strength effect ends by itself after a few seconds. For a bonus that comes and goes the moment the item is moved, look at the [sets](/executableitems/configurations/sets-configuration) <CustomTag type="premium" compact />: a piece can count in the `OFFHAND` slot, and the effects are removed as soon as it is taken out.
+When the gem leaves the offhand, the loop stops and the last Strength effect ends by itself after a few seconds. For a bonus that comes and goes the moment the item is moved, look at the [sets](/executableitems/configurations/sets-configuration) **(Premium)**: a piece can count in the `OFFHAND` slot, and the effects are removed as soon as it is taken out.
 :::
 
 ## The tiers of the gem
@@ -167,7 +165,7 @@ You can also give a gem directly at a given tier:
 /ei give <player> strength_gem{Variables:{tier:1}} 1
 ```
 
-### Tier up with a kill <CustomTag type="premium" />
+### Tier up with a kill (Premium)
 
 This is the `tier_up_on_kill` activator of the example: `PLAYER_KILL_PLAYER` with a `variablesModification` of type `MODIFICATION` that adds 1 to `tier`. The placeholder condition stops it at tier 2. To count mob kills instead, use `PLAYER_KILL_ENTITY`.
 
@@ -211,7 +209,9 @@ So with the **free** version, a gem has **one** activator: the right-click abili
 
 ## Going further
 
-:::info Ready-made gems
+:::info
+**Ready-made gems**
+
 * **ExecutableGems** is an add-on of ExecutableItems for gems that players **socket** into their weapons, armour, tools and bows: 37 gems in 7 categories, 12 runewords, levels and XP, and your own gems in one YAML file each. It needs Paper or Folia 1.21.11 or newer. See the [ExecutableGems wiki](/executablegems/information-eg) and the [splugins.net store](https://splugins.net/store).
 * The **SMP Item Pack** gives 27 ready-made SMP items for ExecutableItems (9.99 €), on the [splugins.net store](https://splugins.net/store).
 :::
