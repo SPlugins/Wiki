@@ -192,6 +192,7 @@ Create custom items with unique abilities and commands.
 - [Random Activators Selector](/executableitems/questions-or-guides/methods/random-activators-selector)
 - [Raycast](/executableitems/questions-or-guides/methods/raycast)
 - [RNG Chance Activator](/executableitems/questions-or-guides/methods/rng-chance-activator)
+- [SMP Power Gems](/executableitems/questions-or-guides/methods-or-template/smp-power-gems)
 - [Auto-Update System Setup](/executableitems/questions-or-guides/methods/setting-up-a-system-that-runs-the-auto-update-feature-once-per-update)
 - [Transform Vanilla Items into ExecutableItems](/executableitems/questions-or-guides/methods/transform-vanilla-items-into-executableitems)
 - [Variable Conditions](/executableitems/questions-or-guides/methods/variable-conditions)
