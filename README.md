@@ -2,6 +2,9 @@
 
 Welcome to the Ssomar Plugins Wiki repository! This guide will help you understand how to contribute to the documentation for ExecutableItems, ExecutableBlocks, ExecutableEvents, and other Ssomar plugins.
 
+> **Where the docs are published:** the official documentation is https://splugins.net/docs, built from the `docs/` folder of this repository.
+> GitHub Pages (`splugins.github.io/Wiki`) only redirects there, see `scripts/build-redirects.mjs`.
+
 ## Table of Contents
 
 - [Getting Started](#getting-started)
