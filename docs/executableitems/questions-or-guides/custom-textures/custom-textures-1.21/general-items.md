@@ -1,6 +1,21 @@
-# Custom Item Textures (Minecraft 1.13 - 1.21.3)
+---
+description: Create custom item textures with ExecutableItems on Minecraft 1.13 - 1.21.3 using Custom Model Data and resource pack overrides. For 1.21.4+ see the item_model guide.
+---
+
+# Custom Item Textures with Custom Model Data (Minecraft 1.13 - 1.21.3)
 
 This comprehensive guide will teach you how to create custom textures for items in Minecraft versions 1.13 through 1.21.3 using Custom Model Data and resource packs.
+
+:::tip On 1.21.4 or newer?
+Minecraft 1.21.4 removed the `overrides` section of item models, so this method no longer works on 1.21.4+ (including 26.x). Follow the [Custom Item Textures guide for 1.21.4+](../custom-textures-1.21.4+/general-items.md) instead.
+:::
+
+## Which Method for Which Version
+
+| Minecraft version | Method | Where the texture is selected |
+|-------------------|--------|-------------------------------|
+| 1.13 - 1.21.3 | `customModelData` (number) + `overrides` | `assets/minecraft/models/item/<item>.json` (this page) |
+| 1.21.4+ (including 26.x) | Item model definitions (`item_model` component) | `assets/<namespace>/items/<id>.json` ([1.21.4+ guide](../custom-textures-1.21.4+/general-items.md)) |
 
 :::warning Armor Textures
 This tutorial does **not** cover armor retexturing. For armor, you'll need to use OptiFine CIT (Custom Item Textures). Search for "OptiFine armor retexturing" for tutorials on that method.
@@ -107,15 +122,22 @@ In the root folder, create `pack.mcmeta`:
 
 :::info Pack Format by Version
 Choose the correct `pack_format` for your Minecraft version:
-- **15** = 1.20.5 - 1.21.1
-- **34** = 1.20.2 - 1.20.4
-- **18** = 1.20 - 1.20.1
-- **15** = 1.19.4
-- **13** = 1.19.3
-- **12** = 1.19 - 1.19.2
-- **9** = 1.18 - 1.18.2
-- **8** = 1.17 - 1.17.1
+- **42** = 1.21.2 - 1.21.3
+- **34** = 1.21 - 1.21.1
+- **32** = 1.20.5 - 1.20.6
+- **22** = 1.20.3 - 1.20.4
+- **18** = 1.20.2
+- **15** = 1.20 - 1.20.1
+- **13** = 1.19.4
+- **12** = 1.19.3
+- **9** = 1.19 - 1.19.2
+- **8** = 1.18 - 1.18.2
+- **7** = 1.17 - 1.17.1
 - **6** = 1.16.2 - 1.16.5
+- **5** = 1.15 - 1.16.1
+- **4** = 1.13 - 1.14.4
+
+On 1.21.4 the pack format is **46**, but this method doesn't work there anymore (see the box at the top of this page).
 
 See the [full pack format list](https://minecraft.wiki/w/Pack_format) for all versions.
 :::
@@ -336,6 +358,14 @@ For 3D models created in [Blockbench](https://www.blockbench.net/):
 ### Server Deployment
 
 To use custom textures on a server, you'll need to host the resource pack online. See our [Uploading Texture Pack Guide](./uploading-texture-pack.md) for instructions.
+
+## Skip the Pack
+
+You don't always need to build a pack yourself:
+
+- **60+ 3D weapon textures are included with ExecutableItems (1.21.4+).** With `selfHostPack: true` (the default in `config.yml`), the plugin hosts its pack and sends it to your players. After changing files of that pack, run [`/ei refresh-pack`](../../../commands-and-permissions.md#refresh-executableitems-texture-pack).
+- **The AI Creator** on [splugins.net](https://splugins.net) writes configs and makes their textures to measure.
+- For your own 3D models, see the [3D Models guide](./3d-models.md).
 
 ## Download Example Pack
 
