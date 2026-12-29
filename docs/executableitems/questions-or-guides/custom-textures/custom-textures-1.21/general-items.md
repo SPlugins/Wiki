@@ -6,8 +6,8 @@ description: Create custom item textures with ExecutableItems on Minecraft 1.13 
 
 This comprehensive guide will teach you how to create custom textures for items in Minecraft versions 1.13 through 1.21.3 using Custom Model Data and resource packs.
 
-:::tip On 1.21.4 or newer?
-Minecraft 1.21.4 removed the `overrides` section of item models, so this method no longer works on 1.21.4+ (including 26.x). Follow the [Custom Item Textures guide for 1.21.4+](../custom-textures-1.21.4+/general-items.md) instead.
+:::tip
+**On 1.21.4 or newer?** Minecraft 1.21.4 removed the `overrides` section of item models, so this method no longer works on 1.21.4+ (including 26.x). Follow the [Custom Item Textures guide for 1.21.4+](../custom-textures-1.21.4+/general-items.md) instead.
 :::
 
 ## Which Method for Which Version
