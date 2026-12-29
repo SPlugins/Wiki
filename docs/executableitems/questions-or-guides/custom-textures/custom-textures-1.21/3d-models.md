@@ -1,5 +1,9 @@
 # 3D Models
 
+:::tip
+**On 1.21.4 or newer?** Minecraft 1.21.4 removed the `overrides` section of item models, so the Custom Model Data method of this page no longer works on 1.21.4+ (including 26.x). Follow the [Custom Item Textures guide for 1.21.4+](../custom-textures-1.21.4+/general-items.md) instead.
+:::
+
 First of all, this page needs PRE-KNOWLEDGE related to how to create a texture pack, basic stuff won't be explained here. You can read them in the previous tutorials related to texture pack.
 
 Here you will learn how to create the 3d model, and using the methods already explained, merge it with your current texture pack.
