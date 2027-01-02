@@ -165,6 +165,8 @@ Projectile placeholders are available in the activators where a projectile is in
 - `%var_MYVAR%` - Full list with brackets
 - `%var_MYVAR_size%` - Number of elements
 - `%var_MYVAR_contains_VALUE%` - Check if list contains VALUE
+- `%var_MYVAR_idx_<idx>%`
+  - Out of bounds index returns an `empty string`
 
 Example: `ADD_ITEM_LORE &7Defense: %var_defense%`
 
@@ -175,9 +177,11 @@ SCore also has its own global or per-player variable system, independent from it
 - `%score_variables_<variable-id>_int%`
 - `%score_variables_<variable-id>_<index>%` (list, value at index)
 - `%score_variables_<variable-id>_idx_<index>%` (list, value at index)
+  - Out of bounds index returns an `empty string`
 - `%score_variables-contains_<variable-name>_<value>%` (list, boolean)
 - `%score_variables-size_<variable-name>%` (list size)
 - `%score_variables-size_<variable-name>_<size>%` (list, size at index)
+  - Out of bounds index returns `0`
 
 ## Cooldown Placeholders
 
