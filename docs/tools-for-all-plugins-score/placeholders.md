@@ -174,8 +174,10 @@ SCore also has its own global or per-player variable system, independent from it
 - `%score_variables_<variable-id>%`
 - `%score_variables_<variable-id>_int%`
 - `%score_variables_<variable-id>_<index>%` (list, value at index)
+- `%score_variables_<variable-id>_idx_<index>%` (list, value at index)
 - `%score_variables-contains_<variable-name>_<value>%` (list, boolean)
-- `%score_variables-size_<variable-name>%` (list, size)
+- `%score_variables-size_<variable-name>%` (list size)
+- `%score_variables-size_<variable-name>_<size>%` (list, size at index)
 
 ## Cooldown Placeholders
 
